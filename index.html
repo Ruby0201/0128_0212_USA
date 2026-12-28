@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>美西經典國家公園 8 天自駕之旅 (1/31 – 2/7)</title>
+  <title>1/31-2/7美西自駕遊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
@@ -384,6 +384,44 @@
     .btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    /* 極簡純圖示操作按鈕（平時淡色不搶戲，點擊/懸停才顯眼） */
+    .icon-action-btn {
+      background: transparent;
+      border: none;
+      color: #A0AEC0;
+      opacity: 0.55;
+      padding: 3px 5px;
+      font-size: 0.85rem;
+      line-height: 1;
+      border-radius: 6px;
+      transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-action-btn:hover:not(:disabled),
+    .icon-action-btn:active:not(:disabled) {
+      opacity: 1;
+      background: var(--bg-sand);
+      color: var(--text-main);
+    }
+
+    .icon-action-btn.delete:hover:not(:disabled),
+    .icon-action-btn.delete:active:not(:disabled) {
+      background: #FFF5F5;
+      color: #C53030;
+    }
+
+    .icon-action-btn:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+
+    .card-corner-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
     /* 互動式住宿表格 */
@@ -873,7 +911,6 @@
 
     .slot-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
@@ -937,8 +974,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
+      margin-top: 8px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border-color);
     }
 
@@ -1318,8 +1355,8 @@
   <header class="hero">
     <div class="hero-content">
       <div class="hero-badge">🏜️ 冬季限定自駕攻略・離線可用</div>
-      <h1>美西經典國家公園 8 天自駕之旅</h1>
-      <p class="hero-subtitle">1/31 – 2/7 ｜ 洛杉磯進出・冬季深度漫遊</p>
+      <h1>1/31-2/7美西自駕遊</h1>
+      <p class="hero-subtitle">洛杉磯進出・冬季國家公園深度漫遊</p>
     </div>
   </header>
 
@@ -1529,7 +1566,7 @@
         </div>
       </div>
       <div class="footer-note">
-        美西經典國家公園 8 天冬季自駕指南 (1/31 – 2/7) ｜ 祝您旅途平安、滿載銀河與紅岩回憶！
+        1/31-2/7美西自駕遊 ｜ 祝您旅途平安、滿載銀河與紅岩回憶！
       </div>
     </div>
   </footer>
@@ -2009,16 +2046,18 @@
               <div class="acc-city">${escapeHtml(acc.city)}</div>
               <div class="acc-name">${escapeHtml(acc.name)}</div>
             </div>
-            ${acc.price ? `<span class="acc-price">${escapeHtml(acc.price)}</span>` : ''}
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              ${acc.price ? `<span class="acc-price">${escapeHtml(acc.price)}</span>` : ''}
+              <div class="card-corner-actions">
+                <button type="button" class="icon-action-btn" title="編輯" onclick="openAccModal(${idx})">✏️</button>
+                <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteAcc(${idx})">🗑️</button>
+              </div>
+            </div>
           </div>
           <div class="acc-footer">
             ${acc.url
               ? `<a href="${escapeHtml(acc.url)}" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>`
               : `<span class="acc-no-link">尚未設定連結</span>`}
-            <div class="acc-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(${idx})">編輯</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(${idx})">刪除</button>
-            </div>
           </div>
           <div class="acc-candidates">
             <div class="acc-cand-header">
@@ -2222,11 +2261,11 @@
                       <div class="slot-section">
                         <div class="slot-section-title">${escapeHtml(stop.title)}</div>
                         <div class="slot-section-actions">
-                          <button type="button" class="btn btn-primary btn-sm" title="直接新增到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx})">＋細項</button>
-                          <button type="button" class="btn btn-outline btn-icon" title="整組上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${isFirstBlock ? 'disabled' : ''}>↑</button>
-                          <button type="button" class="btn btn-outline btn-icon" title="整組下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${isLastBlock ? 'disabled' : ''}>↓</button>
-                          <button type="button" class="btn btn-outline btn-sm" onclick="openStopModal(${dayIdx}, ${stopIdx})">編輯</button>
-                          <button type="button" class="btn btn-danger btn-sm" onclick="deleteStop(${dayIdx}, ${stopIdx})">刪除</button>
+                          <button type="button" class="btn btn-outline btn-icon" style="font-size:0.74rem;padding:3px 8px;" title="直接新增到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx})">＋細項</button>
+                          <button type="button" class="icon-action-btn" title="整組上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${isFirstBlock ? 'disabled' : ''}>↑</button>
+                          <button type="button" class="icon-action-btn" title="整組下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${isLastBlock ? 'disabled' : ''}>↓</button>
+                          <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
+                          <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteStop(${dayIdx}, ${stopIdx})">🗑️</button>
                         </div>
                       </div>
                     `;
@@ -2242,6 +2281,12 @@
                             <span class="slot-time-badge ${escapeHtml(stop.type || 'afternoon')}">${escapeHtml(getTypeBadgeText(stop))}</span>
                             <div class="slot-title">${escapeHtml(stop.title)}</div>
                           </div>
+                          <div class="card-corner-actions">
+                            <button type="button" class="icon-action-btn" title="上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${stopIdx === 0 ? 'disabled' : ''}>↑</button>
+                            <button type="button" class="icon-action-btn" title="下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${stopIdx === stops.length - 1 ? 'disabled' : ''}>↓</button>
+                            <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
+                            <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteStop(${dayIdx}, ${stopIdx})">🗑️</button>
+                          </div>
                         </div>
                         ${stop.note ? `<div class="slot-note">${escapeHtml(stop.note)}</div>` : ''}
                         <div class="slot-footer">
@@ -2249,12 +2294,6 @@
                             ${navUrl
                               ? `<a href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="acc-link">📍 導航</a>`
                               : `<span class="acc-no-link">未填連結</span>`}
-                          </div>
-                          <div class="slot-actions">
-                            <button type="button" class="btn btn-outline btn-icon" title="上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${stopIdx === 0 ? 'disabled' : ''}>↑</button>
-                            <button type="button" class="btn btn-outline btn-icon" title="下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${stopIdx === stops.length - 1 ? 'disabled' : ''}>↓</button>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="openStopModal(${dayIdx}, ${stopIdx})">編輯</button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteStop(${dayIdx}, ${stopIdx})">刪除</button>
                           </div>
                         </div>
                       </div>
