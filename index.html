@@ -989,6 +989,46 @@
     .add-stop-row {
       margin-bottom: 14px;
       padding-left: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 類型選擇膠囊按鈕列 */
+    .type-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .type-pill {
+      flex: 1;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: #fff;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .type-pill:hover {
+      border-color: var(--forest-mid);
+      background: var(--bg-sand);
+    }
+
+    .type-pill.active {
+      background: var(--forest-dark);
+      color: #fff;
+      border-color: var(--forest-dark);
+    }
+
+    .type-pill[data-type="charge"].active {
+      background: #2B6CB0;
+      border-color: #2B6CB0;
     }
 
     .day-footer {
@@ -1608,31 +1648,31 @@
   <!-- 每日景點新增/編輯 Modal -->
   <div class="modal-overlay" id="stopModal">
     <div class="modal">
-      <h3 id="stopModalTitle">編輯景點 / 充電站</h3>
+      <h3 id="stopModalTitle">新增景點</h3>
       <form id="stopForm">
         <input type="hidden" id="stopDayIdx">
         <input type="hidden" id="stopIdx">
         <input type="hidden" id="stopInsertAt">
-        <div class="form-group">
-          <label for="stopType">類型標籤 *</label>
-          <select id="stopType" class="form-control">
-            <option value="section">🏷️ 區域大標</option>
-            <option value="morning">早上 (Morning)</option>
-            <option value="afternoon">下午 / 景點 (Afternoon)</option>
-            <option value="evening">晚上 / 住宿 (Evening)</option>
-            <option value="charge">⚡ 充電站 (Supercharger)</option>
-          </select>
+        <input type="hidden" id="stopType" value="afternoon">
+        <div class="form-group" id="stopTypeGroup">
+          <label>類型標籤</label>
+          <div class="type-pill-group" id="stopTypePills">
+            <button type="button" class="type-pill" data-type="morning">☀️ 上午</button>
+            <button type="button" class="type-pill active" data-type="afternoon">🏜️ 景點</button>
+            <button type="button" class="type-pill" data-type="evening">🌙 晚上</button>
+            <button type="button" class="type-pill" data-type="charge">⚡ 充電</button>
+          </div>
         </div>
         <div class="form-group" id="stopTimeGroup">
-          <label for="stopTime">時間 / 副標（選填）</label>
-          <input type="text" id="stopTime" class="form-control" placeholder="例如：14:00 或 進園前充電">
+          <label for="stopTime">時間（選填）</label>
+          <input type="text" id="stopTime" class="form-control" placeholder="例如：14:00 或 日落">
         </div>
         <div class="form-group">
           <label for="stopTitle" id="stopTitleLabel">景點 / 活動名稱 *</label>
           <input type="text" id="stopTitle" class="form-control" placeholder="例如：Hidden Valley 隱秘谷步道" required="">
         </div>
         <div class="form-group" id="stopNoteGroup">
-          <label for="stopNote">說明備註（純文字）</label>
+          <label for="stopNote">說明備註（選填）</label>
           <textarea id="stopNote" class="form-control" placeholder="輸入遊玩重點、停車建議、目標充電 % 數等..."></textarea>
         </div>
         <div class="form-group" id="stopMapUrlGroup">
@@ -1641,7 +1681,7 @@
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="cancelStopModalBtn">取消</button>
-          <button type="submit" class="btn btn-forest">儲存景點</button>
+          <button type="submit" class="btn btn-forest" id="stopSubmitBtn">儲存</button>
         </div>
       </form>
     </div>
@@ -2261,7 +2301,7 @@
                       <div class="slot-section">
                         <div class="slot-section-title">${escapeHtml(stop.title)}</div>
                         <div class="slot-section-actions">
-                          <button type="button" class="btn btn-outline btn-icon" style="font-size:0.74rem;padding:3px 8px;" title="直接新增到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx})">＋細項</button>
+                          <button type="button" class="btn btn-outline btn-icon" style="font-size:0.74rem;padding:3px 8px;" title="直接新增景點到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx}, 'afternoon')">＋景點</button>
                           <button type="button" class="icon-action-btn" title="整組上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${isFirstBlock ? 'disabled' : ''}>↑</button>
                           <button type="button" class="icon-action-btn" title="整組下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${isLastBlock ? 'disabled' : ''}>↓</button>
                           <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
@@ -2303,7 +2343,8 @@
               </div>
 
               <div class="add-stop-row">
-                <button type="button" class="btn btn-primary btn-sm" onclick="openStopModal(${dayIdx}, null)">＋ 新增景點／大標／充電站</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openStopModal(${dayIdx}, null, null, 'afternoon')">＋ 新增景點</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openStopModal(${dayIdx}, null, null, 'section')">＋ 新增大標</button>
               </div>
 
               <div class="day-footer">
@@ -2321,10 +2362,26 @@
 
     const stopModal = document.getElementById('stopModal');
     const stopForm = document.getElementById('stopForm');
-    const stopTypeSelect = document.getElementById('stopType');
+    const stopTypeInput = document.getElementById('stopType');
+    const stopTypePills = document.querySelectorAll('#stopTypePills .type-pill');
+
+    function setActiveStopType(type) {
+      stopTypeInput.value = type;
+      stopTypePills.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+    }
+
+    stopTypePills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveStopType(btn.dataset.type);
+        syncStopModalFields();
+      });
+    });
 
     function syncStopModalFields() {
-      const isSection = stopTypeSelect.value === 'section';
+      const isSection = stopTypeInput.value === 'section';
+      document.getElementById('stopTypeGroup').style.display = isSection ? 'none' : '';
       document.getElementById('stopTimeGroup').style.display = isSection ? 'none' : '';
       document.getElementById('stopNoteGroup').style.display = isSection ? 'none' : '';
       document.getElementById('stopMapUrlGroup').style.display = isSection ? 'none' : '';
@@ -2333,27 +2390,33 @@
         ? '例如：🌵 約書亞樹國家公園'
         : '例如：Hidden Valley 隱秘谷步道';
     }
-    window.openStopModal = function(dayIdx, stopIdx = null, insertAt = null) {
-      document.getElementById('stopModalTitle').textContent = stopIdx === null
-        ? (insertAt !== null
-            ? `新增細項至該大標底下`
-            : `新增 Day ${itineraryData[dayIdx].day} 景點／大標／充電站`)
-        : `編輯 Day ${itineraryData[dayIdx].day} 內容`;
+
+    window.openStopModal = function(dayIdx, stopIdx = null, insertAt = null, defaultType = 'afternoon') {
+      const isEditing = stopIdx !== null;
+      const data = isEditing
+        ? itineraryData[dayIdx].stops[stopIdx]
+        : { type: defaultType, time: '', title: '', note: '', mapUrl: '' };
+      const activeType = data.type || 'afternoon';
+      const isSection = activeType === 'section';
+
+      document.getElementById('stopModalTitle').textContent = isEditing
+        ? (isSection ? '編輯區域大標' : `編輯 Day ${itineraryData[dayIdx].day} 景點`)
+        : (isSection
+            ? `新增 Day ${itineraryData[dayIdx].day} 區域大標`
+            : (insertAt !== null ? '新增景點至此大標底下' : `新增 Day ${itineraryData[dayIdx].day} 景點`));
+
       document.getElementById('stopDayIdx').value = String(dayIdx);
-      document.getElementById('stopIdx').value = stopIdx === null ? '' : String(stopIdx);
+      document.getElementById('stopIdx').value = isEditing ? String(stopIdx) : '';
       document.getElementById('stopInsertAt').value = insertAt === null ? '' : String(insertAt);
 
-      const data = stopIdx === null
-        ? { type: 'afternoon', time: '', title: '', note: '', mapUrl: '' }
-        : itineraryData[dayIdx].stops[stopIdx];
-
-      stopTypeSelect.value = data.type || 'afternoon';
+      setActiveStopType(activeType);
       document.getElementById('stopTime').value = data.time || '';
       document.getElementById('stopTitle').value = data.title || '';
       document.getElementById('stopNote').value = data.note || '';
       document.getElementById('stopMapUrl').value = data.mapUrl || '';
       syncStopModalFields();
       stopModal.classList.add('open');
+      setTimeout(() => document.getElementById('stopTitle').focus(), 50);
     };
 
     window.moveStop = function(dayIdx, stopIdx, delta) {
@@ -2415,7 +2478,7 @@
       const dayIdx = Number(document.getElementById('stopDayIdx').value);
       const stopIdxRaw = document.getElementById('stopIdx').value;
       const insertAtRaw = document.getElementById('stopInsertAt').value;
-      const type = stopTypeSelect.value;
+      const type = stopTypeInput.value;
       const entry = type === 'section'
         ? { type: 'section', title: document.getElementById('stopTitle').value.trim() }
         : {
