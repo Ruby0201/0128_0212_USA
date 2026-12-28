@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美西經典國家公園 8 天自駕之旅 (1/31 – 2/7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       設計變數 (Outdoor Earthy Palette)
+       ========================================= */
+    :root {
+      --bg-sand: #F5F0E6;
+      --bg-card: #FAF7F2;
+      --bg-white: #FFFFFF;
+      --forest-dark: #2C4234;
+      --forest-mid: #3E5C49;
+      --forest-light: #E6EDE8;
+      --terracotta: #C05621;
+      --terracotta-dark: #9C4221;
+      --terracotta-light: #FBF0EA;
+      --rock-gray: #4A5568;
+      --text-main: #1A202C;
+      --text-sub: #2D3748;
+      --text-muted: #5A6778;
+      --border-color: #E2DACB;
+      --shadow-sm: 0 2px 6px rgba(44, 66, 52, 0.06);
+      --shadow-md: 0 6px 20px rgba(44, 66, 52, 0.10);
+      --shadow-lg: 0 12px 32px rgba(26, 32, 44, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-height) + 16px); /* 手機底部導覽列留白 */
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    /* =========================================
+       共用版面容器
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 40px 0 16px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+
+    /* =========================================
+       1. 主視覺橫幅 (Hero Section)
+       ========================================= */
+    .hero {
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      padding: 40px 16px 32px;
+      background-color: var(--terracotta-dark);
+      background-image:
+        linear-gradient(180deg, rgba(26, 32, 44, 0.52) 0%, rgba(44, 30, 22, 0.68) 55%, rgba(26, 32, 44, 0.85) 100%),
+        url('shutterstock_181331519compress.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(192, 86, 33, 0.88);
+      backdrop-filter: blur(6px);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: clamp(1rem, 2.6vw, 1.25rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       黏性導覽列 (Mobile Bottom / Desktop Top)
+       ========================================= */
+    .sticky-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(44, 66, 52, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =========================================
+       2. 行程總覽 (Route Timeline & Accommodations)
+       ========================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 路線視覺化時間軸 */
+    .route-scroll {
+      overflow-x: auto;
+      padding: 8px 4px 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .route-timeline {
+      display: flex;
+      align-items: center;
+      min-width: max-content;
+      gap: 0;
+    }
+
+    .route-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding: 0 12px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .route-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--forest-mid);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--forest-mid);
+      margin-bottom: 8px;
+      z-index: 2;
+    }
+
+    .route-step.park .route-dot {
+      background: var(--terracotta);
+      box-shadow: 0 0 0 2px var(--terracotta);
+    }
+
+    .route-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .route-day {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .route-arrow {
+      color: var(--terracotta);
+      font-size: 1rem;
+      font-weight: 900;
+      margin-top: -28px;
+    }
+
+    /* 按鈕樣式 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-forest {
+      background: var(--forest-dark);
+      color: #fff;
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-mid);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-color);
+      color: var(--text-sub);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-sand);
+      border-color: var(--rock-gray);
+    }
+
+    .btn-danger {
+      background: #FFF5F5;
+      color: #C53030;
+      border: 1px solid #FED7D7;
+    }
+
+    .btn-danger:hover {
+      background: #FED7D7;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* 互動式住宿表格 */
+    .acc-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .acc-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .acc-item:hover {
+      border-color: var(--forest-mid);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .acc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .acc-date-badge {
+      display: inline-block;
+      background: var(--forest-light);
+      color: var(--forest-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .acc-city {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .acc-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .acc-price {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      background: var(--bg-sand);
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .acc-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .acc-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .acc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--forest-mid);
+      background: var(--forest-light);
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none !important;
+    }
+
+    .acc-link:hover {
+      background: var(--forest-dark);
+      color: #fff;
+    }
+
+    .acc-no-link {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* 住宿編輯 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 32, 44, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      color: var(--forest-dark);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .form-control:focus {
+      border-color: var(--forest-mid);
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* =========================================
+       3. 每日行程卡片 (Accordion + Jump Pills)
+       ========================================= */
+    .day-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      max-width: 100%;
+    }
+
+    .day-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .day-pill.active,
+    .day-pill:hover {
+      background: var(--forest-dark);
+      color: #fff;
+      border-color: var(--forest-dark);
+    }
+
+    .accordion-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .day-card.open {
+      box-shadow: var(--shadow-md);
+      border-color: var(--forest-mid);
+    }
+
+    .day-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--bg-white);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .day-card.open .day-header {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+    }
+
+    .day-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-badge {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .day-drive {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-card.open .day-drive {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .day-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .day-card.open .day-title {
+      color: #FFFFFF;
+    }
+
+    .chevron {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--forest-mid);
+    }
+
+    .day-card.open .chevron {
+      transform: rotate(180deg);
+      color: #FFFFFF;
+    }
+
+    .day-body {
+      display: none;
+      padding: 18px 20px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .day-card.open .day-body {
+      display: block;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .slot-item {
+      display: flex;
+      gap: 12px;
+      position: relative;
+    }
+
+    .slot-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 22px;
+      bottom: -14px;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .slot-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 0 0 2px var(--terracotta);
+      margin-top: 4px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .slot-dot.morning { background: #D69E2E; box-shadow: 0 0 0 2px #D69E2E; }
+    .slot-dot.afternoon { background: var(--terracotta); box-shadow: 0 0 0 2px var(--terracotta); }
+    .slot-dot.evening { background: var(--forest-dark); box-shadow: 0 0 0 2px var(--forest-dark); }
+    .slot-dot.charge { background: #2B6CB0; box-shadow: 0 0 0 2px #2B6CB0; }
+
+    .charge-badge {
+      display: inline-block;
+      background: #EBF8FF;
+      color: #2B6CB0;
+      border: 1px solid #BEE3F8;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    .slot-content {
+      flex: 1;
+    }
+
+    .slot-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 3px;
+    }
+
+    .slot-desc {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .slot-desc ol, .slot-desc ul {
+      margin: 6px 0 2px 18px;
+    }
+
+    .slot-desc li {
+      margin-bottom: 5px;
+    }
+
+    .winter-perk {
+      display: inline-block;
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      border: 1px solid #F3C6B0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .day-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .stay-tag {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+      background: var(--forest-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none !important;
+      transition: background 0.2s ease;
+    }
+
+    .map-btn:hover {
+      background: var(--terracotta-dark);
+    }
+
+    /* =========================================
+       4. 冬季自駕與實用資訊 (2x2 Grid)
+       ========================================= */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .tip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--forest-dark);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tip-card.accent {
+      border-left-color: var(--terracotta);
+    }
+
+    .tip-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tip-emoji {
+      font-size: 1.4rem;
+    }
+
+    .tip-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .tip-text {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================
+       Tesla 超充攻略與 30% 安全底線
+       ========================================= */
+    .ev-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      margin-bottom: 18px;
+    }
+
+    .ev-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+
+    .ev-table th {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ev-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .ev-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ev-table tbody tr:nth-child(even) {
+      background: var(--bg-card);
+    }
+
+    .ev-date-cell {
+      font-weight: 800;
+      color: var(--forest-dark);
+      white-space: nowrap;
+    }
+
+    .ev-route-cell {
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      white-space: nowrap;
+    }
+
+    .ev-station-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .ev-station-list li {
+      margin-bottom: 4px;
+    }
+
+    .ev-settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ev-setting-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ev-setting-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ev-setting-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      .ev-settings-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* =========================================
+       5. 互動式行前準備清單
+       ========================================= */
+    .progress-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-sand);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--forest-mid), var(--terracotta));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .checklist-cat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checklist-cat h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: var(--bg-sand);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--forest-dark);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item span {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       6. 頁尾 (Footer)
+       ========================================= */
+    footer {
+      margin-top: 40px;
+      background: var(--forest-dark);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 36px 0 28px;
+    }
+
+    .footer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .emergency-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .em-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+
+    .em-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .em-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .em-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.6);
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* =========================================
+       RWD 響應式斷點 (Tablet & Desktop)
+       ========================================= */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .sticky-nav {
+        top: 0;
+        bottom: auto;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .nav-link {
+        flex-direction: row;
+        font-size: 0.92rem;
+        gap: 8px;
+        padding: 8px 18px;
+      }
+
+      section {
+        scroll-margin-top: calc(var(--nav-height) + 16px);
+      }
+
+      .hero {
+        min-height: 320px;
+        padding-top: calc(var(--nav-height) + 40px);
+        padding-bottom: 40px;
+      }
+
+      .acc-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .checklist-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .emergency-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* =========================================
+       Toast 通知
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    /* =========================================
+       編輯模式 (Edit Mode) 樣式
+       ========================================= */
+    .edit-only,
+    .edit-only-block {
+      display: none !important;
+    }
+
+    body.is-editing .edit-only {
+      display: inline-flex !important;
+    }
+
+    body.is-editing .edit-only-block {
+      display: flex !important;
+    }
+
+    .edit-banner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: #D69E2E;
+      color: #1A202C;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.is-editing .edit-banner {
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .edit-banner {
+        top: var(--nav-height);
+      }
+    }
+
+    body.is-editing .editable-text,
+    body.is-editing .itin-editable,
+    body.is-editing .chk-editable {
+      outline: 2px dashed rgba(192, 86, 33, 0.7);
+      outline-offset: 2px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: text;
+    }
+
+    body.is-editing .editable-text:focus,
+    body.is-editing .itin-editable:focus,
+    body.is-editing .chk-editable:focus {
+      outline: 2px solid var(--terracotta);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main) !important;
+    }
+
+    .edit-fab-bar {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--nav-height) + 12px);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .edit-fab-bar {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    .fab-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .fab-btn:hover {
+      background: var(--forest-mid);
+      transform: translateY(-1px);
+    }
+
+    .fab-btn.active {
+      background: var(--terracotta);
+      border-color: #FFFFFF;
+    }
+
+    .fab-sub-group {
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    body.is-editing .fab-sub-group {
+      display: flex;
+    }
+
+    .slot-actions {
+      margin-top: 6px;
+    }
+
+    .slot-del-btn,
+    .chk-del-btn {
+      background: #FFF5F5;
+      color: #C53030;
+      border: 1px solid #FED7D7;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+    }
+
+    .slot-del-btn:hover,
+    .chk-del-btn:hover {
+      background: #FED7D7;
+    }
+
+    .chk-del-btn {
+      margin-left: auto;
+      padding: 2px 6px;
+    }
+
+    .checklist-add-row {
+      margin-top: 10px;
+      gap: 6px;
+    }
+
+    .checklist-add-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 快速跳轉導覽列 (Sticky Nav) -->
+  <nav class="sticky-nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a href="#overview" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon></svg>
+        <span>行程總覽</span>
+      </a>
+      <a href="#itinerary" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>每日詳情</span>
+      </a>
+      <a href="#tips" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>自駕須知</span>
+      </a>
+      <a href="#checklist" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span>行前清單</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 編輯模式頂部提示列 -->
+  <div class="edit-banner">
+    ✏️ 編輯模式已開啟：點擊虛線框內的文字即可直接修改，所有變更都會自動儲存。
+  </div>
+
+  <!-- 浮動編輯模式工具列 -->
+  <div class="edit-fab-bar">
+    <div class="fab-sub-group">
+      <button type="button" class="fab-btn" style="background:#2C4234;" onclick="exportUpdatedHtml()">💾 匯出 HTML 檔案</button>
+      <button type="button" class="fab-btn" style="background:#742A2A;" onclick="resetAllContent()">↺ 還原預設內容</button>
+    </div>
+    <button type="button" class="fab-btn" id="toggleEditBtn" onclick="toggleEditMode()">✏️ 開啟編輯模式</button>
+  </div>
+
+  <!-- 1. 主視覺橫幅 (Hero Section) -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge editable-text" data-key="hero-badge" contenteditable="true">🏜️ 冬季限定自駕攻略・離線可用</div>
+      <h1 class="editable-text" data-key="hero-title" contenteditable="true">美西經典國家公園 8 天自駕之旅</h1>
+      <p class="hero-subtitle editable-text" data-key="hero-subtitle" contenteditable="true">1/31 – 2/7 ｜ 洛杉磯進出・冬季深度漫遊</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. 行程總覽區塊 (Trip Overview & Route Map) -->
+    <section id="overview">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon></svg>
+        </div>
+        <div>
+          <h2 class="section-title">行程總覽與住宿據點</h2>
+          <p class="section-subtitle">環狀順時針經典路線・不走回頭路</p>
+        </div>
+      </div>
+
+      <!-- 路線視覺化時間軸 -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 12px;">
+          <span>🧭 路線視覺化時間軸</span>
+        </div>
+        <div class="route-scroll">
+          <div class="route-timeline">
+            <div class="route-step">
+              <div class="route-dot"></div>
+              <div class="route-name">LA 洛杉磯</div>
+              <div class="route-day">1/31 出發</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step park">
+              <div class="route-dot"></div>
+              <div class="route-name">約書亞樹</div>
+              <div class="route-day">Day 1 露營</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step">
+              <div class="route-dot"></div>
+              <div class="route-name">Williams</div>
+              <div class="route-day">Day 2 66號公路</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step park">
+              <div class="route-dot"></div>
+              <div class="route-name">大峽谷南緣</div>
+              <div class="route-day">Day 3 Tusayan</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step">
+              <div class="route-dot"></div>
+              <div class="route-name">佩吉市 Page</div>
+              <div class="route-day">Day 4 馬蹄灣</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step park">
+              <div class="route-dot"></div>
+              <div class="route-name">錫安國家公園</div>
+              <div class="route-day">Day 5 Springdale</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step">
+              <div class="route-dot"></div>
+              <div class="route-name">拉斯維加斯</div>
+              <div class="route-day">Day 6 賭城</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step park">
+              <div class="route-dot"></div>
+              <div class="route-name">死亡谷</div>
+              <div class="route-day">Day 7 露營</div>
+            </div>
+            <div class="route-arrow">➔</div>
+            <div class="route-step">
+              <div class="route-dot"></div>
+              <div class="route-name">LA 洛杉磯</div>
+              <div class="route-day">2/7 返程</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動式住宿據點一覽表 -->
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">🏨 互動式住宿據點一覽（自動儲存）</div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary btn-sm" id="addAccBtn">＋ 新增住宿</button>
+            <button class="btn btn-outline btn-sm" id="resetAccBtn">重設為預設值</button>
+          </div>
+        </div>
+        <div class="acc-list" id="accList">
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">1/31 (Day 1)</span>
+              <div class="acc-city">約書亞樹露營</div>
+              <div class="acc-name">Jumbo Rocks Campground</div>
+            </div>
+            <span class="acc-price">約 $30/晚</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://www.recreation.gov/camping/campgrounds/272300" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(0)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(0)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/1 (Day 2)</span>
+              <div class="acc-city">Williams 飯店</div>
+              <div class="acc-name">Hampton Inn Williams</div>
+            </div>
+            <span class="acc-price">約 NT$3,723</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://maps.google.com/?q=Hampton+Inn+Williams+AZ" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(1)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(1)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/2 (Day 3)</span>
+              <div class="acc-city">Tusayan 飯店</div>
+              <div class="acc-name">Red Feather Lodge</div>
+            </div>
+            <span class="acc-price">約 NT$3,800</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://maps.google.com/?q=Red+Feather+Lodge+Tusayan+AZ" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(2)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(2)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/3 (Day 4)</span>
+              <div class="acc-city">Page 市區飯店</div>
+              <div class="acc-name">Garner by IHG Page</div>
+            </div>
+            <span class="acc-price">約 NT$2,283</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://maps.google.com/?q=Garner+Hotel+Page+AZ" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(3)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(3)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/4 (Day 5)</span>
+              <div class="acc-city">Springdale 飯店</div>
+              <div class="acc-name">Hyatt Place Springdale</div>
+            </div>
+            <span class="acc-price">約 NT$3,916</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://maps.google.com/?q=Hyatt+Place+Springdale+Zion+National+Park" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(4)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(4)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/5 (Day 6)</span>
+              <div class="acc-city">Las Vegas 飯店</div>
+              <div class="acc-name">Flamingo Las Vegas</div>
+            </div>
+            <span class="acc-price">約 NT$4,156</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://maps.google.com/?q=Flamingo+Las+Vegas+Hotel+Casino" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(5)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(5)">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">2/6 (Day 7)</span>
+              <div class="acc-city">死亡谷露營</div>
+              <div class="acc-name">Furnace Creek Campground</div>
+            </div>
+            <span class="acc-price">約 $30/晚</span>
+          </div>
+          <div class="acc-footer">
+            <a href="https://www.recreation.gov/camping/campgrounds/232496" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(6)">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(6)">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 3. 每日行程卡片區塊 (Daily Itinerary Cards) -->
+    <section id="itinerary">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <div>
+          <h2 class="section-title">每日行程詳情</h2>
+          <p class="section-subtitle">點擊展開當天時間軸與 Google Maps 一鍵導航</p>
+        </div>
+      </div>
+
+      <div class="day-pills-wrap">
+        <div class="day-pills" id="dayPills">
+        <button class="day-pill active" data-day="1">Day 1</button>
+      
+        <button class="day-pill " data-day="2">Day 2</button>
+      
+        <button class="day-pill " data-day="3">Day 3</button>
+      
+        <button class="day-pill " data-day="4">Day 4</button>
+      
+        <button class="day-pill " data-day="5">Day 5</button>
+      
+        <button class="day-pill " data-day="6">Day 6</button>
+      
+        <button class="day-pill " data-day="7">Day 7</button>
+      
+        <button class="day-pill " data-day="8">Day 8</button>
+      </div>
+        <div class="accordion-controls">
+          <button class="btn btn-outline btn-sm" id="expandAllBtn">展開全部</button>
+          <button class="btn btn-outline btn-sm" id="collapseAllBtn">收合全部</button>
+        </div>
+      </div>
+
+      <div id="itineraryContainer">
+        <article class="day-card open" id="day-card-1">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="true" onclick="if(!event.target.closest('.itin-editable')) toggleDay(1)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 1・<span class="itin-editable" contenteditable="true" onblur="updateItinField(0, 'date', this.innerText)">1/31 (日)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(0, 'drive', this.innerText)">2.5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(0, 'title', this.innerText)">洛杉磯 ➔ 約書亞樹國家公園</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(0, 0, 'label', this.innerHTML)">上午 (10:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(0, 0, 'html', this.innerHTML)">從洛杉磯睡飽出發（途經超市採買晚餐食材與飲用水）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(0, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(0, 1, 'label', this.innerHTML)">下午 (14:00～17:00) 約書亞樹必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(0, 1, 'html', this.innerHTML)"><ol><li><strong>Hidden Valley 隱秘谷步道</strong>：1 英里平緩環線，30 分鐘走完，被巨石與約書亞樹包圍。</li><li><strong>Cap Rock 奇岩區</strong>：免爬山，下車即拍經典怪石與約書亞樹。</li><li><strong>Keys View 制高點日落</strong>：開車直達海拔 5,185 英尺，俯瞰科切拉山谷與聖安德烈亞斯斷層夕陽（冬季山頂風大極冷，務必穿防風羽絨衣）。</li></ol></div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(0, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(0, 2, 'label', this.innerHTML)">晚上 / 露營</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(0, 2, 'html', this.innerHTML)">在營地生火煮晚餐，抬頭看國際暗空公園銀河（2 月初無光害極震撼）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(0, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(0)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(0, 'stay', this.innerText)">Jumbo Rocks Campground（約 $30/晚）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(0)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Los+Angeles,+CA/Hidden+Valley+Nature+Trail,+Twentynine+Palms,+CA/Keys+View,+Twentynine+Palms,+CA/Jumbo+Rocks+Campground,+CA" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-2">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(2)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 2・<span class="itin-editable" contenteditable="true" onblur="updateItinField(1, 'date', this.innerText)">2/1 (一)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(1, 'drive', this.innerText)">4.5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(1, 'title', this.innerText)">約書亞樹 ➔ 金曼 ➔ Williams</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(1, 0, 'label', this.innerHTML)">早上 (08:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(1, 0, 'html', this.innerHTML)">看營地巨石日出、輕鬆收帳篷。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(1, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(1, 1, 'label', this.innerHTML)">中午 (12:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(1, 1, 'html', this.innerHTML)">沿 40 號公路往東，在 66 號公路起點小鎮 <strong>Kingman（金曼）</strong> 吃美式漢堡午餐、拍歷史火車頭。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(1, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(1, 2, 'label', this.innerHTML)">下午 (15:30) / 住宿</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(1, 2, 'html', this.innerHTML)">抵達海拔較高的森林鐵道小鎮 Williams，入住飯店後逛 66 號公路復古主街、吃美式牛排晚餐早早休息。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(1, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(1)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(1, 'stay', this.innerText)">Hampton Inn Williams（約 NT$3,723）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(1)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Jumbo+Rocks+Campground,+CA/Kingman,+AZ/Williams,+AZ" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-3">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(3)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 3・<span class="itin-editable" contenteditable="true" onblur="updateItinField(2, 'date', this.innerText)">2/2 (二)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(2, 'drive', this.innerText)">1 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(2, 'title', this.innerText)">Williams ➔ 大峽谷南緣 ➔ Tusayan</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(2, 0, 'label', this.innerHTML)">早上 (09:00)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(2, 0, 'html', this.innerHTML)">飯店吃完免費熱食早餐，開車 1 小時從南門進大峽谷。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(2, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(2, 1, 'label', this.innerHTML)">上午～下午 大峽谷南緣必做 <span class="winter-perk">冬季獨家福利</span></span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(2, 1, 'html', this.innerHTML)"><ol><li><strong>Mather Point ＆ Yavapai 地質博物館</strong>：停好車步行即達，看最經典的大峽谷全景。</li><li><strong>自駕 Hermit Road 西緣景觀線（2 月限定！）</strong>：每年 3～11 月禁止私家車、只能搭接駁車；2 月冬季開放私家車直接開進去，沿途停靠 Hopi Point、Mohave Point、The Abyss 俯瞰科羅拉多河。</li><li><strong>Hopi Point 日落</strong>：南緣公認最美夕陽點，看岩壁從金黃轉為深紫。</li></ol></div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(2, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(2, 2, 'label', this.innerHTML)">晚上 (18:00) / 住宿</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(2, 2, 'html', this.innerHTML)">開 10 分鐘回南門外 Tusayan 吃晚餐入住。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(2, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(2)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(2, 'stay', this.innerText)">Red Feather Lodge（約 NT$3,800）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(2)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Williams,+AZ/Mather+Point,+AZ/Hopi+Point,+AZ/Tusayan,+AZ" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-4">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(4)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 4・<span class="itin-editable" contenteditable="true" onblur="updateItinField(3, 'date', this.innerText)">2/3 (三)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(3, 'drive', this.innerText)">2.5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(3, 'title', this.innerText)">大峽谷東緣 ➔ 佩吉市 Page</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(3, 0, 'label', this.innerHTML)">早上 (09:00) 大峽谷東緣必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(3, 0, 'html', this.innerHTML)">不走回頭路，直接沿 <strong>Desert View Drive（64 號公路東線）</strong> 往佩吉方向開，順路停靠 Grandview Point 與終點 <strong>Desert View Watchtower（沙漠景觀瞭望塔）</strong> 登塔拍峽谷大轉彎。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(3, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(3, 1, 'label', this.innerHTML)">中午 (13:00)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(3, 1, 'html', this.innerHTML)">抵達 Page 市區入住、吃德州煙燻烤肉（Big John's Texas BBQ）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(3, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(3, 2, 'label', this.innerHTML)">下午 (15:30) Page 必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(3, 2, 'html', this.innerHTML)">前往 <strong>Horseshoe Bend（馬蹄灣）</strong>，從停車場走約 15 分鐘平坦沙坡，在夕陽斜射時拍 270 度科羅拉多河河灣（傍晚順光不背光、照片最美）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(3, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(3)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(3, 'stay', this.innerText)">Garner by IHG Page（約 NT$2,283）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(3)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Tusayan,+AZ/Desert+View+Watchtower,+AZ/Horseshoe+Bend,+Page,+AZ/Page,+AZ" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-5">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(5)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 5・<span class="itin-editable" contenteditable="true" onblur="updateItinField(4, 'date', this.innerText)">2/4 (四)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(4, 'drive', this.innerText)">2.5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(4, 'title', this.innerText)">Page（下羚羊谷）➔ 錫安國家公園</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(4, 0, 'label', this.innerHTML)">上午 (10:00) Page 必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(4, 0, 'html', this.innerHTML)">參加預約好的 <strong>Dixie's 下羚羊谷導覽</strong>（約 1.5 小時，跟著納瓦霍導遊走進螺旋狀紅砂岩地底拍光影）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(4, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(4, 1, 'label', this.innerHTML)">中午 (12:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(4, 1, 'html', this.innerHTML)">在 Page 吃完午餐後沿 US-89 轉 UT-9 公路前往錫安（穿過 <strong>Zion-Mt. Carmel 百年岩石隧道</strong> 風景極美）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(4, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(4, 2, 'label', this.innerHTML)">下午 (16:00) 錫安必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(4, 2, 'html', this.innerHTML)">先停 <strong>Canyon Overlook Trail</strong>（來回 1 英里、約 40 分鐘，俯瞰整個錫安峽谷大轉彎夕陽），接著開進 Springdale 小鎮入住。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(4, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(4)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(4, 'stay', this.innerText)">Hyatt Place Springdale（約 NT$3,916）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(4)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Page,+AZ/Lower+Antelope+Canyon,+AZ/Canyon+Overlook+Trail,+UT/Springdale,+UT" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-6">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(6)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 6・<span class="itin-editable" contenteditable="true" onblur="updateItinField(5, 'date', this.innerText)">2/5 (五)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(5, 'drive', this.innerText)">3 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(5, 'title', this.innerText)">錫安國家公園 ➔ 拉斯維加斯</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(5, 0, 'label', this.innerHTML)">上午 (08:30) 錫安必做 <span class="winter-perk">冬季獨家福利</span></span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(5, 0, 'html', this.innerHTML)">3～11 月錫安主峽谷必須排隊搭接駁車，2 月冬季完全開放自駕開進 <strong>Zion Canyon Scenic Drive</strong>！<ol><li>沿途停靠 <strong>Court of the Patriarchs（三聖父峰）</strong> 拍照。</li><li>開到終點站 Temple of Sinawava，走完全平坦無坡度的 <strong>Riverside Walk（河濱步道，來回約 45 分鐘）</strong>，看高聳紅岩與冬季冰柱奇景。</li></ol></div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(5, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(5, 1, 'label', this.innerHTML)">中午 (12:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(5, 1, 'html', this.innerHTML)">出發前往拉斯維加斯（經過內華達州時區賺回 1 小時）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(5, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(5, 2, 'label', this.innerHTML)">下午～晚上 / 賭城</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(5, 2, 'html', this.innerHTML)">入住賭城大道中心飯店、吃自助餐或牛排大餐、逛百樂宮噴泉與夜景。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(5, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(5)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(5, 'stay', this.innerText)">Flamingo Las Vegas（約 NT$4,156）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(5)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Springdale,+UT/Temple+of+Sinawava,+UT/Las+Vegas,+NV" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-7">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(7)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 7・<span class="itin-editable" contenteditable="true" onblur="updateItinField(6, 'date', this.innerText)">2/6 (六)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(6, 'drive', this.innerText)">2.5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(6, 'title', this.innerText)">拉斯維加斯 ➔ 死亡谷國家公園</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(6, 0, 'label', this.innerHTML)">早上 (10:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(6, 0, 'html', this.innerHTML)">在 Vegas 睡到自然醒、吃完早午餐再出發。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(6, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(6, 1, 'label', this.innerHTML)">下午 (13:30～17:30) 死亡谷必做（冬季約 20°C 最舒服）</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(6, 1, 'html', this.innerHTML)"><ol><li><strong>Dante's View（但丁觀景台）</strong>：進園前先開上山頂，從 5,475 英尺高空俯瞰整片白色鹽田。</li><li><strong>Badwater Basin（惡水盆地）</strong>：北美海拔最低點（海平面以下 282 英尺），走進六角形白色鹽結晶鹽田拍照。</li><li><strong>Artist's Palette（藝術家調色盤）</strong>：開單行道景觀環線，看礦物質氧化形成的粉紅、青綠與紫色山壁（下午 4 點斜陽色彩最飽和）。</li><li><strong>Mesquite Flat Sand Dunes（梅斯基特平地沙丘）</strong>：看沙漠沙丘日落與光影波紋。</li></ol></div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(6, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(6, 2, 'label', this.innerHTML)">晚上 / 露營</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(6, 2, 'html', this.innerHTML)">在營地搭帳篷，享受全美最大暗空公園的滿天星斗。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(6, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(6)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(6, 'stay', this.innerText)">Furnace Creek Campground（約 $30/晚）</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(6)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Las+Vegas,+NV/Dantes+View,+CA/Badwater+Basin,+CA/Artists+Palette,+CA/Mesquite+Flat+Sand+Dunes,+CA" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="day-card " id="day-card-8">
+          <div class="day-header" role="button" tabindex="0" aria-expanded="false" onclick="if(!event.target.closest('.itin-editable')) toggleDay(8)">
+            <div class="day-header-left">
+              <div class="day-meta">
+                <span class="day-badge">Day 8・<span class="itin-editable" contenteditable="true" onblur="updateItinField(7, 'date', this.innerText)">2/7 (日)</span></span>
+                <span class="day-drive">🚗 <span class="itin-editable" contenteditable="true" onblur="updateItinField(7, 'drive', this.innerText)">4.5～5 hr</span></span>
+              </div>
+              <div class="day-title itin-editable" contenteditable="true" onblur="updateItinField(7, 'title', this.innerText)">死亡谷 ➔ 洛杉磯</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="day-body">
+            <div class="slot-list">
+              
+                <div class="slot-item">
+                  <div class="slot-dot morning"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(7, 0, 'label', this.innerHTML)">早上 (06:45) 死亡谷必做</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(7, 0, 'html', this.innerHTML)">開 5 分鐘到 <strong>Zabriskie Point</strong> 看黃金波浪惡地日出（整趟旅程最經典晨景）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(7, 0)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot afternoon"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(7, 1, 'label', this.innerHTML)">上午 (09:30)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(7, 1, 'html', this.innerHTML)">回營地收帳篷、在 Furnace Creek 加滿油（園區內油價貴，加夠開出沙漠即可，出園到 Baker 或 Barstow 再加滿）。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(7, 1)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="slot-item">
+                  <div class="slot-dot evening"></div>
+                  <div class="slot-content">
+                    <div class="slot-label">
+                      <span class="itin-editable" contenteditable="true" onblur="updateSlotField(7, 2, 'label', this.innerHTML)">下午 (15:00)</span>
+                    </div>
+                    <div class="slot-desc itin-editable" contenteditable="true" onblur="updateSlotField(7, 2, 'html', this.innerHTML)">順利抵達洛杉磯還車或前往機場搭機。</div>
+                    <div class="slot-actions edit-only">
+                      <button type="button" class="slot-del-btn" onclick="deleteSlot(7, 2)">刪除此時段</button>
+                    </div>
+                  </div>
+                </div>
+              
+            </div>
+            <div class="edit-only-block" style="margin-bottom: 14px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(7)">＋ 新增時段 / 亮點</button>
+            </div>
+            <div class="day-footer">
+              <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="true" onblur="updateItinField(7, 'stay', this.innerText)">洛杉磯 / 返程</span></div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(7)">🔗 編輯地圖連結</button>
+                <a href="https://www.google.com/maps/dir/Furnace+Creek+Campground,+CA/Zabriskie+Point,+CA/Baker,+CA/Los+Angeles,+CA" target="_blank" rel="noopener noreferrer" class="map-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  開啟 Google Maps 路線
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 冬季自駕與實用資訊區塊 -->
+    <section id="tips">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </div>
+        <div>
+          <h2 class="section-title">冬季自駕與實用須知</h2>
+          <p class="section-subtitle">安全上路與省錢攻略必讀</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-head">
+            <span class="tip-emoji">❄️</span>
+            <h3 class="tip-title editable-text" data-key="tip1-title" contenteditable="true">冬季路況與保暖</h3>
+          </div>
+          <p class="tip-text editable-text" data-key="tip1-text" contenteditable="true">大峽谷與錫安國家公園冬季低溫、積雪與結冰提醒：務必採用洋蔥式穿搭（防風羽絨衣、毛帽、手套），並穿著防滑健行鞋。車內隨時備妥額外保暖衣物與充足飲水。</p>
+        </div>
+
+        <div class="tip-card accent">
+          <div class="tip-head">
+            <span class="tip-emoji">📶</span>
+            <h3 class="tip-title editable-text" data-key="tip2-title" contenteditable="true">離線地圖與訊號</h3>
+          </div>
+          <p class="tip-text editable-text" data-key="tip2-text" contenteditable="true">國家公園內無網路區域非常多，出發前務必在有 Wi-Fi 的地方事先下載 Google Maps 離線地圖，並將重要的訂房、營地與下羚羊谷導覽確認單截圖保存。</p>
+        </div>
+
+        <div class="tip-card accent">
+          <div class="tip-head">
+            <span class="tip-emoji">⛽</span>
+            <h3 class="tip-title editable-text" data-key="tip3-title" contenteditable="true">油車與電車 (EV) 補給</h3>
+          </div>
+          <p class="tip-text editable-text" data-key="tip3-text" contenteditable="true">長距離沙漠路段（如前往死亡谷、大峽谷途中）加油站與充電樁稀疏，建議油量低於一半即補給；死亡谷園內油價昂貴，加夠開出沙漠至 Baker 或 Barstow 再加滿。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-head">
+            <span class="tip-emoji">🎫</span>
+            <h3 class="tip-title editable-text" data-key="tip4-title" contenteditable="true">國家公園門票</h3>
+          </div>
+          <p class="tip-text editable-text" data-key="tip4-text" contenteditable="true">強烈建議購買「America the Beautiful」國家公園年票（$80/車，效期一年），涵蓋本次 4 座國家公園（約書亞樹、大峽谷、錫安、死亡谷）。單次買門票總計超過 $130，買年票最划算！</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-title" style="margin-bottom: 12px;">
+          <span>🔋 冬季美西開特斯拉「保底 30%」三個必做設定</span>
+        </div>
+        <div class="ev-settings-grid">
+          <div class="ev-setting-card">
+            <div class="ev-setting-title editable-text" data-key="ev-set1-title">1. 露營與飯店過夜關閉「哨兵模式」</div>
+            <p class="ev-setting-desc editable-text" data-key="ev-set1-desc">約書亞樹、大峽谷、死亡谷 2 月夜間氣溫常在 0°C 上下，開啟哨兵模式（Sentry Mode）一晚會掉 7%～10% 電量，停在安全營地或飯店時建議手動關閉。</p>
+          </div>
+          <div class="ev-setting-card">
+            <div class="ev-setting-title editable-text" data-key="ev-set2-title">2. 善用「座椅加熱」取代高溫暖氣</div>
+            <p class="ev-setting-desc editable-text" data-key="ev-set2-desc">熱泵空調在零下環境耗電較明顯，行車時將空調設在 20°C～21°C 並搭配座椅加熱，可省下約 10%～15% 電力。</p>
+          </div>
+          <div class="ev-setting-card">
+            <div class="ev-setting-title editable-text" data-key="ev-set3-title">3. 導航直接設定「下一座超充站」</div>
+            <p class="ev-setting-desc editable-text" data-key="ev-set3-desc">即使還不想馬上充電，把導航目的地設為超充站，系統會在抵達前自動幫電池預熱，讓充電速度維持在最高峰、縮短等待時間。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 互動式行前準備清單 -->
+    <section id="checklist">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        </div>
+        <div>
+          <h2 class="section-title">互動式行前準備清單</h2>
+          <p class="section-subtitle">勾選進度自動儲存於瀏覽器，離線也能核對</p>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>準備進度</span>
+          <span id="progressText">已完成 0/14 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="checklist-grid" id="checklistContainer">
+        <div class="checklist-cat">
+          <h3>🪪 證件與自駕文件</h3>
+          
+            <div class="check-item">
+              <input type="checkbox" id="doc-1" onchange="toggleCheck('doc-1', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(0, 0, this.innerText)" onclick="if(!isEditMode) document.getElementById('doc-1').click()">護照正本（效期 6 個月以上）</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(0, 0)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="doc-2" onchange="toggleCheck('doc-2', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(0, 1, this.innerText)" onclick="if(!isEditMode) document.getElementById('doc-2').click()">國際駕照 (IDP)</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(0, 1)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="doc-3" onchange="toggleCheck('doc-3', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(0, 2, this.innerText)" onclick="if(!isEditMode) document.getElementById('doc-3').click()">台灣駕照正本</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(0, 2)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="doc-4" onchange="toggleCheck('doc-4', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(0, 3, this.innerText)" onclick="if(!isEditMode) document.getElementById('doc-4').click()">租車確認單（紙本或離線截圖）</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(0, 3)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="doc-5" onchange="toggleCheck('doc-5', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(0, 4, this.innerText)" onclick="if(!isEditMode) document.getElementById('doc-5').click()">旅遊平安險 / 租車保險單</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(0, 4)" title="刪除項目">✕</button>
+            </div>
+          
+          <div class="checklist-add-row edit-only-block" style="display:flex;">
+            <input type="text" id="new-chk-0" placeholder="新增項目..." onkeydown="if(event.key==='Enter') addCheckItem(0)">
+            <button type="button" class="btn btn-forest btn-sm" onclick="addCheckItem(0)">＋</button>
+          </div>
+        </div>
+      
+        <div class="checklist-cat">
+          <h3>🧥 冬季與戶外裝備</h3>
+          
+            <div class="check-item">
+              <input type="checkbox" id="gear-1" onchange="toggleCheck('gear-1', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(1, 0, this.innerText)" onclick="if(!isEditMode) document.getElementById('gear-1').click()">防風保暖羽絨外套</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(1, 0)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="gear-2" onchange="toggleCheck('gear-2', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(1, 1, this.innerText)" onclick="if(!isEditMode) document.getElementById('gear-2').click()">毛帽、圍巾與保暖手套</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(1, 1)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="gear-3" onchange="toggleCheck('gear-3', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(1, 2, this.innerText)" onclick="if(!isEditMode) document.getElementById('gear-3').click()">太陽眼鏡（雪地與沙漠反光強）</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(1, 2)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="gear-4" onchange="toggleCheck('gear-4', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(1, 3, this.innerText)" onclick="if(!isEditMode) document.getElementById('gear-4').click()">保溫瓶（裝熱水超重要）</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(1, 3)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="gear-5" onchange="toggleCheck('gear-5', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(1, 4, this.innerText)" onclick="if(!isEditMode) document.getElementById('gear-5').click()">防滑健行鞋 / 登山鞋</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(1, 4)" title="刪除項目">✕</button>
+            </div>
+          
+          <div class="checklist-add-row edit-only-block" style="display:flex;">
+            <input type="text" id="new-chk-1" placeholder="新增項目..." onkeydown="if(event.key==='Enter') addCheckItem(1)">
+            <button type="button" class="btn btn-forest btn-sm" onclick="addCheckItem(1)">＋</button>
+          </div>
+        </div>
+      
+        <div class="checklist-cat">
+          <h3>🔌 車用與電子設備</h3>
+          
+            <div class="check-item">
+              <input type="checkbox" id="tech-1" onchange="toggleCheck('tech-1', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(2, 0, this.innerText)" onclick="if(!isEditMode) document.getElementById('tech-1').click()">車用手機架</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(2, 0)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="tech-2" onchange="toggleCheck('tech-2', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(2, 1, this.innerText)" onclick="if(!isEditMode) document.getElementById('tech-2').click()">車充頭與充電線</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(2, 1)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="tech-3" onchange="toggleCheck('tech-3', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(2, 2, this.innerText)" onclick="if(!isEditMode) document.getElementById('tech-3').click()">行動電源（低溫耗電快）</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(2, 2)" title="刪除項目">✕</button>
+            </div>
+          
+            <div class="check-item">
+              <input type="checkbox" id="tech-4" onchange="toggleCheck('tech-4', this.checked)">
+              <span class="chk-editable" contenteditable="true" onblur="updateCheckLabel(2, 3, this.innerText)" onclick="if(!isEditMode) document.getElementById('tech-4').click()">Google Maps 離線地圖確認</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(2, 3)" title="刪除項目">✕</button>
+            </div>
+          
+          <div class="checklist-add-row edit-only-block" style="display:flex;">
+            <input type="text" id="new-chk-2" placeholder="新增項目..." onkeydown="if(event.key==='Enter') addCheckItem(2)">
+            <button type="button" class="btn btn-forest btn-sm" onclick="addCheckItem(2)">＋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. 頁尾與緊急聯絡資訊 -->
+  <footer>
+    <div class="container">
+      <div class="footer-title">🚨 緊急聯絡資訊（建議出發前填妥）</div>
+      <div class="emergency-grid">
+        <div class="emergency-card">
+          <div class="em-label">美國報警 / 急救 / 消防</div>
+          <div class="em-value editable-text" data-key="em-911" contenteditable="true">911</div>
+        </div>
+        <div class="emergency-card">
+          <div class="em-label">租車公司道路救援電話（可自訂儲存）</div>
+          <input type="text" class="em-input" id="roadsideInput" placeholder="點此輸入租車公司救援專線...">
+        </div>
+        <div class="emergency-card">
+          <div class="em-label">駐洛杉磯辦事處急難救助（24 小時）</div>
+          <div class="em-value editable-text" data-key="em-teco" style="color: #FBD38D;" contenteditable="true">+1 (213) 923-3591</div>
+        </div>
+      </div>
+      <div class="footer-note">
+        美西經典國家公園 8 天冬季自駕指南 (1/31 – 2/7) ｜ 祝您旅途平安、滿載銀河與紅岩回憶！
+      </div>
+    </div>
+  </footer>
+
+  <!-- 住宿新增/編輯 Modal -->
+  <div class="modal-overlay" id="accModal">
+    <div class="modal">
+      <h3 id="modalTitle">編輯住宿資訊</h3>
+      <form id="accForm">
+        <input type="hidden" id="accId">
+        <div class="form-group">
+          <label for="accDate">日期 / 天數 *</label>
+          <input type="text" id="accDate" class="form-control" placeholder="例如：1/31 (Day 1)" required="">
+        </div>
+        <div class="form-group">
+          <label for="accCity">城市 / 區域 *</label>
+          <input type="text" id="accCity" class="form-control" placeholder="例如：約書亞樹露營" required="">
+        </div>
+        <div class="form-group">
+          <label for="accName">住宿名稱 *</label>
+          <input type="text" id="accName" class="form-control" placeholder="例如：Jumbo Rocks Campground" required="">
+        </div>
+        <div class="form-group">
+          <label for="accPrice">價格 / 備註</label>
+          <input type="text" id="accPrice" class="form-control" placeholder="例如：約 $30/晚">
+        </div>
+        <div class="form-group">
+          <label for="accUrl">訂房 / Google Maps 連結</label>
+          <input type="url" id="accUrl" class="form-control" placeholder="貼上 https:// 開頭的連結">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">取消</button>
+          <button type="submit" class="btn btn-forest">儲存變更</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast show" id="toast">已自動儲存</div>
+
+  <script>
+    // =========================================
+    // 共用工具函式與 Toast 通知
+    // =========================================
+    let isEditMode = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================
+    // 預設資料與 Storage Keys
+    // =========================================
+    const TEXT_STORAGE_KEY = 'sw_trip_texts_v1';
+    const ACC_STORAGE_KEY = 'sw_trip_accs_v1';
+    const ITIN_STORAGE_KEY = 'sw_trip_itin_v2';
+    const CHK_STORAGE_KEY = 'sw_trip_chk_v1';
+    const CHK_STATE_KEY = 'sw_trip_chk_state_v1';
+    const ROADSIDE_KEY = 'sw_trip_roadside_v1';
+
+    const DEFAULT_ACCOMMODATIONS = [
+      { date: '1/31 (Day 1)', city: '約書亞樹露營', name: 'Jumbo Rocks Campground', price: '約 $30/晚', url: 'https://www.recreation.gov/camping/campgrounds/272300' },
+      { date: '2/1 (Day 2)', city: 'Williams 飯店', name: 'Hampton Inn Williams', price: '約 NT$3,723', url: 'https://maps.google.com/?q=Hampton+Inn+Williams+AZ' },
+      { date: '2/2 (Day 3)', city: 'Tusayan 飯店', name: 'Red Feather Lodge', price: '約 NT$3,800', url: 'https://maps.google.com/?q=Red+Feather+Lodge+Tusayan+AZ' },
+      { date: '2/3 (Day 4)', city: 'Page 市區飯店', name: 'Garner by IHG Page', price: '約 NT$2,283', url: 'https://maps.google.com/?q=Garner+Hotel+Page+AZ' },
+      { date: '2/4 (Day 5)', city: 'Springdale 飯店', name: 'Hyatt Place Springdale', price: '約 NT$3,916', url: 'https://maps.google.com/?q=Hyatt+Place+Springdale+Zion+National+Park' },
+      { date: '2/5 (Day 6)', city: 'Las Vegas 飯店', name: 'Flamingo Las Vegas', price: '約 NT$4,156', url: 'https://maps.google.com/?q=Flamingo+Las+Vegas+Hotel+Casino' },
+      { date: '2/6 (Day 7)', city: '死亡谷露營', name: 'Furnace Creek Campground', price: '約 $30/晚', url: 'https://www.recreation.gov/camping/campgrounds/232496' }
+    ];
+
+    const DEFAULT_ITINERARY = [
+      {
+        day: 1, date: '1/31 (日)', drive: '2.5 hr', title: '洛杉磯 ➔ 約書亞樹國家公園',
+        stay: 'Jumbo Rocks Campground（約 $30/晚）',
+        mapUrl: 'https://www.google.com/maps/dir/Los+Angeles,+CA/Hidden+Valley+Nature+Trail,+Twentynine+Palms,+CA/Keys+View,+Twentynine+Palms,+CA/Jumbo+Rocks+Campground,+CA',
+        slots: [
+          { type: 'morning', label: '上午 (10:30)', html: '從洛杉磯睡飽出發（途經超市採買晚餐食材與飲用水）。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 進園前充電</span> Yucca Valley 超充站', html: '<strong>目標充至 90%</strong>。位於約書亞樹西門外 10 分鐘車程（57220 Twentynine Palms Hwy），旁有超市剛好採買晚餐食材；園區內無快充且露營過夜，務必充飽再進 Jumbo Rocks 營地。' },
+          { type: 'afternoon', label: '下午 (14:00～17:00) 約書亞樹必做', html: '<ol><li><strong>Hidden Valley 隱秘谷步道</strong>：1 英里平緩環線，30 分鐘走完，被巨石與約書亞樹包圍。</li><li><strong>Cap Rock 奇岩區</strong>：免爬山，下車即拍經典怪石與約書亞樹。</li><li><strong>Keys View 制高點日落</strong>：開車直達海拔 5,185 英尺，俯瞰科切拉山谷與聖安德烈亞斯斷層夕陽（冬季山頂風大極冷，務必穿防風羽絨衣）。</li></ol>' },
+          { type: 'evening', label: '晚上 / 露營', html: '在營地生火煮晚餐，抬頭看國際暗空公園銀河（2 月初無光害極震撼）。' }
+        ]
+      },
+      {
+        day: 2, date: '2/1 (一)', drive: '4.5 hr', title: '約書亞樹 ➔ 金曼 ➔ Williams',
+        stay: 'Hampton Inn Williams（約 NT$3,723）',
+        mapUrl: 'https://www.google.com/maps/dir/Jumbo+Rocks+Campground,+CA/Kingman,+AZ/Williams,+AZ',
+        slots: [
+          { type: 'morning', label: '早上 (08:30)', html: '看營地巨石日出、輕鬆收帳篷。若早上電量低於 60%，出北門可先在 <strong>Twentynine Palms 超充站</strong> 補電。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 午餐同步充電</span> Kingman 超充站', html: '<strong>目標充至 90%</strong>（789 W Beale St）。出北門後若電量夠直接開到 Kingman（約 2.5 小時）；在 Kingman 吃美式漢堡午餐、拍歷史火車頭同步補滿，接著一路爬坡上 Williams 抵達時仍會有 50% 以上。' },
+          { type: 'evening', label: '下午 (15:30) / 住宿', html: '抵達海拔較高的森林鐵道小鎮 Williams，入住飯店後逛 66 號公路復古主街、吃美式牛排晚餐早早休息。' }
+        ]
+      },
+      {
+        day: 3, date: '2/2 (二)', drive: '1 hr', title: 'Williams ➔ 大峽谷南緣 ➔ Tusayan',
+        stay: 'Red Feather Lodge（約 NT$3,800）',
+        mapUrl: 'https://www.google.com/maps/dir/Williams,+AZ/Mather+Point,+AZ/Hopi+Point,+AZ/Tusayan,+AZ',
+        slots: [
+          { type: 'charge', label: '<span class="charge-badge">⚡ 出發前充電</span> Williams 超充站', html: '<strong>目標充至 90%</strong>（301 N 7th St）。飯店吃完免費熱食早餐後建議一早先補滿再進園，大峽谷南緣海拔高、2 月極冷（零下氣溫電池耗電快）。' },
+          { type: 'afternoon', label: '上午～下午 大峽谷南緣必做 <span class="winter-perk">冬季獨家福利</span>', html: '<ol><li><strong>Mather Point ＆ Yavapai 地質博物館</strong>：停好車步行即達，看最經典的大峽谷全景。</li><li><strong>自駕 Hermit Road 西緣景觀線（2 月限定！）</strong>：每年 3～11 月禁止私家車、只能搭接駁車；2 月冬季開放私家車直接開進去，沿途停靠 Hopi Point、Mohave Point、The Abyss 俯瞰科羅拉多河。</li><li><strong>Hopi Point 日落</strong>：南緣公認最美夕陽點，看岩壁從金黃轉為深紫。</li></ol>' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 晚上回飯店補電</span> Tusayan 超充站', html: '開 10 分鐘回南門外 Tusayan 吃晚餐入住，超充就在 The Grand Hotel 旁（149 State Route 64），建議<strong>補回 90%</strong> 隔天出發無壓力。' }
+        ]
+      },
+      {
+        day: 4, date: '2/3 (三)', drive: '2.5 hr', title: '大峽谷東緣 ➔ 佩吉市 Page',
+        stay: 'Garner by IHG Page（約 NT$2,283）',
+        mapUrl: 'https://www.google.com/maps/dir/Tusayan,+AZ/Desert+View+Watchtower,+AZ/Horseshoe+Bend,+Page,+AZ/Page,+AZ',
+        slots: [
+          { type: 'morning', label: '早上 (09:00) 大峽谷東緣必做', html: '不走回頭路，直接沿 <strong>Desert View Drive（64 號公路東線）</strong> 往佩吉方向開，順路停靠 Grandview Point 與終點 <strong>Desert View Watchtower（沙漠景觀瞭望塔）</strong> 登塔拍峽谷大轉彎。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 午餐同步充電</span> Page 市區超充站', html: '<strong>目標充至 85%～90%</strong>（Lake Powell Blvd 沿線）。從大峽谷東緣順路開到 Page 僅約 2.5 小時，抵達後邊吃 Big John\'s Texas BBQ 德州煙燻烤肉邊補電。' },
+          { type: 'evening', label: '下午 (15:30) Page 必做', html: '前往 <strong>Horseshoe Bend（馬蹄灣）</strong>，從停車場走約 15 分鐘平坦沙坡，在夕陽斜射時拍 270 度科羅拉多河河灣（傍晚順光不背光、照片最美）。' }
+        ]
+      },
+      {
+        day: 5, date: '2/4 (四)', drive: '2.5 hr', title: 'Page（下羚羊谷）➔ 錫安國家公園',
+        stay: 'Hyatt Place Springdale（約 NT$3,916）',
+        mapUrl: 'https://www.google.com/maps/dir/Page,+AZ/Lower+Antelope+Canyon,+AZ/Canyon+Overlook+Trail,+UT/Springdale,+UT',
+        slots: [
+          { type: 'morning', label: '上午 (10:00) Page 必做', html: '參加預約好的 <strong>Dixie\'s 下羚羊谷導覽</strong>（約 1.5 小時，跟著納瓦霍導遊走進螺旋狀紅砂岩地底拍光影）。' },
+          { type: 'afternoon', label: '中午 (12:30)', html: '在 Page 吃完午餐後沿 US-89 轉 UT-9 公路前往錫安（穿過 <strong>Zion-Mt. Carmel 百年岩石隧道</strong> 風景極美）。若出發前電量有 85% 以上，開 2.5 小時到錫安電量約剩 45%～50%。' },
+          { type: 'evening', label: '下午 (16:00) 錫安必做', html: '先停 <strong>Canyon Overlook Trail</strong>（來回 1 英里、約 40 分鐘，俯瞰整個錫安峽谷大轉彎夕陽），接著開進 Springdale 小鎮入住。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 傍晚入住補電</span> Springdale 超充站', html: '<strong>目標充至 85%～90%</strong>（97 Bumbleberry Ln，Hyatt Place 附近就有新設的 V4 超充），晚上直接補滿。' }
+        ]
+      },
+      {
+        day: 6, date: '2/5 (五)', drive: '3 hr', title: '錫安國家公園 ➔ 拉斯維加斯',
+        stay: 'Flamingo Las Vegas（約 NT$4,156）',
+        mapUrl: 'https://www.google.com/maps/dir/Springdale,+UT/Temple+of+Sinawava,+UT/Las+Vegas,+NV',
+        slots: [
+          { type: 'morning', label: '上午 (08:30) 錫安必做 <span class="winter-perk">冬季獨家福利</span>', html: '3～11 月錫安主峽谷必須排隊搭接駁車，2 月冬季完全開放自駕開進 <strong>Zion Canyon Scenic Drive</strong>！<ol><li>沿途停靠 <strong>Court of the Patriarchs（三聖父峰）</strong> 拍照。</li><li>開到終點站 Temple of Sinawava，走完全平坦無坡度的 <strong>Riverside Walk（河濱步道，來回約 45 分鐘）</strong>，看高聳紅岩與冬季冰柱奇景。</li></ol>' },
+          { type: 'afternoon', label: '中午 (12:30)', html: '出發前往拉斯維加斯（整體是下坡路段非常省電，經過內華達州時區賺回 1 小時）。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 進城先補電</span> 拉斯維加斯大道沿線超充站', html: '<strong>目標充至 90%～95%</strong>（如 LINQ 或 Fashion Show 停車場），為隔天進死亡谷做準備。' },
+          { type: 'evening', label: '下午～晚上 / 賭城', html: '入住賭城大道中心飯店、吃自助餐或牛排大餐、逛百樂宮噴泉與夜景。' }
+        ]
+      },
+      {
+        day: 7, date: '2/6 (六)', drive: '2.5 hr', title: '拉斯維加斯 ➔ 死亡谷國家公園',
+        stay: 'Furnace Creek Campground（約 $30/晚）',
+        mapUrl: 'https://www.google.com/maps/dir/Las+Vegas,+NV/Dantes+View,+CA/Badwater+Basin,+CA/Artists+Palette,+CA/Mesquite+Flat+Sand+Dunes,+CA',
+        slots: [
+          { type: 'morning', label: '早上 (10:30)', html: '在 Vegas 睡到自然醒、吃完早午餐再出發。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 入園前最後補電</span> Pahrump 超充站', html: '<strong>目標充至 90%～95%</strong>（Vegas 往死亡谷必經小鎮）。死亡谷園區極大且<strong>完全沒有任何特斯拉超充站</strong>，務必在進園前 1 小時的 Pahrump 把電補到 90% 以上，才能安心跑完四個景點並露營過夜。' },
+          { type: 'afternoon', label: '下午 (13:30～17:30) 死亡谷必做（冬季約 20°C 最舒服）', html: '<ol><li><strong>Dante\'s View（但丁觀景台）</strong>：進園前先開上山頂，從 5,475 英尺高空俯瞰整片白色鹽田。</li><li><strong>Badwater Basin（惡水盆地）</strong>：北美海拔最低點（海平面以下 282 英尺），走進六角形白色鹽結晶鹽田拍照。</li><li><strong>Artist\'s Palette（藝術家調色盤）</strong>：開單行道景觀環線，看礦物質氧化形成的粉紅、青綠與紫色山壁（下午 4 點斜陽色彩最飽和）。</li><li><strong>Mesquite Flat Sand Dunes（梅斯基特平地沙丘）</strong>：看沙漠沙丘日落與光影波紋。</li></ol>' },
+          { type: 'evening', label: '晚上 / 露營', html: '在營地搭帳篷，享受全美最大暗空公園的滿天星斗。' }
+        ]
+      },
+      {
+        day: 8, date: '2/7 (日)', drive: '4.5～5 hr', title: '死亡谷 ➔ 洛杉磯',
+        stay: '洛杉磯 / 返程',
+        mapUrl: 'https://www.google.com/maps/dir/Furnace+Creek+Campground,+CA/Zabriskie+Point,+CA/Baker,+CA/Los+Angeles,+CA',
+        slots: [
+          { type: 'morning', label: '早上 (06:45) 死亡谷必做', html: '開 5 分鐘到 <strong>Zabriskie Point</strong> 看黃金波浪惡地日出（整趟旅程最經典晨景），接著回營地收帳篷準備往南開出死亡谷。' },
+          { type: 'charge', label: '<span class="charge-badge">⚡ 出沙漠第一站補電</span> Baker 或 Barstow 超充站', html: '<strong>目標充至 85%</strong>。抵達 Baker 或 Barstow（1503 E Main St，120 支超充大站）時電量約剩 35%～45%，在此休息吃午餐並補電，即可輕鬆開回洛杉磯還車。' },
+          { type: 'evening', label: '下午 (15:00)', html: '順利抵達洛杉磯，視電量於還車點附近超充站補電後還車或前往機場搭機。' }
+        ]
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      {
+        title: '🪪 證件與自駕文件',
+        items: [
+          { id: 'doc-1', label: '護照正本（效期 6 個月以上）' },
+          { id: 'doc-2', label: '國際駕照 (IDP)' },
+          { id: 'doc-3', label: '台灣駕照正本' },
+          { id: 'doc-4', label: '租車確認單（紙本或離線截圖）' },
+          { id: 'doc-5', label: '旅遊平安險 / 租車保險單' }
+        ]
+      },
+      {
+        title: '🧥 冬季與戶外裝備',
+        items: [
+          { id: 'gear-1', label: '防風保暖羽絨外套' },
+          { id: 'gear-2', label: '毛帽、圍巾與保暖手套' },
+          { id: 'gear-3', label: '太陽眼鏡（雪地與沙漠反光強）' },
+          { id: 'gear-4', label: '保溫瓶（裝熱水超重要）' },
+          { id: 'gear-5', label: '防滑健行鞋 / 登山鞋' }
+        ]
+      },
+      {
+        title: '🔌 車用與電子設備',
+        items: [
+          { id: 'tech-1', label: '車用手機架' },
+          { id: 'tech-2', label: '車充頭與充電線' },
+          { id: 'tech-3', label: '行動電源（低溫耗電快）' },
+          { id: 'tech-4', label: 'Google Maps 離線地圖確認' }
+        ]
+      }
+    ];
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    let accommodations = loadJson(ACC_STORAGE_KEY, DEFAULT_ACCOMMODATIONS);
+    let itineraryData = loadJson(ITIN_STORAGE_KEY, DEFAULT_ITINERARY);
+    let checklistData = loadJson(CHK_STORAGE_KEY, DEFAULT_CHECKLIST);
+    let checklistState = loadJson(CHK_STATE_KEY, {});
+    let openDays = new Set([1]);
+
+    // =========================================
+    // 靜態文字儲存與編輯模式
+    // =========================================
+    function applySavedTexts() {
+      const saved = loadJson(TEXT_STORAGE_KEY, {});
+      document.querySelectorAll('.editable-text[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (saved[key] !== undefined) {
+          el.textContent = saved[key];
+        }
+        el.contentEditable = isEditMode ? 'true' : 'false';
+      });
+      const roadsideInput = document.getElementById('roadsideInput');
+      if (roadsideInput) {
+        roadsideInput.value = localStorage.getItem(ROADSIDE_KEY) || '';
+      }
+    }
+
+    function bindStaticEditableEvents() {
+      document.querySelectorAll('.editable-text[data-key]').forEach(el => {
+        el.addEventListener('blur', () => {
+          const saved = loadJson(TEXT_STORAGE_KEY, {});
+          saved[el.dataset.key] = el.textContent;
+          localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(saved));
+          showToast('已自動儲存文字變更');
+        });
+      });
+      const roadsideInput = document.getElementById('roadsideInput');
+      if (roadsideInput) {
+        roadsideInput.addEventListener('input', () => {
+          localStorage.setItem(ROADSIDE_KEY, roadsideInput.value);
+        });
+      }
+    }
+
+    window.toggleEditMode = function() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('is-editing', isEditMode);
+      const btn = document.getElementById('toggleEditBtn');
+      if (btn) {
+        btn.classList.toggle('active', isEditMode);
+        btn.textContent = isEditMode ? '✅ 完成編輯' : '✏️ 開啟編輯模式';
+      }
+      document.querySelectorAll('.editable-text, .itin-editable, .chk-editable').forEach(el => {
+        el.contentEditable = isEditMode ? 'true' : 'false';
+      });
+      showToast(isEditMode ? '已開啟編輯模式，點擊虛線框即可修改' : '已結束編輯模式');
+    };
+
+    window.exportUpdatedHtml = function() {
+      const wasEditing = isEditMode;
+      if (wasEditing) toggleEditMode();
+
+      // 複製整份文件 DOM，避免影響目前正在編輯的畫面
+      const clone = document.documentElement.cloneNode(true);
+
+      // 移除編輯模式狀態、提示列、浮動工具列與編輯專用元素
+      const cloneBody = clone.querySelector('body');
+      if (cloneBody) cloneBody.classList.remove('is-editing');
+
+      clone.querySelectorAll('.edit-banner, .edit-fab-bar, .edit-only, .edit-only-block').forEach(el => el.remove());
+
+      // 移除所有 contenteditable 與編輯事件屬性，確保匯出檔為純瀏覽模式
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      clone.querySelectorAll('[onblur]').forEach(el => el.removeAttribute('onblur'));
+
+      // 隱藏 Toast 通知
+      const cloneToast = clone.querySelector('#toast');
+      if (cloneToast) cloneToast.classList.remove('show');
+
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'southwest_roadtrip_guide.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出純瀏覽版 HTML 檔案');
+    };
+
+    window.resetAllContent = function() {
+      if (!window.confirm('確定要將所有文字、住宿、行程與清單還原為預設內容嗎？')) return;
+      [TEXT_STORAGE_KEY, ACC_STORAGE_KEY, ITIN_STORAGE_KEY, CHK_STORAGE_KEY, CHK_STATE_KEY, ROADSIDE_KEY].forEach(k => localStorage.removeItem(k));
+      accommodations = structuredClone(DEFAULT_ACCOMMODATIONS);
+      itineraryData = structuredClone(DEFAULT_ITINERARY);
+      checklistData = structuredClone(DEFAULT_CHECKLIST);
+      checklistState = {};
+      location.reload();
+    };
+
+    // =========================================
+    // 互動式住宿管理
+    // =========================================
+    function renderAccommodations() {
+      const list = document.getElementById('accList');
+      if (!list) return;
+      list.innerHTML = accommodations.map((acc, idx) => `
+        <div class="acc-item">
+          <div class="acc-header">
+            <div>
+              <span class="acc-date-badge">${escapeHtml(acc.date)}</span>
+              <div class="acc-city">${escapeHtml(acc.city)}</div>
+              <div class="acc-name">${escapeHtml(acc.name)}</div>
+            </div>
+            ${acc.price ? `<span class="acc-price">${escapeHtml(acc.price)}</span>` : ''}
+          </div>
+          <div class="acc-footer">
+            ${acc.url
+              ? `<a href="${escapeHtml(acc.url)}" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>`
+              : `<span class="acc-no-link">尚未設定連結</span>`}
+            <div class="acc-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAccModal(${idx})">編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAcc(${idx})">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const accModal = document.getElementById('accModal');
+    const accForm = document.getElementById('accForm');
+
+    window.openAccModal = function(idx = null) {
+      document.getElementById('modalTitle').textContent = idx === null ? '新增住宿資訊' : '編輯住宿資訊';
+      document.getElementById('accId').value = idx === null ? '' : String(idx);
+      const data = idx === null ? { date: '', city: '', name: '', price: '', url: '' } : accommodations[idx];
+      document.getElementById('accDate').value = data.date || '';
+      document.getElementById('accCity').value = data.city || '';
+      document.getElementById('accName').value = data.name || '';
+      document.getElementById('accPrice').value = data.price || '';
+      document.getElementById('accUrl').value = data.url || '';
+      accModal.classList.add('open');
+    };
+
+    window.deleteAcc = function(idx) {
+      accommodations.splice(idx, 1);
+      localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accommodations));
+      renderAccommodations();
+      showToast('已刪除住宿項目');
+    };
+
+    document.getElementById('addAccBtn')?.addEventListener('click', () => openAccModal(null));
+    document.getElementById('cancelModalBtn')?.addEventListener('click', () => accModal.classList.remove('open'));
+    document.getElementById('resetAccBtn')?.addEventListener('click', () => {
+      accommodations = structuredClone(DEFAULT_ACCOMMODATIONS);
+      localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accommodations));
+      renderAccommodations();
+      showToast('住宿清單已重設為預設值');
+    });
+    accModal?.addEventListener('click', (e) => {
+      if (e.target === accModal) accModal.classList.remove('open');
+    });
+    accForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idxRaw = document.getElementById('accId').value;
+      const entry = {
+        date: document.getElementById('accDate').value.trim(),
+        city: document.getElementById('accCity').value.trim(),
+        name: document.getElementById('accName').value.trim(),
+        price: document.getElementById('accPrice').value.trim(),
+        url: document.getElementById('accUrl').value.trim()
+      };
+      if (idxRaw === '') {
+        accommodations.push(entry);
+      } else {
+        accommodations[Number(idxRaw)] = entry;
+      }
+      localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accommodations));
+      renderAccommodations();
+      accModal.classList.remove('open');
+      showToast('住宿資訊已儲存');
+    });
+
+    // =========================================
+    // 每日行程卡片 (Accordion + Edit)
+    // =========================================
+    function renderItinerary() {
+      const pillsEl = document.getElementById('dayPills');
+      const container = document.getElementById('itineraryContainer');
+      if (!pillsEl || !container) return;
+
+      pillsEl.innerHTML = itineraryData.map(item => `
+        <button type="button" class="day-pill ${openDays.has(item.day) ? 'active' : ''}" data-day="${item.day}" onclick="jumpToDay(${item.day})">Day ${item.day}</button>
+      `).join('');
+
+      container.innerHTML = itineraryData.map((item, dayIdx) => {
+        const isOpen = openDays.has(item.day);
+        const editAttr = isEditMode ? 'true' : 'false';
+        return `
+          <article class="day-card ${isOpen ? 'open' : ''}" id="day-card-${item.day}">
+            <div class="day-header" role="button" tabindex="0" aria-expanded="${isOpen}" onclick="if(!event.target.closest('.itin-editable')) toggleDay(${item.day})">
+              <div class="day-header-left">
+                <div class="day-meta">
+                  <span class="day-badge">Day ${item.day}・<span class="itin-editable" contenteditable="${editAttr}" onblur="updateItinField(${dayIdx}, 'date', this.innerText)">${escapeHtml(item.date)}</span></span>
+                  <span class="day-drive">🚗 <span class="itin-editable" contenteditable="${editAttr}" onblur="updateItinField(${dayIdx}, 'drive', this.innerText)">${escapeHtml(item.drive)}</span></span>
+                </div>
+                <div class="day-title itin-editable" contenteditable="${editAttr}" onblur="updateItinField(${dayIdx}, 'title', this.innerText)">${escapeHtml(item.title)}</div>
+              </div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="day-body">
+              <div class="slot-list">
+                ${item.slots.map((slot, slotIdx) => `
+                  <div class="slot-item">
+                    <div class="slot-dot ${escapeHtml(slot.type || 'afternoon')}"></div>
+                    <div class="slot-content">
+                      <div class="slot-label">
+                        <span class="itin-editable" contenteditable="${editAttr}" onblur="updateSlotField(${dayIdx}, ${slotIdx}, 'label', this.innerHTML)">${slot.label}</span>
+                      </div>
+                      <div class="slot-desc itin-editable" contenteditable="${editAttr}" onblur="updateSlotField(${dayIdx}, ${slotIdx}, 'html', this.innerHTML)">${slot.html}</div>
+                      <div class="slot-actions edit-only">
+                        <button type="button" class="slot-del-btn" onclick="deleteSlot(${dayIdx}, ${slotIdx})">刪除此時段</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="edit-only-block" style="margin-bottom: 14px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="addSlot(${dayIdx})">＋ 新增時段 / 亮點</button>
+              </div>
+              <div class="day-footer">
+                <div class="stay-tag">🏨 住宿：<span class="itin-editable" contenteditable="${editAttr}" onblur="updateItinField(${dayIdx}, 'stay', this.innerText)">${escapeHtml(item.stay)}</span></div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <button type="button" class="btn btn-outline btn-sm edit-only" onclick="editMapUrl(${dayIdx})">🔗 編輯地圖連結</button>
+                  <a href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    開啟 Google Maps 路線
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.toggleDay = function(day) {
+      if (openDays.has(day)) {
+        openDays.delete(day);
+      } else {
+        openDays.add(day);
+      }
+      renderItinerary();
+    };
+
+    window.jumpToDay = function(day) {
+      openDays.add(day);
+      renderItinerary();
+      const card = document.getElementById('day-card-' + day);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    document.getElementById('expandAllBtn')?.addEventListener('click', () => {
+      itineraryData.forEach(item => openDays.add(item.day));
+      renderItinerary();
+    });
+    document.getElementById('collapseAllBtn')?.addEventListener('click', () => {
+      openDays.clear();
+      renderItinerary();
+    });
+
+    window.updateItinField = function(dayIdx, field, value) {
+      itineraryData[dayIdx][field] = value;
+      localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
+      showToast('已自動儲存行程變更');
+    };
+
+    window.updateSlotField = function(dayIdx, slotIdx, field, value) {
+      itineraryData[dayIdx].slots[slotIdx][field] = value;
+      localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
+      showToast('已自動儲存時段內容');
+    };
+
+    window.addSlot = function(dayIdx) {
+      itineraryData[dayIdx].slots.push({ type: 'afternoon', label: '新時段', html: '點擊輸入行程內容...' });
+      localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
+      renderItinerary();
+    };
+
+    window.deleteSlot = function(dayIdx, slotIdx) {
+      itineraryData[dayIdx].slots.splice(slotIdx, 1);
+      localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
+      renderItinerary();
+    };
+
+    window.editMapUrl = function(dayIdx) {
+      const nextUrl = window.prompt('請貼上 Google Maps 路線連結：', itineraryData[dayIdx].mapUrl || '');
+      if (nextUrl === null) return;
+      itineraryData[dayIdx].mapUrl = nextUrl.trim();
+      localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
+      renderItinerary();
+      showToast('已更新 Google Maps 連結');
+    };
+
+    // =========================================
+    // 互動式行前準備清單
+    // =========================================
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      if (!container) return;
+      const editAttr = isEditMode ? 'true' : 'false';
+
+      container.innerHTML = checklistData.map((cat, catIdx) => `
+        <div class="checklist-cat">
+          <h3>${escapeHtml(cat.title)}</h3>
+          ${cat.items.map((item, itemIdx) => `
+            <div class="check-item">
+              <input type="checkbox" id="${escapeHtml(item.id)}" ${checklistState[item.id] ? 'checked' : ''} onchange="toggleCheck('${escapeHtml(item.id)}', this.checked)">
+              <span class="chk-editable" contenteditable="${editAttr}" onblur="updateCheckLabel(${catIdx}, ${itemIdx}, this.innerText)" onclick="if(!isEditMode) document.getElementById('${escapeHtml(item.id)}').click()">${escapeHtml(item.label)}</span>
+              <button type="button" class="chk-del-btn edit-only" onclick="deleteCheckItem(${catIdx}, ${itemIdx})" title="刪除項目">✕</button>
+            </div>
+          `).join('')}
+          <div class="checklist-add-row edit-only-block">
+            <input type="text" id="new-chk-${catIdx}" placeholder="新增項目..." onkeydown="if(event.key==='Enter') addCheckItem(${catIdx})">
+            <button type="button" class="btn btn-forest btn-sm" onclick="addCheckItem(${catIdx})">＋</button>
+          </div>
+        </div>
+      `).join('');
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const allIds = checklistData.flatMap(c => c.items.map(i => i.id));
+      const total = allIds.length;
+      const done = allIds.filter(id => checklistState[id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const textEl = document.getElementById('progressText');
+      const fillEl = document.getElementById('progressFill');
+      if (textEl) textEl.textContent = `已完成 ${done}/${total} (${pct}%)`;
+      if (fillEl) fillEl.style.width = pct + '%';
+    }
+
+    window.toggleCheck = function(id, checked) {
+      checklistState[id] = checked;
+      localStorage.setItem(CHK_STATE_KEY, JSON.stringify(checklistState));
+      updateProgress();
+    };
+
+    window.updateCheckLabel = function(catIdx, itemIdx, text) {
+      checklistData[catIdx].items[itemIdx].label = text.trim();
+      localStorage.setItem(CHK_STORAGE_KEY, JSON.stringify(checklistData));
+      showToast('已自動儲存清單項目');
+    };
+
+    window.addCheckItem = function(catIdx) {
+      const input = document.getElementById(`new-chk-${catIdx}`);
+      if (!input) return;
+      const label = input.value.trim();
+      if (!label) return;
+      const id = `custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      checklistData[catIdx].items.push({ id, label });
+      localStorage.setItem(CHK_STORAGE_KEY, JSON.stringify(checklistData));
+      renderChecklist();
+      showToast('已新增清單項目');
+    };
+
+    window.deleteCheckItem = function(catIdx, itemIdx) {
+      const item = checklistData[catIdx].items[itemIdx];
+      delete checklistState[item.id];
+      checklistData[catIdx].items.splice(itemIdx, 1);
+      localStorage.setItem(CHK_STORAGE_KEY, JSON.stringify(checklistData));
+      localStorage.setItem(CHK_STATE_KEY, JSON.stringify(checklistState));
+      renderChecklist();
+    };
+
+    // =========================================
+    // 匯出 Tesla 超充清單至 CSV (相容 Excel / Google 試算表)
+    // =========================================
+    window.exportEvCsv = function() {
+      const table = document.getElementById('evChargingTable');
+      if (!table) return;
+      const rows = Array.from(table.querySelectorAll('tr'));
+      const csvLines = rows.map(row => {
+        const cells = Array.from(row.querySelectorAll('th, td'));
+        return cells.map(cell => {
+          const text = cell.innerText.replace(/\s*\n\s*/g, ' / ').trim().replace(/"/g, '""');
+          return `"${text}"`;
+        }).join(',');
+      });
+      const csvContent = '\uFEFF' + csvLines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '美西8天自駕_Tesla超充清單.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出超充清單 CSV 試算表');
+    };
+
+    // =========================================
+    // 導覽列 Active 狀態偵測
+    // =========================================
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['overview', 'itinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 140;
+      let current = 'overview';
+      sections.forEach(sec => {
+        if (sec && sec.offsetTop <= scrollPos) {
+          current = sec.id;
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // 初始化
+    applySavedTexts();
+    bindStaticEditableEvents();
+    renderAccommodations();
+    renderItinerary();
+    renderChecklist();
+  </script>
+
+</body></html>
