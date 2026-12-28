@@ -1038,37 +1038,6 @@
       color: var(--text-sub);
     }
 
-    .ev-settings-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .ev-setting-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-top: 4px solid var(--terracotta);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .ev-setting-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--forest-dark);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ev-setting-desc {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
     /* =========================================
        5. 互動式行前準備清單
        ========================================= */
@@ -2081,6 +2050,36 @@
 
     const candModal = document.getElementById('candModal');
     const candForm = document.getElementById('candForm');
+    const accModal = document.getElementById('accModal');
+    const accForm = document.getElementById('accForm');
+
+    window.openAccModal = function(idx = null) {
+      document.getElementById('modalTitle').textContent = idx === null ? '新增住宿資訊' : '編輯住宿資訊';
+      document.getElementById('accId').value = idx === null ? '' : String(idx);
+      const data = idx === null
+        ? { date: '', city: '', name: '', price: '', url: '' }
+        : accommodations[idx];
+      document.getElementById('accDate').value = data.date || '';
+      document.getElementById('accCity').value = data.city || '';
+      document.getElementById('accName').value = data.name || '';
+      document.getElementById('accPrice').value = data.price || '';
+      document.getElementById('accUrl').value = data.url || '';
+      accModal.classList.add('open');
+    };
+
+    window.deleteAcc = function(idx) {
+      accommodations.splice(idx, 1);
+      persistAccommodations();
+      renderAccommodations();
+      renderItinerary();
+      showToast(window.cloudSync?.enabled ? '已刪除住宿並同步至雲端' : '已刪除住宿');
+    };
+
+    document.getElementById('addAccBtn')?.addEventListener('click', () => window.openAccModal(null));
+    document.getElementById('cancelModalBtn')?.addEventListener('click', () => accModal.classList.remove('open'));
+    accModal?.addEventListener('click', (e) => {
+      if (e.target === accModal) accModal.classList.remove('open');
+    });
 
     window.openCandModal = function(accIdx) {
       document.getElementById('candModalTitle').textContent = `新增 ${accommodations[accIdx].date} 候選住宿`;
