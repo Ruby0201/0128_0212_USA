@@ -5,32 +5,32 @@
   <title>1/31-2/7美西自駕遊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
   <style>
     /* =========================================
-       設計變數 (Outdoor Earthy Palette)
+       設計變數 (極簡中性低飽和配色)
        ========================================= */
     :root {
-      --bg-sand: #F5F0E6;
-      --bg-card: #FAF7F2;
+      --bg-sand: #F7F7F5;
+      --bg-card: #FFFFFF;
       --bg-white: #FFFFFF;
-      --forest-dark: #2C4234;
-      --forest-mid: #3E5C49;
-      --forest-light: #E6EDE8;
-      --terracotta: #C05621;
-      --terracotta-dark: #9C4221;
-      --terracotta-light: #FBF0EA;
-      --rock-gray: #4A5568;
-      --text-main: #1A202C;
-      --text-sub: #2D3748;
-      --text-muted: #5A6778;
-      --border-color: #E2DACB;
-      --shadow-sm: 0 2px 6px rgba(44, 66, 52, 0.06);
-      --shadow-md: 0 6px 20px rgba(44, 66, 52, 0.10);
-      --shadow-lg: 0 12px 32px rgba(26, 32, 44, 0.14);
+      --forest-dark: #2F3E36;
+      --forest-mid: #4A5D52;
+      --forest-light: #EFF2F0;
+      --terracotta: #4A5D52;
+      --terracotta-dark: #2F3E36;
+      --terracotta-light: #F2F4F3;
+      --rock-gray: #6B7280;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --text-muted: #8A929A;
+      --border-color: #E7E5E0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12);
       --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
       --nav-height: 64px;
     }
 
@@ -42,7 +42,7 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-sand);
       color: var(--text-main);
       line-height: 1.65;
@@ -106,7 +106,7 @@
 
     .section-title {
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--forest-dark);
       letter-spacing: 0.02em;
     }
@@ -151,7 +151,7 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(192, 86, 33, 0.88);
+      background: rgba(74, 93, 82, 0.88);
       backdrop-filter: blur(6px);
       font-size: 0.85rem;
       font-weight: 600;
@@ -162,7 +162,7 @@
 
     .hero h1 {
       font-size: clamp(1.9rem, 5.2vw, 3.1rem);
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.2;
       margin-bottom: 12px;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
@@ -185,7 +185,7 @@
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: rgba(44, 66, 52, 0.96);
+      background: rgba(47, 62, 54, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 100;
@@ -424,6 +424,73 @@
       flex-shrink: 0;
     }
 
+    /* 檢視 / 編輯模式切換 */
+    body.view-mode .edit-only {
+      display: none !important;
+    }
+
+    .edit-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-white);
+      color: var(--text-sub);
+    }
+
+    .edit-mode-toggle:hover {
+      border-color: var(--forest-mid);
+      background: var(--forest-light);
+      color: var(--forest-dark);
+    }
+
+    .edit-mode-toggle.active {
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+    }
+
+    /* 編輯模式時浮在右下角的「完成編輯」按鈕 */
+    .floating-done-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--nav-height) + 16px);
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #1F6F50;
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 24px rgba(31, 111, 80, 0.42), 0 0 0 3px rgba(255, 255, 255, 0.92);
+      border: none;
+    }
+
+    .floating-done-btn:hover {
+      background: #185A40;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(31, 111, 80, 0.5), 0 0 0 3px #FFFFFF;
+    }
+
+    .floating-done-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    @media (min-width: 768px) {
+      .floating-done-btn {
+        right: 28px;
+        bottom: 28px;
+      }
+    }
+
     /* 互動式住宿表格 */
     .acc-list {
       display: grid;
@@ -472,8 +539,8 @@
     }
 
     .acc-name {
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -529,27 +596,44 @@
     /* 住宿候選清單區塊 */
     .acc-candidates {
       margin-top: 6px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-color);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
     }
 
     .acc-cand-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 0;
     }
 
-    .acc-cand-title {
+    .acc-cand-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
+      border-radius: 6px;
+    }
+
+    .acc-cand-toggle:hover {
+      background: var(--bg-sand);
+      color: var(--text-main);
     }
 
     .acc-cand-list {
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 6px;
+      margin-top: 6px;
+    }
+
+    .acc-candidates.expanded .acc-cand-list {
+      display: flex;
     }
 
     .acc-cand-item {
@@ -739,13 +823,14 @@
       justify-content: space-between;
       gap: 12px;
       padding: 16px 18px;
-      background: var(--bg-white);
+      background: var(--forest-mid);
+      color: #FFFFFF;
       text-align: left;
       cursor: pointer;
     }
 
     .day-card.open .day-header {
-      background: var(--forest-dark);
+      background: var(--forest-mid);
       color: #FFFFFF;
     }
 
@@ -763,10 +848,10 @@
     }
 
     .day-badge {
-      background: var(--terracotta);
+      background: rgba(255, 255, 255, 0.18);
       color: #fff;
       font-size: 0.74rem;
-      font-weight: 800;
+      font-weight: 600;
       padding: 2px 9px;
       border-radius: 999px;
       letter-spacing: 0.04em;
@@ -774,7 +859,7 @@
 
     .day-drive {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: rgba(255, 255, 255, 0.85);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -786,9 +871,9 @@
     }
 
     .day-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #FFFFFF;
     }
 
     .day-card.open .day-title {
@@ -800,7 +885,7 @@
       height: 24px;
       flex-shrink: 0;
       transition: transform 0.25s ease;
-      color: var(--forest-mid);
+      color: #FFFFFF;
     }
 
     .day-card.open .chevron {
@@ -842,21 +927,32 @@
     }
 
     .slot-dot {
-      width: 16px;
-      height: 16px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: var(--terracotta);
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 0 0 2px var(--terracotta);
-      margin-top: 14px;
+      background: #C4C9C5;
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 0 1.5px #C4C9C5;
+      margin-top: 17px;
+      margin-left: 3px;
       flex-shrink: 0;
       z-index: 2;
     }
 
-    .slot-dot.morning { background: #D69E2E; box-shadow: 0 0 0 2px #D69E2E; }
-    .slot-dot.afternoon { background: var(--terracotta); box-shadow: 0 0 0 2px var(--terracotta); }
-    .slot-dot.evening { background: var(--forest-dark); box-shadow: 0 0 0 2px var(--forest-dark); }
-    .slot-dot.charge { background: #2B6CB0; box-shadow: 0 0 0 2px #2B6CB0; }
+    .slot-dot.morning,
+    .slot-dot.afternoon,
+    .slot-dot.evening {
+      background: #C4C9C5;
+      box-shadow: 0 0 0 1.5px #C4C9C5;
+    }
+    .slot-dot.charge {
+      width: 8px;
+      height: 8px;
+      margin-left: 4px;
+      margin-top: 13px;
+      background: #8AB0CF;
+      box-shadow: 0 0 0 1px #8AB0CF;
+    }
 
     /* 區域大標 (無框大標題分隔條) */
     .slot-section {
@@ -879,7 +975,7 @@
 
     .slot-section-title {
       font-size: 1.08rem;
-      font-weight: 900;
+      font-weight: 700;
       color: var(--forest-dark);
       letter-spacing: 0.02em;
     }
@@ -905,8 +1001,37 @@
     }
 
     .slot-card.charge-card {
-      background: #F7FBFF;
-      border-color: #BEE3F8;
+      background: #F8FAFC;
+      border-color: #E2EBF3;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    .slot-card.charge-card .slot-top {
+      margin-bottom: 1px;
+    }
+
+    .slot-card.charge-card .slot-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .slot-card.charge-card .slot-time-badge.charge {
+      font-size: 0.68rem;
+      padding: 0 5px;
+    }
+
+    .slot-card.charge-card .slot-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .slot-card.charge-card .slot-nav-icon {
+      font-size: 0.8rem;
+      padding: 1px 3px;
     }
 
     .slot-top {
@@ -926,57 +1051,75 @@
 
     .slot-time-badge {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--bg-sand);
-      color: var(--text-sub);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #9CA3AF;
     }
 
     .slot-time-badge.charge {
-      background: #EBF8FF;
-      color: #2B6CB0;
-      border: 1px solid #BEE3F8;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #EDF4FA;
+      color: #3B6E99;
+      border: 1px solid #D7E5F2;
     }
 
-    .slot-time-badge.morning {
-      background: #FEFCBF;
-      color: #975A16;
-    }
-
-    .slot-time-badge.afternoon {
-      background: var(--terracotta-light);
-      color: var(--terracotta-dark);
-    }
-
+    .slot-time-badge.morning,
+    .slot-time-badge.afternoon,
     .slot-time-badge.evening {
+      background: transparent;
+      color: #9CA3AF;
+    }
+
+    .slot-nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--forest-mid);
       background: var(--forest-light);
-      color: var(--forest-dark);
+      border: 1px solid var(--border-color);
+      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-decoration: none !important;
+      opacity: 0.9;
+      transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .slot-nav-icon:hover {
+      opacity: 1;
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
     }
 
     .slot-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-main);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #111827;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
     }
 
     .slot-note {
-      font-size: 0.88rem;
-      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #6B7280;
+      line-height: 1.65;
       white-space: pre-line;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .slot-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border-color);
+      display: none;
     }
 
     .slot-actions {
@@ -1060,7 +1203,7 @@
       background: var(--terracotta);
       color: #fff;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
       text-decoration: none !important;
@@ -1083,14 +1226,14 @@
     .tip-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 5px solid var(--forest-dark);
+      border-left: 4px solid var(--forest-dark);
       border-radius: var(--radius-md);
       padding: 18px;
       box-shadow: var(--shadow-sm);
     }
 
     .tip-card.accent {
-      border-left-color: var(--terracotta);
+      border-left-color: #9AA59E;
     }
 
     .tip-head {
@@ -1106,32 +1249,6 @@
 
     .tip-title {
       font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--forest-dark);
-    }
-
-    .tip-text {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-    }
-
-    /* =========================================
-       5. 互動式行前準備清單
-       ========================================= */
-    .progress-box {
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
       font-weight: 700;
       color: var(--forest-dark);
     }
@@ -1168,7 +1285,7 @@
 
     .checklist-cat h3 {
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--forest-dark);
       margin-bottom: 12px;
       padding-bottom: 8px;
@@ -1223,7 +1340,7 @@
 
     .footer-title {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 16px;
       display: flex;
@@ -1367,7 +1484,7 @@
     }
   </style>
 </head>
-<body>
+<body class="view-mode">
 
   <!-- 快速跳轉導覽列 (Sticky Nav) -->
   <nav class="sticky-nav" aria-label="主要導覽">
@@ -1482,8 +1599,9 @@
       <div class="card">
         <div class="card-title-row">
           <div class="card-title">🏨 互動式住宿據點一覽（自動儲存）</div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button class="btn btn-primary btn-sm" id="addAccBtn">＋ 新增住宿</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" class="edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
+            <button class="btn btn-primary btn-sm edit-only" id="addAccBtn">＋ 新增住宿</button>
           </div>
         </div>
         <div class="acc-list" id="accList"></div>
@@ -1505,6 +1623,7 @@
       <div class="day-pills-wrap">
         <div class="day-pills" id="dayPills"></div>
         <div class="accordion-controls">
+          <button type="button" class="edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
           <button class="btn btn-outline btn-sm" id="expandAllBtn">展開全部</button>
           <button class="btn btn-outline btn-sm" id="collapseAllBtn">收合全部</button>
         </div>
@@ -1715,6 +1834,9 @@
 
   <!-- Toast 通知 -->
   <div class="toast" id="toast"></div>
+
+  <!-- 編輯模式懸浮「完成編輯」按鈕 -->
+  <button type="button" class="floating-done-btn edit-only" onclick="toggleEditMode()">✅ 完成編輯</button>
 
   <!-- Firebase 即時雲端同步 (Cloud Firestore) -->
   <script type="module">
@@ -2029,6 +2151,7 @@
     let itineraryData = loadJson(ITIN_STORAGE_KEY, DEFAULT_ITINERARY);
     let checklistState = loadJson(CHK_STATE_KEY, {});
     let openDays = new Set([1]);
+    let expandedCandAccs = new Set();
 
     // 供 Firebase 即時同步呼叫的存取介面
     window.getCurrentAccommodations = () => accommodations;
@@ -2078,6 +2201,8 @@
       if (!list) return;
       list.innerHTML = accommodations.map((acc, idx) => {
         const candidates = Array.isArray(acc.candidates) ? acc.candidates : [];
+        const isExpanded = expandedCandAccs.has(idx);
+        const hasCands = candidates.length > 0;
         return `
         <div class="acc-item">
           <div class="acc-header">
@@ -2088,7 +2213,7 @@
             </div>
             <div style="display:flex;align-items:flex-start;gap:6px;">
               ${acc.price ? `<span class="acc-price">${escapeHtml(acc.price)}</span>` : ''}
-              <div class="card-corner-actions">
+              <div class="card-corner-actions edit-only">
                 <button type="button" class="icon-action-btn" title="編輯" onclick="openAccModal(${idx})">✏️</button>
                 <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteAcc(${idx})">🗑️</button>
               </div>
@@ -2099,10 +2224,13 @@
               ? `<a href="${escapeHtml(acc.url)}" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>`
               : `<span class="acc-no-link">尚未設定連結</span>`}
           </div>
-          <div class="acc-candidates">
+          <div class="acc-candidates ${isExpanded ? 'expanded' : ''} ${hasCands ? '' : 'edit-only'}">
             <div class="acc-cand-header">
-              <span class="acc-cand-title">📝 住宿候選 (${candidates.length})</span>
-              <button type="button" class="btn btn-outline btn-icon" onclick="openCandModal(${idx})">＋新增候選</button>
+              <button type="button" class="acc-cand-toggle" onclick="toggleCandidates(${idx})">
+                <span>候選 (${candidates.length})</span>
+                <span>${isExpanded ? '▴' : '▾'}</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-icon edit-only" onclick="openCandModal(${idx})">＋新增候選</button>
             </div>
             <div class="acc-cand-list">
               ${candidates.length === 0
@@ -2114,7 +2242,7 @@
                       ${c.price ? `<span class="acc-cand-price">${escapeHtml(c.price)}</span>` : ''}
                       ${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;font-weight:600;">🔗</a>` : ''}
                     </div>
-                    <div class="acc-cand-actions">
+                    <div class="acc-cand-actions edit-only">
                       <button type="button" class="btn btn-forest btn-icon" title="設為主要決定住宿（原主住宿會移至候選）" onclick="promoteCandidate(${idx}, ${cIdx})">設為決定</button>
                       <button type="button" class="btn btn-danger btn-icon" title="刪除候選" onclick="deleteCandidate(${idx}, ${cIdx})">✕</button>
                     </div>
@@ -2127,23 +2255,13 @@
       }).join('');
     }
 
-    const candModal = document.getElementById('candModal');
-    const candForm = document.getElementById('candForm');
-    const accModal = document.getElementById('accModal');
-    const accForm = document.getElementById('accForm');
-
-    window.openAccModal = function(idx = null) {
-      document.getElementById('modalTitle').textContent = idx === null ? '新增住宿資訊' : '編輯住宿資訊';
-      document.getElementById('accId').value = idx === null ? '' : String(idx);
-      const data = idx === null
-        ? { date: '', city: '', name: '', price: '', url: '' }
-        : accommodations[idx];
-      document.getElementById('accDate').value = data.date || '';
-      document.getElementById('accCity').value = data.city || '';
-      document.getElementById('accName').value = data.name || '';
-      document.getElementById('accPrice').value = data.price || '';
-      document.getElementById('accUrl').value = data.url || '';
-      accModal.classList.add('open');
+    window.toggleCandidates = function(idx) {
+      if (expandedCandAccs.has(idx)) {
+        expandedCandAccs.delete(idx);
+      } else {
+        expandedCandAccs.add(idx);
+      }
+      renderAccommodations();
     };
 
     window.deleteAcc = function(idx) {
@@ -2300,7 +2418,7 @@
                     return `
                       <div class="slot-section">
                         <div class="slot-section-title">${escapeHtml(stop.title)}</div>
-                        <div class="slot-section-actions">
+                        <div class="slot-section-actions edit-only">
                           <button type="button" class="btn btn-outline btn-icon" style="font-size:0.74rem;padding:3px 8px;" title="直接新增景點到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx}, 'afternoon')">＋景點</button>
                           <button type="button" class="icon-action-btn" title="整組上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${isFirstBlock ? 'disabled' : ''}>↑</button>
                           <button type="button" class="icon-action-btn" title="整組下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${isLastBlock ? 'disabled' : ''}>↓</button>
@@ -2320,8 +2438,9 @@
                           <div class="slot-title-wrap">
                             <span class="slot-time-badge ${escapeHtml(stop.type || 'afternoon')}">${escapeHtml(getTypeBadgeText(stop))}</span>
                             <div class="slot-title">${escapeHtml(stop.title)}</div>
+                            ${navUrl ? `<a href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="slot-nav-icon" title="開啟 Google Maps 導航">📍 導航</a>` : ''}
                           </div>
-                          <div class="card-corner-actions">
+                          <div class="card-corner-actions edit-only">
                             <button type="button" class="icon-action-btn" title="上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${stopIdx === 0 ? 'disabled' : ''}>↑</button>
                             <button type="button" class="icon-action-btn" title="下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${stopIdx === stops.length - 1 ? 'disabled' : ''}>↓</button>
                             <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
@@ -2329,20 +2448,13 @@
                           </div>
                         </div>
                         ${stop.note ? `<div class="slot-note">${escapeHtml(stop.note)}</div>` : ''}
-                        <div class="slot-footer">
-                          <div>
-                            ${navUrl
-                              ? `<a href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="acc-link">📍 導航</a>`
-                              : `<span class="acc-no-link">未填連結</span>`}
-                          </div>
-                        </div>
                       </div>
                     </div>
                   `;
                 }).join('')}
               </div>
 
-              <div class="add-stop-row">
+              <div class="add-stop-row edit-only">
                 <button type="button" class="btn btn-primary btn-sm" onclick="openStopModal(${dayIdx}, null, null, 'afternoon')">＋ 新增景點</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="openStopModal(${dayIdx}, null, null, 'section')">＋ 新增大標</button>
               </div>
@@ -2585,6 +2697,18 @@
         link.classList.toggle('active', link.getAttribute('href') === '#' + current);
       });
     }, { passive: true });
+
+    // =========================================
+    // 檢視 / 編輯模式切換
+    // =========================================
+    window.toggleEditMode = function() {
+      const isViewMode = document.body.classList.toggle('view-mode');
+      document.querySelectorAll('.edit-mode-toggle').forEach(btn => {
+        btn.classList.toggle('active', !isViewMode);
+        btn.textContent = isViewMode ? '✏️ 編輯模式' : '✅ 完成編輯';
+      });
+      showToast(isViewMode ? '已切換為純淨檢視模式' : '已開啟編輯模式');
+    };
 
     // 初始化
     renderAccommodations();
