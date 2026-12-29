@@ -444,17 +444,9 @@
 
     .edit-mode-toggle:hover {
       border-color: var(--forest-mid);
-      background: var(--forest-light);
-      color: var(--forest-dark);
     }
 
-    .edit-mode-toggle.active {
-      background: var(--forest-dark);
-      color: #FFFFFF;
-      border-color: var(--forest-dark);
-    }
-
-    /* 編輯模式時浮在右下角的「完成編輯」按鈕 */
+    /* 浮動於右下角的「編輯模式 / 完成編輯」切換按鈕 */
     .floating-done-btn {
       position: fixed;
       right: 16px;
@@ -465,19 +457,29 @@
       gap: 8px;
       padding: 13px 22px;
       border-radius: 999px;
-      background: #1F6F50;
+      background: #3E8E8E;
       color: #FFFFFF;
       font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: 0.03em;
-      box-shadow: 0 8px 24px rgba(31, 111, 80, 0.42), 0 0 0 3px rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(62, 142, 142, 0.36), 0 0 0 3px rgba(255, 255, 255, 0.92);
       border: none;
     }
 
+    body.view-mode .floating-done-btn {
+      background: #5A7D8C;
+      box-shadow: 0 8px 24px rgba(90, 125, 140, 0.34), 0 0 0 3px rgba(255, 255, 255, 0.92);
+    }
+
     .floating-done-btn:hover {
-      background: #185A40;
+      background: #327474;
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 28px rgba(31, 111, 80, 0.5), 0 0 0 3px #FFFFFF;
+      box-shadow: 0 12px 28px rgba(62, 142, 142, 0.44), 0 0 0 3px #FFFFFF;
+    }
+
+    body.view-mode .floating-done-btn:hover {
+      background: #486876;
+      box-shadow: 0 12px 28px rgba(90, 125, 140, 0.42), 0 0 0 3px #FFFFFF;
     }
 
     .floating-done-btn:active {
@@ -1633,7 +1635,6 @@
       <div class="day-pills-wrap">
         <div class="day-pills" id="dayPills"></div>
         <div class="accordion-controls">
-          <button type="button" class="edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
           <button class="btn btn-outline btn-sm" id="expandAllBtn">展開全部</button>
           <button class="btn btn-outline btn-sm" id="collapseAllBtn">收合全部</button>
         </div>
@@ -1845,8 +1846,8 @@
   <!-- Toast 通知 -->
   <div class="toast" id="toast"></div>
 
-  <!-- 編輯模式懸浮「完成編輯」按鈕 -->
-  <button type="button" class="floating-done-btn edit-only" onclick="toggleEditMode()">✅ 完成編輯</button>
+  <!-- 浮動「編輯模式 / 完成編輯」切換按鈕 -->
+  <button type="button" class="floating-done-btn edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
 
   <!-- Firebase 即時雲端同步 (Cloud Firestore) -->
   <script type="module">
