@@ -1196,6 +1196,16 @@
       gap: 6px;
     }
 
+    .stay-tag a {
+      color: var(--forest-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .stay-tag a:hover {
+      color: var(--forest-mid);
+    }
+
     .map-btn {
       display: inline-flex;
       align-items: center;
@@ -1559,7 +1569,7 @@
             <div class="route-step park">
               <div class="route-dot"></div>
               <div class="route-name">大峽谷南緣</div>
-              <div class="route-day">Day 3 Tusayan</div>
+              <div class="route-day">Day 3 大峽谷村</div>
             </div>
             <div class="route-arrow">➔</div>
             <div class="route-step">
@@ -1598,7 +1608,7 @@
       <!-- 互動式住宿據點一覽表 -->
       <div class="card">
         <div class="card-title-row">
-          <div class="card-title">🏨 互動式住宿據點一覽（自動儲存）</div>
+          <div class="card-title">🏨 住宿</div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
             <button type="button" class="edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
             <button class="btn btn-primary btn-sm edit-only" id="addAccBtn">＋ 新增住宿</button>
@@ -1674,7 +1684,7 @@
             <span class="tip-emoji">🎫</span>
             <h3 class="tip-title">國家公園門票</h3>
           </div>
-          <p class="tip-text">強烈建議購買「America the Beautiful」國家公園年票（$80/車，效期一年），涵蓋本次 4 座國家公園（約書亞樹、大峽谷、錫安、死亡谷）。單次買門票總計超過 $130，買年票最划算！</p>
+          <p class="tip-text">強烈建議購買「America the Beautiful」國家公園年票$240，涵蓋本次 4 座國家公園（約書亞樹、大峽谷、錫安、死亡谷）。單次買門票總計超過 $130，買年票最划算！</p>
         </div>
       </div>
     </section>
@@ -2032,7 +2042,7 @@
         ]
       },
       {
-        day: 3, date: '2/2 (二)', drive: '1 hr', title: 'Williams ➔ 大峽谷南緣 ➔ Tusayan',
+        day: 3, date: '2/2 (二)', drive: '1 hr', title: 'Williams ➔ 大峽谷南緣 ➔ 大峽谷村',
         stay: 'Red Feather Lodge（約 NT$3,800）',
         stops: [
           { type: 'charge', time: '出發前充電', title: 'Williams Tesla Supercharger', note: '目標充至 90%（301 N 7th St）。飯店吃完免費熱食早餐後建議一早先補滿再進園，大峽谷南緣海拔高、2 月零下氣溫耗電快。', mapUrl: 'https://maps.google.com/?q=301+N+7th+St,+Williams,+AZ' },
@@ -2363,9 +2373,10 @@
         (a.date || '').toLowerCase().includes(`day ${dayItem.day}`)
       );
       if (matched) {
-        return matched.price ? `${matched.name}（${matched.price}）` : matched.name;
+        const text = matched.price ? `${matched.name}（${matched.price}）` : matched.name;
+        return { text, url: (matched.url || '').trim() };
       }
-      return dayItem.stay || '尚未設定';
+      return { text: dayItem.stay || '尚未設定', url: '' };
     }
 
     function getTypeBadgeText(stop) {
@@ -2390,6 +2401,7 @@
         const stops = item.stops || [];
         const routeStopCount = stops.filter(s => s.type !== 'section').length;
         const dayMapUrl = buildDayMapUrl(item);
+        const stayInfo = getStayForDay(item);
 
         return `
           <article class="day-card ${isOpen ? 'open' : ''}" id="day-card-${item.day}">
@@ -2460,7 +2472,7 @@
               </div>
 
               <div class="day-footer">
-                <div class="stay-tag">🏨 住宿：${escapeHtml(getStayForDay(item))}</div>
+                <div class="stay-tag">🏨 住宿：${stayInfo.url ? `<a href="${escapeHtml(stayInfo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stayInfo.text)} 🔗</a>` : escapeHtml(stayInfo.text)}</div>
                 <a href="${escapeHtml(dayMapUrl)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   開啟整天 Google Maps 路線 (${routeStopCount} 站)
