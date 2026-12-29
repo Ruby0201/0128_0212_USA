@@ -441,6 +441,7 @@
       background: var(--bg-white);
       color: var(--text-sub);
     }
+
     /* 浮動於右側中間的「編輯模式 / 完成編輯」直向細長按鈕 */
     .floating-done-btn {
       position: fixed;
@@ -474,11 +475,6 @@
     .floating-done-btn:hover {
       background: #486876;
       padding-right: 10px;
-      box-shadow: -4px 4px 16px rgba(90, 125, 140, 0.42), 0 0 0 1.5px #FFFFFF;
-    }
-
-    body.view-mode .floating-done-btn:hover {
-      background: #486876;
       box-shadow: -4px 4px 16px rgba(90, 125, 140, 0.42), 0 0 0 1.5px #FFFFFF;
     }
 
@@ -1176,6 +1172,52 @@
       border-color: #2B6CB0;
     }
 
+    /* 署名標籤與選擇器（景成 / 盈如 / 佳錡 / 中亮 專屬淡淡區分色） */
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .author-badge.author-景成, .author-pill[data-author="景成"].active {
+      background: #EBF3F7; color: #3B6E8C; border-color: #C4DCE8;
+    }
+    .author-badge.author-盈如, .author-pill[data-author="盈如"].active {
+      background: #F7EFEF; color: #9A5A5A; border-color: #E3CCCC;
+    }
+    .author-badge.author-佳錡, .author-pill[data-author="佳錡"].active {
+      background: #EDF4EE; color: #4A7254; border-color: #C8DEC9;
+    }
+    .author-badge.author-中亮, .author-pill[data-author="中亮"].active {
+      background: #F6F1E7; color: #8C6B3B; border-color: #E2D5BE;
+    }
+    .author-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .author-pill {
+      flex: 1;
+      min-width: 64px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: #fff;
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .author-pill:hover {
+      background: var(--bg-sand);
+    }
+
     .day-footer {
       display: flex;
       flex-wrap: wrap;
@@ -1747,7 +1789,7 @@
       <form id="accForm">
         <input type="hidden" id="accId">
         <div class="form-group">
-          <label for="accDate">日期 / 天數 *</label>
+          <label for="accDate">日期 *</label>
           <input type="text" id="accDate" class="form-control" placeholder="例如：1/31 (Day 1)" required="">
         </div>
         <div class="form-group">
@@ -1759,12 +1801,22 @@
           <input type="text" id="accName" class="form-control" placeholder="例如：Jumbo Rocks Campground" required="">
         </div>
         <div class="form-group">
-          <label for="accPrice">價格 / 備註</label>
+          <label for="accPrice">備註 </label>
           <input type="text" id="accPrice" class="form-control" placeholder="例如：約 $30/晚">
         </div>
         <div class="form-group">
           <label for="accUrl">訂房 / Google Maps 連結</label>
           <input type="url" id="accUrl" class="form-control" placeholder="貼上 https:// 開頭的連結">
+        </div>
+        <div class="form-group">
+          <label>署名 *</label>
+          <input type="hidden" id="accAuthor" value="">
+          <div class="author-pill-group" data-target="accAuthor">
+            <button type="button" class="author-pill" data-author="景成">景成</button>
+            <button type="button" class="author-pill" data-author="盈如">盈如</button>
+            <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
+            <button type="button" class="author-pill" data-author="中亮">中亮</button>
+          </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="cancelModalBtn">取消</button>
@@ -1786,9 +1838,7 @@
         <div class="form-group" id="stopTypeGroup">
           <label>類型標籤</label>
           <div class="type-pill-group" id="stopTypePills">
-            <button type="button" class="type-pill" data-type="morning">☀️ 上午</button>
             <button type="button" class="type-pill active" data-type="afternoon">🏜️ 景點</button>
-            <button type="button" class="type-pill" data-type="evening">🌙 晚上</button>
             <button type="button" class="type-pill" data-type="charge">⚡ 充電</button>
           </div>
         </div>
@@ -1807,6 +1857,16 @@
         <div class="form-group" id="stopMapUrlGroup">
           <label for="stopMapUrl">Google Maps 連結（選填）</label>
           <input type="url" id="stopMapUrl" class="form-control" placeholder="貼上 https://maps.app.goo.gl/... 或 Google Maps 網址">
+        </div>
+        <div class="form-group">
+          <label>署名（必填，單選）*</label>
+          <input type="hidden" id="stopAuthor" value="">
+          <div class="author-pill-group" data-target="stopAuthor">
+            <button type="button" class="author-pill" data-author="景成">景成</button>
+            <button type="button" class="author-pill" data-author="盈如">盈如</button>
+            <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
+            <button type="button" class="author-pill" data-author="中亮">中亮</button>
+          </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="cancelStopModalBtn">取消</button>
@@ -1833,6 +1893,16 @@
         <div class="form-group">
           <label for="candUrl">訂房 / Google Maps 連結</label>
           <input type="url" id="candUrl" class="form-control" placeholder="貼上 https:// 開頭的連結">
+        </div>
+        <div class="form-group">
+          <label>署名（必填，單選）*</label>
+          <input type="hidden" id="candAuthor" value="">
+          <div class="author-pill-group" data-target="candAuthor">
+            <button type="button" class="author-pill" data-author="景成">景成</button>
+            <button type="button" class="author-pill" data-author="盈如">盈如</button>
+            <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
+            <button type="button" class="author-pill" data-author="中亮">中亮</button>
+          </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="cancelCandModalBtn">取消</button>
@@ -1995,6 +2065,32 @@
       if (!q) return '';
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     }
+
+    // 署名標籤 HTML
+    function renderAuthorBadge(author) {
+      const a = (author || '').trim();
+      if (!a) return '';
+      return `<span class="author-badge author-${escapeHtml(a)}">${escapeHtml(a)}</span>`;
+    }
+
+    // 綁定所有署名膠囊單選按鈕
+    function setAuthorValue(inputId, author) {
+      const val = (author || '').trim();
+      const input = document.getElementById(inputId);
+      if (input) input.value = val;
+      document.querySelectorAll(`.author-pill-group[data-target="${inputId}"] .author-pill`).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.author === val);
+      });
+    }
+
+    document.querySelectorAll('.author-pill-group').forEach(group => {
+      const targetId = group.dataset.target;
+      group.querySelectorAll('.author-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setAuthorValue(targetId, btn.dataset.author);
+        });
+      });
+    });
 
     // =========================================
     // 預設資料與 Storage Keys
@@ -2217,7 +2313,10 @@
         <div class="acc-item">
           <div class="acc-header">
             <div>
-              <span class="acc-date-badge">${escapeHtml(acc.date)}</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="acc-date-badge" style="margin-bottom:0;">${escapeHtml(acc.date)}</span>
+                ${renderAuthorBadge(acc.author)}
+              </div>
               <div class="acc-city">${escapeHtml(acc.city)}</div>
               <div class="acc-name">${escapeHtml(acc.name)}</div>
             </div>
@@ -2249,6 +2348,7 @@
                   <div class="acc-cand-item">
                     <div class="acc-cand-info">
                       <span class="acc-cand-name">${escapeHtml(c.name)}</span>
+                      ${renderAuthorBadge(c.author)}
                       ${c.price ? `<span class="acc-cand-price">${escapeHtml(c.price)}</span>` : ''}
                       ${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;font-weight:600;">🔗</a>` : ''}
                     </div>
@@ -2299,6 +2399,7 @@
       document.getElementById('accName').value = data.name || '';
       document.getElementById('accPrice').value = data.price || '';
       document.getElementById('accUrl').value = data.url || '';
+      setAuthorValue('accAuthor', data.author || '');
       accModal.classList.add('open');
       setTimeout(() => document.getElementById('accName').focus(), 50);
     };
@@ -2315,6 +2416,7 @@
       document.getElementById('candName').value = '';
       document.getElementById('candPrice').value = '';
       document.getElementById('candUrl').value = '';
+      setAuthorValue('candAuthor', '');
       candModal.classList.add('open');
     };
 
@@ -2331,10 +2433,11 @@
       const chosen = acc.candidates[candIdx];
       if (!chosen) return;
       // 將原本的主住宿存回候選，再把選中的候選升為主住宿
-      const oldMain = { name: acc.name, price: acc.price || '', url: acc.url || '' };
+      const oldMain = { name: acc.name, price: acc.price || '', url: acc.url || '', author: acc.author || '' };
       acc.name = chosen.name;
       acc.price = chosen.price || '';
       acc.url = chosen.url || '';
+      acc.author = chosen.author || '';
       acc.candidates.splice(candIdx, 1, oldMain);
       persistAccommodations();
       renderAccommodations();
@@ -2348,6 +2451,11 @@
     });
     candForm?.addEventListener('submit', (e) => {
       e.preventDefault();
+      const author = document.getElementById('candAuthor').value.trim();
+      if (!author) {
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
+        return;
+      }
       const accIdx = Number(document.getElementById('candAccIdx').value);
       if (!Array.isArray(accommodations[accIdx].candidates)) {
         accommodations[accIdx].candidates = [];
@@ -2355,7 +2463,8 @@
       accommodations[accIdx].candidates.push({
         name: document.getElementById('candName').value.trim(),
         price: document.getElementById('candPrice').value.trim(),
-        url: document.getElementById('candUrl').value.trim()
+        url: document.getElementById('candUrl').value.trim(),
+        author
       });
       persistAccommodations();
       renderAccommodations();
@@ -2364,6 +2473,11 @@
     });
     accForm?.addEventListener('submit', (e) => {
       e.preventDefault();
+      const author = document.getElementById('accAuthor').value.trim();
+      if (!author) {
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
+        return;
+      }
       const idxRaw = document.getElementById('accId').value;
       const existingCandidates = idxRaw === '' ? [] : (accommodations[Number(idxRaw)].candidates || []);
       const entry = {
@@ -2372,6 +2486,7 @@
         name: document.getElementById('accName').value.trim(),
         price: document.getElementById('accPrice').value.trim(),
         url: document.getElementById('accUrl').value.trim(),
+        author,
         candidates: existingCandidates
       };
       if (idxRaw === '') {
@@ -2450,7 +2565,10 @@
                     const isLastBlock = sectionEndIdx >= stops.length;
                     return `
                       <div class="slot-section">
-                        <div class="slot-section-title">${escapeHtml(stop.title)}</div>
+                        <div class="slot-section-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <span>${escapeHtml(stop.title)}</span>
+                          ${renderAuthorBadge(stop.author)}
+                        </div>
                         <div class="slot-section-actions edit-only">
                           <button type="button" class="btn btn-outline btn-icon" style="font-size:0.74rem;padding:3px 8px;" title="直接新增景點到此大標底下" onclick="openStopModal(${dayIdx}, null, ${sectionEndIdx}, 'afternoon')">＋景點</button>
                           <button type="button" class="icon-action-btn" title="整組上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${isFirstBlock ? 'disabled' : ''}>↑</button>
@@ -2470,6 +2588,7 @@
                         <div class="slot-top">
                           <div class="slot-title-wrap">
                             <span class="slot-time-badge ${escapeHtml(stop.type || 'afternoon')}">${escapeHtml(getTypeBadgeText(stop))}</span>
+                            ${renderAuthorBadge(stop.author)}
                             <div class="slot-title">${escapeHtml(stop.title)}</div>
                             ${navUrl ? `<a href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="slot-nav-icon" title="開啟 Google Maps 導航">📍 導航</a>` : ''}
                           </div>
@@ -2559,6 +2678,7 @@
       document.getElementById('stopTitle').value = data.title || '';
       document.getElementById('stopNote').value = data.note || '';
       document.getElementById('stopMapUrl').value = data.mapUrl || '';
+      setAuthorValue('stopAuthor', data.author || '');
       syncStopModalFields();
       stopModal.classList.add('open');
       setTimeout(() => document.getElementById('stopTitle').focus(), 50);
@@ -2620,18 +2740,24 @@
     });
     stopForm?.addEventListener('submit', (e) => {
       e.preventDefault();
+      const author = document.getElementById('stopAuthor').value.trim();
+      if (!author) {
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
+        return;
+      }
       const dayIdx = Number(document.getElementById('stopDayIdx').value);
       const stopIdxRaw = document.getElementById('stopIdx').value;
       const insertAtRaw = document.getElementById('stopInsertAt').value;
       const type = stopTypeInput.value;
       const entry = type === 'section'
-        ? { type: 'section', title: document.getElementById('stopTitle').value.trim() }
+        ? { type: 'section', title: document.getElementById('stopTitle').value.trim(), author }
         : {
             type,
             time: document.getElementById('stopTime').value.trim(),
             title: document.getElementById('stopTitle').value.trim(),
             note: document.getElementById('stopNote').value.trim(),
-            mapUrl: document.getElementById('stopMapUrl').value.trim()
+            mapUrl: document.getElementById('stopMapUrl').value.trim(),
+            author
           };
       if (stopIdxRaw === '') {
         if (insertAtRaw !== '') {
