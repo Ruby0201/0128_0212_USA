@@ -446,40 +446,40 @@
       border-color: var(--forest-mid);
     }
 
-    /* 浮動於右下角的「編輯模式 / 完成編輯」切換按鈕 */
+    /* 浮動於右上角的「編輯模式 / 完成編輯」切換按鈕 */
     .floating-done-btn {
       position: fixed;
-      right: 16px;
-      bottom: calc(var(--nav-height) + 16px);
+      top: 14px;
+      right: 14px;
       z-index: 150;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: #3E8E8E;
+      background: #5A7D8C;
       color: #FFFFFF;
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      box-shadow: 0 8px 24px rgba(62, 142, 142, 0.36), 0 0 0 3px rgba(255, 255, 255, 0.92);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 14px rgba(90, 125, 140, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.9);
       border: none;
     }
 
     body.view-mode .floating-done-btn {
       background: #5A7D8C;
-      box-shadow: 0 8px 24px rgba(90, 125, 140, 0.34), 0 0 0 3px rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 14px rgba(90, 125, 140, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.9);
     }
 
     .floating-done-btn:hover {
-      background: #327474;
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 28px rgba(62, 142, 142, 0.44), 0 0 0 3px #FFFFFF;
+      background: #486876;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(90, 125, 140, 0.42), 0 0 0 2px #FFFFFF;
     }
 
     body.view-mode .floating-done-btn:hover {
       background: #486876;
-      box-shadow: 0 12px 28px rgba(90, 125, 140, 0.42), 0 0 0 3px #FFFFFF;
+      box-shadow: 0 6px 18px rgba(90, 125, 140, 0.42), 0 0 0 2px #FFFFFF;
     }
 
     .floating-done-btn:active {
@@ -488,8 +488,8 @@
 
     @media (min-width: 768px) {
       .floating-done-btn {
-        right: 28px;
-        bottom: 28px;
+        top: calc(var(--nav-height) + 14px);
+        right: 20px;
       }
     }
 
