@@ -441,55 +441,55 @@
       background: var(--bg-white);
       color: var(--text-sub);
     }
-
-    .edit-mode-toggle:hover {
-      border-color: var(--forest-mid);
-    }
-
-    /* 浮動於右上角的「編輯模式 / 完成編輯」切換按鈕 */
+    /* 浮動於右側中間的「編輯模式 / 完成編輯」直向細長按鈕 */
     .floating-done-btn {
       position: fixed;
-      top: 14px;
-      right: 14px;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
       z-index: 150;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 14px 7px;
+      border-radius: 10px 0 0 10px;
       background: #5A7D8C;
       color: #FFFFFF;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      box-shadow: 0 4px 14px rgba(90, 125, 140, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.14em;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      box-shadow: -3px 2px 12px rgba(90, 125, 140, 0.32), 0 0 0 1.5px rgba(255, 255, 255, 0.85);
       border: none;
     }
 
     body.view-mode .floating-done-btn {
       background: #5A7D8C;
-      box-shadow: 0 4px 14px rgba(90, 125, 140, 0.34), 0 0 0 2px rgba(255, 255, 255, 0.9);
+      box-shadow: -3px 2px 12px rgba(90, 125, 140, 0.32), 0 0 0 1.5px rgba(255, 255, 255, 0.85);
     }
 
     .floating-done-btn:hover {
       background: #486876;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(90, 125, 140, 0.42), 0 0 0 2px #FFFFFF;
+      padding-right: 10px;
+      box-shadow: -4px 4px 16px rgba(90, 125, 140, 0.42), 0 0 0 1.5px #FFFFFF;
     }
 
     body.view-mode .floating-done-btn:hover {
       background: #486876;
-      box-shadow: 0 6px 18px rgba(90, 125, 140, 0.42), 0 0 0 2px #FFFFFF;
+      box-shadow: -4px 4px 16px rgba(90, 125, 140, 0.42), 0 0 0 1.5px #FFFFFF;
     }
 
     .floating-done-btn:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(-50%) scale(0.97);
     }
 
     @media (min-width: 768px) {
       .floating-done-btn {
-        top: calc(var(--nav-height) + 14px);
-        right: 20px;
+        top: 50%;
+        right: 0;
       }
     }
 
@@ -1612,7 +1612,6 @@
         <div class="card-title-row">
           <div class="card-title">🏨 住宿</div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-            <button type="button" class="edit-mode-toggle" onclick="toggleEditMode()">✏️ 編輯模式</button>
             <button class="btn btn-primary btn-sm edit-only" id="addAccBtn">＋ 新增住宿</button>
           </div>
         </div>
