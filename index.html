@@ -959,7 +959,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 14px 4px 6px 12px;
+      padding: 10px 8px 8px 12px;
+      background: var(--forest-light);
+      border-radius: 0 8px 8px 0;
       margin-top: 6px;
       border-left: 5px solid var(--forest-dark);
       border-bottom: 1.5px solid var(--border-color);
@@ -972,7 +974,7 @@
     }
 
     .slot-section-title {
-      font-size: 1.08rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--forest-dark);
       letter-spacing: 0.02em;
@@ -1100,7 +1102,7 @@
     }
 
     .slot-title {
-      font-size: 1.3rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: #111827;
       letter-spacing: 0.01em;
@@ -1134,6 +1136,55 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* 大標底下的細項縮排 */
+    .slot-section ~ .slot-item {
+      margin-left: 16px;
+    }
+
+    /* 每組最後一個細項，時間軸線到此為止 */
+    .slot-item:has(+ .slot-section)::before {
+      display: none;
+    }
+
+    .slot-list:has(.slot-section) + .add-stop-row {
+      padding-left: 44px;
+    }
+
+    @media (min-width: 768px) {
+      .slot-section ~ .slot-item {
+        margin-left: 28px;
+      }
+
+      .slot-list:has(.slot-section) + .add-stop-row {
+        padding-left: 56px;
+      }
+    }
+
+    /* 時間軸圓圈點選 */
+    .route-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: -6px; }
+    .route-hint::after { content: '點圓圈看景點'; }
+    body:not(.view-mode) .route-hint::after { content: '點圓圈新增景點'; }
+    .route-step { cursor: pointer; border-radius: 10px; padding-top: 6px; padding-bottom: 6px; }
+    .route-step:hover, .route-step:focus-visible { background: var(--forest-light); }
+    body:not(.view-mode) .route-dot::after { content: '+'; display: block; color: #fff; font: 700 12px/12px sans-serif; }
+    .peek-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .peek-head h3 { margin: 0; }
+    .peek-section { margin-top: 14px; font-weight: 700; color: var(--forest-dark); border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
+    .peek-item { display: flex; gap: 10px; padding: 6px 0 0 12px; font-size: 0.92rem; }
+    .peek-time { flex: 0 0 5.5em; color: var(--text-muted); font-size: 0.8rem; }
+
+    /* 總覽視窗的拖拉排序 */
+    .sort-wrap { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+    .sort-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; background: var(--bg-card); font-size: 0.9rem; }
+    .sort-row.dragging { background: var(--forest-light); border-radius: 8px; }
+    .sort-handle { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; padding: 4px 10px; color: var(--text-muted); }
+
+    /* 住宿、每日行程區塊收合 */
+    .collapsible .section-header { cursor: pointer; }
+    .collapsible .section-header .chevron { margin-left: auto; color: var(--forest-dark); }
+    .collapsible .section-header[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .collapsible.collapsed > :not(.section-header) { display: none !important; }
 
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
@@ -1550,6 +1601,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon></svg>
         <span>行程總覽</span>
       </a>
+      <a href="#stay" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
+        <span>住宿</span>
+      </a>
       <a href="#itinerary" class="nav-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         <span>每日詳情</span>
@@ -1583,7 +1638,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon></svg>
         </div>
         <div>
-          <h2 class="section-title">行程總覽與住宿據點</h2>
+          <h2 class="section-title">行程總覽</h2>
           <p class="section-subtitle">環狀順時針經典路線・不走回頭路</p>
         </div>
       </div>
@@ -1593,6 +1648,7 @@
         <div class="card-title" style="margin-bottom: 12px;">
           <span>🧭 路線視覺化時間軸</span>
         </div>
+        <p class="route-hint"></p>
         <div class="route-scroll">
           <div class="route-timeline">
             <div class="route-step">
@@ -1652,10 +1708,23 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- 住宿區塊 -->
+    <section id="stay" class="collapsible collapsed">
+      <div class="section-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
+        </div>
+        <div>
+          <h2 class="section-title">住宿</h2>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+
       <!-- 互動式住宿據點一覽表 -->
       <div class="card">
-        <div class="card-title-row">
-          <div class="card-title">🏨 住宿</div>
+        <div class="card-title-row edit-only" style="justify-content: flex-end;">
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
             <button class="btn btn-primary btn-sm edit-only" id="addAccBtn">＋ 新增住宿</button>
           </div>
@@ -1665,8 +1734,8 @@
     </section>
 
     <!-- 3. 每日行程卡片區塊 -->
-    <section id="itinerary">
-      <div class="section-header">
+    <section id="itinerary" class="collapsible collapsed">
+      <div class="section-header" role="button" tabindex="0" aria-expanded="false">
         <div class="section-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         </div>
@@ -1674,6 +1743,7 @@
           <h2 class="section-title">每日行程詳情</h2>
           <p class="section-subtitle">每個景點可獨立編輯、貼上 Google Maps 連結與上下排序，並自動串聯整天路線</p>
         </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
 
       <div class="day-pills-wrap">
@@ -2063,7 +2133,16 @@
         .filter(Boolean);
       if (stops.length === 0) return 'https://www.google.com/maps';
       if (stops.length === 1) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stops[0])}`;
-      return 'https://www.google.com/maps/dir/' + stops.map(s => encodeURIComponent(s)).join('/');
+      // Google Maps 官方網址格式：第一站為起點、最後一站為終點、中間依序為停靠點
+      const params = new URLSearchParams({
+        api: '1',
+        origin: stops[0],
+        destination: stops[stops.length - 1],
+        travelmode: 'driving'
+      });
+      const waypoints = stops.slice(1, -1);
+      if (waypoints.length) params.set('waypoints', waypoints.join('|'));
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
     }
 
     // 單一景點導航按鈕網址
@@ -2851,8 +2930,210 @@
     // =========================================
     // 導覽列 Active 狀態偵測
     // =========================================
+    // =========================================
+    // 時間軸圓圈：一般模式看景點，編輯模式新增景點
+    // =========================================
+    // 順序同時間軸；每組第一筆是「新增景點」要加入的大標，[天數, 大標關鍵字]
+    const ROUTE_SECTIONS = [
+      [[1, '洛杉磯出發']],
+      [[1, '約書亞樹國家公園'], [1, '晚間露營'], [2, '約書亞樹日出']],
+      [[2, 'Williams 小鎮']],
+      [[3, '大峽谷南緣'], [4, '大峽谷東緣']],
+      [[4, '馬蹄灣'], [5, '下羚羊谷']],
+      [[5, '錫安'], [6, '錫安']],
+      [[6, '拉斯維加斯']],
+      [[7, '死亡谷國家公園'], [7, '晚間露營'], [8, '死亡谷日出']],
+      [[8, '返程']]
+    ];
+
+    function findSection(day, keyword) {
+      const dayIdx = itineraryData.findIndex(d => d.day === day);
+      if (dayIdx < 0) return null;
+      const stops = itineraryData[dayIdx].stops || [];
+      const start = stops.findIndex(s => s.type === 'section' && s.title.includes(keyword));
+      if (start < 0) return { dayIdx, found: false };
+      let end = start + 1;
+      while (end < stops.length && stops[end].type !== 'section') end++;
+      return { dayIdx, found: true, day, title: stops[start].title, end, items: stops.slice(start + 1, end) };
+    }
+
+    // 總覽視窗：目前景點清單與拖拉排序
+    let overviewStep = null;
+    const sortWrap = document.createElement('div');
+    sortWrap.className = 'sort-wrap';
+    sortWrap.hidden = true;
+    stopForm.after(sortWrap);
+
+    const openStopModalBase = window.openStopModal;
+    window.openStopModal = (...args) => {
+      overviewStep = null;
+      sortWrap.hidden = true;
+      openStopModalBase(...args);
+    };
+
+    function renderSortList(i) {
+      const rowStops = new Map();
+      sortWrap.innerHTML = '<strong>目前景點（按住 ☰ 拖拉排序）</strong>';
+      ROUTE_SECTIONS[i].map(([day, keyword]) => findSection(day, keyword)).forEach(sec => {
+        if (!sec || !sec.found) return;
+        let list = sortWrap.querySelector(`[data-day-idx="${sec.dayIdx}"]`);
+        if (!list) {
+          list = document.createElement('div');
+          list.dataset.dayIdx = sec.dayIdx;
+          sortWrap.appendChild(list);
+        }
+        const header = document.createElement('div');
+        header.className = 'peek-section';
+        header.textContent = `Day ${sec.day} ${sec.title}`;
+        rowStops.set(header, itineraryData[sec.dayIdx].stops[sec.end - sec.items.length - 1]);
+        list.appendChild(header);
+        sec.items.forEach(stop => {
+          const row = document.createElement('div');
+          row.className = 'sort-row';
+          row.innerHTML = `<span class="sort-handle" aria-label="拖拉排序">☰</span><span class="peek-time">${escapeHtml(stop.time || '')}</span><span>${escapeHtml(stop.title)}</span>`;
+          rowStops.set(row, stop);
+          list.appendChild(row);
+          enableDrag(row, list, i, rowStops);
+        });
+      });
+      sortWrap.hidden = false;
+    }
+
+    function enableDrag(row, list, i, rowStops) {
+      const handle = row.querySelector('.sort-handle');
+      handle.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+        row.classList.add('dragging');
+      });
+      handle.addEventListener('pointermove', e => {
+        if (!row.classList.contains('dragging')) return;
+        const box = stopModal.querySelector('.modal');
+        const rect = box.getBoundingClientRect();
+        if (e.clientY < rect.top + 50) box.scrollTop -= 10;
+        if (e.clientY > rect.bottom - 50) box.scrollTop += 10;
+        const next = [...list.children].find(el => {
+          const r = el.getBoundingClientRect();
+          return el !== row && e.clientY < r.top + r.height / 2;
+        }) || null;
+        // 不能拖到第一個大標上面
+        const target = next === list.firstElementChild ? next.nextElementSibling : next;
+        if (target !== row && row.nextElementSibling !== target) {
+          list.insertBefore(row, target);
+          handle.setPointerCapture(e.pointerId);
+        }
+      });
+      const drop = () => {
+        if (!row.classList.contains('dragging')) return;
+        row.classList.remove('dragging');
+        saveOrder(list, i, rowStops);
+      };
+      handle.addEventListener('pointerup', drop);
+      handle.addEventListener('pointercancel', drop);
+    }
+
+    function saveOrder(list, i, rowStops) {
+      const day = itineraryData[Number(list.dataset.dayIdx)];
+      // 雲端剛更新過資料時，不用舊清單覆蓋
+      if ([...list.children].some(el => !day.stops.includes(rowStops.get(el)))) {
+        renderSortList(i);
+        return;
+      }
+      const groups = new Map();
+      let current;
+      [...list.children].forEach(el => {
+        if (el.classList.contains('peek-section')) groups.set(current = rowStops.get(el), []);
+        else groups.get(current).push(rowStops.get(el));
+      });
+      const result = [];
+      let skipping = false;
+      day.stops.forEach(stop => {
+        if (stop.type === 'section') {
+          skipping = groups.has(stop);
+          result.push(stop, ...(groups.get(stop) || []));
+        } else if (!skipping) {
+          result.push(stop);
+        }
+      });
+      if (result.every((stop, n) => stop === day.stops[n])) return;
+      day.stops = result;
+      persistItinerary();
+      renderItinerary();
+      // 新增位置要跟著新的大標結尾更新
+      const [d, keyword] = ROUTE_SECTIONS[i][0];
+      const target = findSection(d, keyword);
+      if (target && target.found) document.getElementById('stopInsertAt').value = String(target.end);
+    }
+
+    // 從總覽新增後，視窗保持開啟方便排序
+    stopForm.addEventListener('submit', () => {
+      if (overviewStep === null || stopModal.classList.contains('open')) return;
+      document.querySelectorAll('.route-step')[overviewStep].click();
+    });
+
+    const peek = document.createElement('div');
+    peek.className = 'modal-overlay';
+    peek.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="peekTitle"><div class="peek-head"><h3 id="peekTitle"></h3><button type="button" class="btn btn-outline btn-sm" aria-label="關閉">✕</button></div><div id="peekBody"></div></div>';
+    document.body.appendChild(peek);
+    peek.addEventListener('click', e => {
+      if (e.target === peek || e.target.closest('button')) peek.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') peek.classList.remove('open');
+    });
+
+    document.querySelectorAll('.route-step').forEach((step, i) => {
+      step.setAttribute('role', 'button');
+      step.tabIndex = 0;
+      const activate = () => {
+        const name = step.querySelector('.route-name').textContent;
+        if (!document.body.classList.contains('view-mode')) {
+          const [day, keyword] = ROUTE_SECTIONS[i][0];
+          const target = findSection(day, keyword);
+          if (!target) return;
+          // 找不到大標（改名或刪除）時，加到當天最後面
+          openStopModal(target.dayIdx, null, target.found ? target.end : null, 'afternoon');
+          if (target.found) document.getElementById('stopModalTitle').textContent = `新增景點：Day ${day} ${target.title}`;
+          overviewStep = i;
+          renderSortList(i);
+          return;
+        }
+        const html = ROUTE_SECTIONS[i].map(([day, keyword]) => {
+          const sec = findSection(day, keyword);
+          if (!sec || !sec.found) return '';
+          const items = sec.items.filter(s => s.type !== 'charge');
+          if (!items.length) return '';
+          return `<div class="peek-section">Day ${day} ${escapeHtml(sec.title)}</div>` + items.map(s =>
+            `<div class="peek-item"><span class="peek-time">${escapeHtml(s.time || '')}</span><span>${escapeHtml(s.title)}</span></div>`
+          ).join('');
+        }).join('');
+        document.getElementById('peekTitle').textContent = name;
+        document.getElementById('peekBody').innerHTML = html || '<p>目前沒有景點。</p>';
+        peek.classList.add('open');
+      };
+      step.addEventListener('click', activate);
+      step.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+
+    // 住宿、每日行程區塊收合
+    document.querySelectorAll('section.collapsible').forEach(section => {
+      const header = section.querySelector('.section-header');
+      const setOpen = open => {
+        section.classList.toggle('collapsed', !open);
+        header.setAttribute('aria-expanded', String(open));
+      };
+      header.addEventListener('click', () => setOpen(section.classList.contains('collapsed')));
+      header.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+      });
+      // 點導覽列時自動展開
+      document.querySelector(`.nav-link[href="#${section.id}"]`).addEventListener('click', () => setOpen(true));
+    });
+
     const navLinks = document.querySelectorAll('.nav-link');
-    const sections = ['overview', 'itinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
+    const sections = ['overview', 'stay', 'itinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
 
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + 140;
