@@ -2282,6 +2282,27 @@
       showToast(window.cloudSync?.enabled ? '已刪除住宿並同步至雲端' : '已刪除住宿');
     };
 
+    const accModal = document.getElementById('accModal');
+    const accForm = document.getElementById('accForm');
+    const candModal = document.getElementById('candModal');
+    const candForm = document.getElementById('candForm');
+
+    window.openAccModal = function(idx = null) {
+      const isEditing = idx !== null;
+      const data = isEditing
+        ? accommodations[idx]
+        : { date: '', city: '', name: '', price: '', url: '' };
+      document.getElementById('modalTitle').textContent = isEditing ? '編輯住宿資訊' : '新增住宿資訊';
+      document.getElementById('accId').value = isEditing ? String(idx) : '';
+      document.getElementById('accDate').value = data.date || '';
+      document.getElementById('accCity').value = data.city || '';
+      document.getElementById('accName').value = data.name || '';
+      document.getElementById('accPrice').value = data.price || '';
+      document.getElementById('accUrl').value = data.url || '';
+      accModal.classList.add('open');
+      setTimeout(() => document.getElementById('accName').focus(), 50);
+    };
+
     document.getElementById('addAccBtn')?.addEventListener('click', () => window.openAccModal(null));
     document.getElementById('cancelModalBtn')?.addEventListener('click', () => accModal.classList.remove('open'));
     accModal?.addEventListener('click', (e) => {
