@@ -2108,8 +2108,38 @@
     }
 
     // 從 Google Maps 連結嘗試擷取地名或座標，若無則使用景點標題
+    // 短網址查詢（Google Apps Script 代查員）。結果只快取在這台裝置，不寫入行程資料
+    const RESOLVER_URL = 'https://script.google.com/macros/s/AKfycbxSGi4zbxR_VGtFUSAazTPOxSQoDlw-r6hi6e9zAucZbSTC5_p0Wg3ZjvgsJuaQg9FOUw/exec';
+    const SHORT_CACHE_KEY = 'sw_trip_shortlinks_v1';
+    const SHORT_LINK = /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//;
+    const shortTried = new Set();
+    let shortCache = {};
+    try { shortCache = JSON.parse(localStorage.getItem(SHORT_CACHE_KEY)) || {}; } catch {}
+
+    function resolveShortLinks() {
+      itineraryData.flatMap(d => d.stops || []).forEach(async stop => {
+        const url = (stop.mapUrl || '').trim();
+        if (!SHORT_LINK.test(url) || shortCache[url] || shortTried.has(url)) return;
+        shortTried.add(url);
+        try {
+          const res = await fetch(`${RESOLVER_URL}?url=${encodeURIComponent(url)}`);
+          const data = await res.json();
+          if (!data.url || SHORT_LINK.test(data.url)) throw new Error('unresolved');
+          shortCache[url] = data.url;
+          try { localStorage.setItem(SHORT_CACHE_KEY, JSON.stringify(shortCache)); } catch {}
+          renderItinerary();
+        } catch {
+          showToast(`讀不到「${stop.title}」的短網址`);
+        }
+      });
+    }
+
     function extractPlaceQuery(stop) {
-      const url = (stop.mapUrl || '').trim();
+      const raw = (stop.mapUrl || '').trim();
+      const url = shortCache[raw] || raw;
+      // 優先用地點的精確座標（!3d緯度!4d經度）
+      const pin = [...url.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)].pop();
+      if (pin) return `${pin[1]},${pin[2]}`;
       if (url) {
         try {
           const u = new URL(url);
@@ -2711,6 +2741,7 @@
           </article>
         `;
       }).join('');
+      resolveShortLinks();
     }
 
     const stopModal = document.getElementById('stopModal');
