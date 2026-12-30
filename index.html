@@ -1187,10 +1187,25 @@
     .collapsible.collapsed > :not(.section-header) { display: none !important; }
 
     /* 簡化版新增景點表單 */
-    .check-line { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    #stopTypeChecks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    #stopTypeChecks label { display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
     #stopAuthorGroup:not(.picking) .author-pill-group { display: none; }
     #stopAuthorToggle { margin-bottom: 8px; }
     #stopAuthorToggle[hidden] { display: none; }
+
+    .sort-actions { margin-left: auto; display: flex; gap: 6px; flex-shrink: 0; padding-right: 4px; }
+    .sort-actions .sort-confirm { color: #b42318; border-color: #b42318; }
+    /* 確認刪除時按鈕換到下一行，避免手機上擠掉景點名稱 */
+    .sort-row:has(.sort-confirm) { flex-wrap: wrap; }
+    .sort-row:has(.sort-confirm) .sort-actions { flex-basis: 100%; justify-content: flex-end; }
+
+    /* 總覽視窗的按鈕配置 */
+    .modal-actions.overview-actions { justify-content: center; }
+    .overview-actions #stopSubmitBtn { width: 52px; height: 52px; border-radius: 50%; padding: 0; font-size: 1.7rem; justify-content: center; }
+    #cancelStopModalBtn.overview-done { width: 100%; justify-content: center; margin-top: 18px; padding-top: 12px; padding-bottom: 12px; }
+
+    /* 剛加入的景點：排序時暫時紅底（拖拉中也維持） */
+    .sort-row.added-stop, .sort-row.added-stop.dragging { background: #fde2e2; border-radius: 8px; }
 
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
@@ -1920,8 +1935,14 @@
           <input type="url" id="stopMapUrl" class="form-control" placeholder="貼上 https://maps.app.goo.gl/... 或 Google Maps 網址">
         </div>
         <div class="form-group">
-          <label for="stopTitle" id="stopTitleLabel">景點 / 活動名稱 *</label>
+          <label for="stopTitle" id="stopTitleLabel">名稱 *</label>
           <input type="text" id="stopTitle" class="form-control" placeholder="例如：Hidden Valley 隱秘谷步道" required="">
+        </div>
+        <div class="form-group" id="stopTypeChecks">
+          <label><input type="checkbox" value="spot"> 景點</label>
+          <label><input type="checkbox" value="food"> 餐廳</label>
+          <label><input type="checkbox" value="charge"> 充電站</label>
+          <label><input type="checkbox" value="market"> 超市</label>
         </div>
         <div class="form-group" id="stopAuthorGroup">
           <button type="button" class="btn btn-outline btn-sm" id="stopAuthorToggle" aria-expanded="false"></button>
@@ -1934,10 +1955,7 @@
             <button type="button" class="author-pill" data-author="AI">AI</button>
           </div>
         </div>
-        <div class="form-group" id="stopChargeGroup">
-          <label class="check-line"><input type="checkbox" id="stopCharge"> ⚡ 充電站</label>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" id="stopMoreToggle" aria-expanded="false" style="margin-bottom:14px;">＋ 時間、備註</button>
+        <button type="button" class="btn btn-outline btn-sm" id="stopMoreToggle" aria-expanded="false" style="margin-bottom:14px;">時間、備註 ▾</button>
         <div class="form-group" id="stopTimeGroup">
           <label for="stopTime">時間（選填）</label>
           <input type="text" id="stopTime" class="form-control" placeholder="例如：14:00 或 日落">
@@ -2650,6 +2668,8 @@
 
     function getTypeBadgeText(stop) {
       const prefix = stop.type === 'charge' ? '⚡ 充電'
+        : stop.type === 'food' ? '🍽️ 餐廳'
+        : stop.type === 'market' ? '🛒 超市'
         : stop.type === 'morning' ? '上午'
         : stop.type === 'afternoon' ? '下午'
         : stop.type === 'evening' ? '晚上'
@@ -2787,14 +2807,14 @@
       const show = (id, visible) => document.getElementById(id).style.display = visible ? '' : 'none';
       show('stopTypeGroup', false);
       show('stopMapUrlGroup', !isSection);
-      show('stopChargeGroup', !isSection);
+      show('stopTypeChecks', !isSection);
       show('stopMoreToggle', !isSection);
       show('stopTimeGroup', !isSection && stopMoreOpen);
       show('stopNoteGroup', !isSection && stopMoreOpen);
       document.getElementById('stopMoreToggle').setAttribute('aria-expanded', String(stopMoreOpen));
-      document.getElementById('stopMoreToggle').textContent = stopMoreOpen ? '－ 時間、備註' : '＋ 時間、備註';
+      document.getElementById('stopMoreToggle').textContent = stopMoreOpen ? '時間、備註 ▴' : '時間、備註 ▾';
       document.getElementById('stopMapUrl').required = !isSection;
-      document.getElementById('stopTitleLabel').textContent = isSection ? '大標名稱 *' : '景點 / 活動名稱 *';
+      document.getElementById('stopTitleLabel').textContent = isSection ? '大標名稱 *' : '名稱 *';
       document.getElementById('stopTitle').placeholder = isSection ? '例如：🌵 約書亞樹國家公園' : '貼上連結後自動帶入，可修改';
     }
 
@@ -2815,9 +2835,18 @@
       stopMoreOpen = !stopMoreOpen;
       syncStopModalFields();
     });
-    document.getElementById('stopCharge').addEventListener('change', e => {
-      setActiveStopType(e.target.checked ? 'charge' : stopBaseType);
-    });
+    // 類型勾選：景點／餐廳／充電站（擇一）
+    let originalType = null;
+    const typeChecks = [...document.querySelectorAll('#stopTypeChecks input')];
+    function syncTypeChecks() {
+      typeChecks.forEach(box => { box.checked = box.value === stopTypeInput.value; });
+    }
+    typeChecks.forEach(box => box.addEventListener('change', () => {
+      // 舊行程（上午／下午／晚上）取消勾選時回到原本分類，其他情況維持勾選
+      const legacy = originalType && !typeChecks.some(x => x.value === originalType);
+      setActiveStopType(box.checked ? box.value : (legacy ? originalType : box.value));
+      syncTypeChecks();
+    }));
 
     // 貼上地圖連結後自動帶入名稱
     function placeNameFromUrl(url) {
@@ -2877,7 +2906,7 @@
       const isNewStop = !isEditing && !isSection;
       stopBaseType = isNewStop || activeType === 'charge' ? 'spot' : activeType;
       setActiveStopType(isNewStop && activeType !== 'charge' ? 'spot' : activeType);
-      document.getElementById('stopCharge').checked = activeType === 'charge';
+      originalType = isEditing ? activeType : null;
       stopMoreOpen = Boolean(data.time || data.note);
       autoTitle = '';
       clearTimeout(nameTimer);
@@ -2890,6 +2919,7 @@
       try { lastAuthor = localStorage.getItem('sw_trip_last_author') || ''; } catch {}
       setAuthorValue('stopAuthor', data.author || lastAuthor);
       syncStopModalFields();
+      syncTypeChecks();
       syncAuthorToggle(false);
       stopModal.classList.add('open');
       setTimeout(() => document.getElementById(isNewStop ? 'stopMapUrl' : 'stopTitle').focus(), 50);
@@ -2971,6 +3001,7 @@
             mapUrl: document.getElementById('stopMapUrl').value.trim(),
             author
           };
+      justAdded = stopIdxRaw === '' ? entry : null;
       if (stopIdxRaw === '') {
         if (insertAtRaw !== '') {
           itineraryData[dayIdx].stops.splice(Number(insertAtRaw), 0, entry);
@@ -3081,6 +3112,7 @@
     }
 
     // 總覽視窗：目前景點清單與拖拉排序
+    let justAdded = null;
     let overviewStep = null;
     const sortWrap = document.createElement('div');
     sortWrap.className = 'sort-wrap';
@@ -3091,8 +3123,29 @@
     window.openStopModal = (...args) => {
       overviewStep = null;
       sortWrap.hidden = true;
+      setOverviewLayout(false);
       openStopModalBase(...args);
     };
+
+    // 總覽視窗：置中的 ＋ 按鈕，「完成」放最下面；每日行程維持原樣
+    function setOverviewLayout(on) {
+      const done = document.getElementById('cancelStopModalBtn');
+      const add = document.getElementById('stopSubmitBtn');
+      const actions = add.parentElement;
+      actions.classList.toggle('overview-actions', on);
+      done.classList.toggle('overview-done', on);
+      done.classList.toggle('btn-forest', on);
+      done.classList.toggle('btn-outline', !on);
+      done.textContent = on ? '完成' : '取消';
+      if (on) {
+        add.textContent = '＋';
+        add.setAttribute('aria-label', '加入行程');
+        sortWrap.after(done);
+      } else {
+        add.removeAttribute('aria-label');
+        actions.insertBefore(done, add);
+      }
+    }
 
     function renderSortList(i) {
       const rowStops = new Map();
@@ -3112,14 +3165,52 @@
         list.appendChild(header);
         sec.items.forEach(stop => {
           const row = document.createElement('div');
-          row.className = 'sort-row';
+          row.className = stop === justAdded ? 'sort-row added-stop' : 'sort-row';
           row.innerHTML = `<span class="sort-handle" aria-label="拖拉排序">☰</span><span class="peek-time">${escapeHtml(stop.time || '')}</span><span>${escapeHtml(stop.title)}</span>`;
           rowStops.set(row, stop);
+          addDeleteButtons(row, stop, sec.dayIdx, i);
           list.appendChild(row);
           enableDrag(row, list, i, rowStops);
         });
       });
       sortWrap.hidden = false;
+    }
+
+    function addDeleteButtons(row, stop, dayIdx, i) {
+      const actions = document.createElement('span');
+      actions.className = 'sort-actions';
+      const button = (text, className, onClick) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn btn-sm ${className}`;
+        b.textContent = text;
+        b.addEventListener('click', onClick);
+        return b;
+      };
+      const reset = () => {
+        const trash = button('🗑️', 'btn-outline', () => actions.replaceChildren(
+          button('確定刪除', 'btn-outline sort-confirm', remove),
+          button('取消', 'btn-outline', reset)));
+        trash.setAttribute('aria-label', `刪除 ${stop.title}`);
+        actions.replaceChildren(trash);
+      };
+      const remove = () => {
+        const stops = itineraryData[dayIdx].stops;
+        const at = stops.indexOf(stop);
+        if (at >= 0) {
+          stops.splice(at, 1);
+          persistItinerary();
+          renderItinerary();
+          showToast(window.cloudSync?.enabled ? '已刪除景點並同步至雲端' : '已刪除景點');
+        }
+        renderSortList(i);
+        // 新增位置跟著更新
+        const [d, keyword] = ROUTE_SECTIONS[i][0];
+        const target = findSection(d, keyword);
+        if (target && target.found) document.getElementById('stopInsertAt').value = String(target.end);
+      };
+      reset();
+      row.appendChild(actions);
     }
 
     function enableDrag(row, list, i, rowStops) {
@@ -3192,6 +3283,11 @@
     stopForm.addEventListener('submit', () => {
       if (overviewStep === null || stopModal.classList.contains('open')) return;
       document.querySelectorAll('.route-step')[overviewStep].click();
+      setTimeout(() => sortWrap.querySelector('.added-stop')?.scrollIntoView({ block: 'center' }), 150);
+    });
+    // 關掉視窗就取消紅底
+    stopModal.addEventListener('click', e => {
+      if (e.target === stopModal || e.target.closest('#cancelStopModalBtn')) justAdded = null;
     });
 
     const peek = document.createElement('div');
@@ -3219,6 +3315,7 @@
           if (target.found) document.getElementById('stopModalTitle').textContent = `新增景點：Day ${day} ${target.title}`;
           overviewStep = i;
           renderSortList(i);
+          setOverviewLayout(true);
           return;
         }
         const html = ROUTE_SECTIONS[i].map(([day, keyword]) => {
