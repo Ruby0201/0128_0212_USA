@@ -1910,7 +1910,6 @@
             <button type="button" class="author-pill" data-author="盈如">盈如</button>
             <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
             <button type="button" class="author-pill" data-author="中亮">中亮</button>
-            <button type="button" class="author-pill" data-author="AI">AI</button>
           </div>
         </div>
         <div class="modal-actions">
@@ -1952,7 +1951,6 @@
             <button type="button" class="author-pill" data-author="盈如">盈如</button>
             <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
             <button type="button" class="author-pill" data-author="中亮">中亮</button>
-            <button type="button" class="author-pill" data-author="AI">AI</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="stopMoreToggle" aria-expanded="false" style="margin-bottom:14px;">時間、備註 ▾</button>
@@ -2008,7 +2006,6 @@
             <button type="button" class="author-pill" data-author="盈如">盈如</button>
             <button type="button" class="author-pill" data-author="佳錡">佳錡</button>
             <button type="button" class="author-pill" data-author="中亮">中亮</button>
-            <button type="button" class="author-pill" data-author="AI">AI</button>
           </div>
         </div>
         <div class="modal-actions">
@@ -2917,7 +2914,7 @@
       document.getElementById('stopMapUrl').value = data.mapUrl || '';
       let lastAuthor = '';
       try { lastAuthor = localStorage.getItem('sw_trip_last_author') || ''; } catch {}
-      setAuthorValue('stopAuthor', data.author || lastAuthor);
+      setAuthorValue('stopAuthor', data.author || (lastAuthor === 'AI' ? '' : lastAuthor));
       syncStopModalFields();
       syncTypeChecks();
       syncAuthorToggle(false);
