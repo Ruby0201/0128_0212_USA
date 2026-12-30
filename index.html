@@ -537,12 +537,12 @@
     }
 
     .acc-name {
-      background: #ffe6cc;
-      align-self: stretch;
-      width: 100%;
-      box-sizing: border-box;
-      border-radius: 8px;
-      padding: 4px 10px;
+      /* 螢光筆樣式：只塗文字下半部，換行時逐行包住 */
+      display: inline;
+      background: linear-gradient(transparent 55%, #ffe6cc 55%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      padding: 0 3px;
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-main);
@@ -2477,7 +2477,7 @@
               </div>
             </div>
           </div>
-          <div class="acc-name">${escapeHtml(acc.name)}</div>
+          <div><span class="acc-name">${escapeHtml(acc.name)}</span></div>
           <div class="acc-footer">
             ${acc.url
               ? `<a href="${escapeHtml(acc.url)}" target="_blank" rel="noopener noreferrer" class="acc-link">🔗 開啟連結</a>`
