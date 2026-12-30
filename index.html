@@ -500,10 +500,10 @@
       background: var(--bg-white);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -516,7 +516,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
 
     .acc-date-badge {
@@ -531,21 +531,36 @@
     }
 
     .acc-city {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--terracotta);
+      color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
     .acc-name {
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    /* 檢視模式：飯店名稱底下的色塊 */
+    body.view-mode .acc-name {
+      display: inline-block;
+      background: #FFFBEB;
+      border-left: 4px solid #FCD34D;
+      border-radius: 0 8px 8px 0;
+      padding: 6px 12px;
+      margin-top: 4px;
+      color: #5C4410;
+      font-weight: 800;
     }
 
     .acc-price {
-      font-size: 0.85rem;
-      color: var(--text-sub);
+      font-size: 0.8rem;
+      color: var(--text-muted);
       background: var(--bg-sand);
+      border: 1px solid var(--border-color);
       padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
@@ -1731,9 +1746,9 @@
 
     </section>
 
-    <!-- 住宿區塊 -->
-    <section id="stay" class="collapsible collapsed">
-      <div class="section-header" role="button" tabindex="0" aria-expanded="false">
+    <!-- 住宿區塊 (預設展開方便直接預覽飯店名稱色塊樣式) -->
+    <section id="stay" class="collapsible">
+      <div class="section-header" role="button" tabindex="0" aria-expanded="true">
         <div class="section-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
         </div>
@@ -1754,8 +1769,8 @@
       </div>
     </section>
 
-    <!-- 3. 每日行程卡片區塊 -->
-    <section id="itinerary" class="collapsible collapsed">
+    <!-- 住宿區塊 -->
+    <section id="stay" class="collapsible collapsed">
       <div class="section-header" role="button" tabindex="0" aria-expanded="false">
         <div class="section-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -3078,9 +3093,6 @@
       updateProgress();
     };
 
-    // =========================================
-    // 導覽列 Active 狀態偵測
-    // =========================================
     // =========================================
     // 時間軸圓圈：一般模式看景點，編輯模式新增景點
     // =========================================
