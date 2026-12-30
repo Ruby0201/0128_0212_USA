@@ -1186,6 +1186,12 @@
     .collapsible .section-header[aria-expanded="true"] .chevron { transform: rotate(180deg); }
     .collapsible.collapsed > :not(.section-header) { display: none !important; }
 
+    /* 簡化版新增景點表單 */
+    .check-line { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    #stopAuthorGroup:not(.picking) .author-pill-group { display: none; }
+    #stopAuthorToggle { margin-bottom: 8px; }
+    #stopAuthorToggle[hidden] { display: none; }
+
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
       display: flex;
@@ -1909,16 +1915,16 @@
         <input type="hidden" id="stopIdx">
         <input type="hidden" id="stopInsertAt">
         <input type="hidden" id="stopType" value="afternoon">
-        <div class="form-group">
-          <label for="stopTitle" id="stopTitleLabel">景點 / 活動名稱 *</label>
-          <input type="text" id="stopTitle" class="form-control" placeholder="例如：Hidden Valley 隱秘谷步道" required="">
-        </div>
         <div class="form-group" id="stopMapUrlGroup">
           <label for="stopMapUrl">Google Maps 連結 *</label>
           <input type="url" id="stopMapUrl" class="form-control" placeholder="貼上 https://maps.app.goo.gl/... 或 Google Maps 網址">
         </div>
         <div class="form-group">
-          <label>署名（必填，單選）*</label>
+          <label for="stopTitle" id="stopTitleLabel">景點 / 活動名稱 *</label>
+          <input type="text" id="stopTitle" class="form-control" placeholder="例如：Hidden Valley 隱秘谷步道" required="">
+        </div>
+        <div class="form-group" id="stopAuthorGroup">
+          <button type="button" class="btn btn-outline btn-sm" id="stopAuthorToggle" aria-expanded="false"></button>
           <input type="hidden" id="stopAuthor" value="">
           <div class="author-pill-group" data-target="stopAuthor">
             <button type="button" class="author-pill" data-author="景成">景成</button>
@@ -1928,7 +1934,18 @@
             <button type="button" class="author-pill" data-author="AI">AI</button>
           </div>
         </div>
-        <div id="stopOptionalLabel" style="margin:16px 0 10px;padding-top:12px;border-top:1px dashed var(--border-color);font-size:0.8rem;color:var(--text-muted);">選填</div>
+        <div class="form-group" id="stopChargeGroup">
+          <label class="check-line"><input type="checkbox" id="stopCharge"> ⚡ 充電站</label>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="stopMoreToggle" aria-expanded="false" style="margin-bottom:14px;">＋ 時間、備註</button>
+        <div class="form-group" id="stopTimeGroup">
+          <label for="stopTime">時間（選填）</label>
+          <input type="text" id="stopTime" class="form-control" placeholder="例如：14:00 或 日落">
+        </div>
+        <div class="form-group" id="stopNoteGroup">
+          <label for="stopNote">說明備註（選填）</label>
+          <textarea id="stopNote" class="form-control" placeholder="輸入遊玩重點、停車建議、目標充電 % 數等..."></textarea>
+        </div>
         <div class="form-group" id="stopTypeGroup">
           <label>類型標籤</label>
           <div class="type-pill-group" id="stopTypePills">
@@ -1938,14 +1955,6 @@
             <button type="button" class="type-pill" data-type="evening">🌙 晚上</button>
             <button type="button" class="type-pill" data-type="charge">⚡ 充電</button>
           </div>
-        </div>
-        <div class="form-group" id="stopTimeGroup">
-          <label for="stopTime">時間（選填）</label>
-          <input type="text" id="stopTime" class="form-control" placeholder="例如：14:00 或 日落">
-        </div>
-        <div class="form-group" id="stopNoteGroup">
-          <label for="stopNote">說明備註（選填）</label>
-          <textarea id="stopNote" class="form-control" placeholder="輸入遊玩重點、停車建議、目標充電 % 數等..."></textarea>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="cancelStopModalBtn">取消</button>
@@ -2118,6 +2127,7 @@
     try { shortCache = JSON.parse(localStorage.getItem(SHORT_CACHE_KEY)) || {}; } catch {}
 
     function resolveShortLinks() {
+      if (!navigator.onLine) return;
       itineraryData.flatMap(d => d.stops || []).forEach(async stop => {
         const url = (stop.mapUrl || '').trim();
         if (!SHORT_LINK.test(url) || shortCache[url] || shortTried.has(url)) return;
@@ -2179,6 +2189,10 @@
     // 單一景點導航按鈕網址
     function getSingleStopMapUrl(stop) {
       const url = (stop.mapUrl || '').trim();
+      // 沒網路時短網址打不開，改用之前查到的地點
+      if (url && !navigator.onLine && SHORT_LINK.test(url) && shortCache[url]) {
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(extractPlaceQuery(stop))}`;
+      }
       if (url) return url;
       const q = (stop.title || '').trim();
       if (!q) return '';
@@ -2764,19 +2778,83 @@
       });
     });
 
+    let stopBaseType = 'spot';
+    let stopMoreOpen = false;
+    let autoTitle = '';
+
     function syncStopModalFields() {
       const isSection = stopTypeInput.value === 'section';
-      document.getElementById('stopTypeGroup').style.display = isSection ? 'none' : '';
-      document.getElementById('stopTimeGroup').style.display = isSection ? 'none' : '';
-      document.getElementById('stopNoteGroup').style.display = isSection ? 'none' : '';
-      document.getElementById('stopMapUrlGroup').style.display = isSection ? 'none' : '';
-      document.getElementById('stopOptionalLabel').style.display = isSection ? 'none' : '';
+      const show = (id, visible) => document.getElementById(id).style.display = visible ? '' : 'none';
+      show('stopTypeGroup', false);
+      show('stopMapUrlGroup', !isSection);
+      show('stopChargeGroup', !isSection);
+      show('stopMoreToggle', !isSection);
+      show('stopTimeGroup', !isSection && stopMoreOpen);
+      show('stopNoteGroup', !isSection && stopMoreOpen);
+      document.getElementById('stopMoreToggle').setAttribute('aria-expanded', String(stopMoreOpen));
+      document.getElementById('stopMoreToggle').textContent = stopMoreOpen ? '－ 時間、備註' : '＋ 時間、備註';
       document.getElementById('stopMapUrl').required = !isSection;
       document.getElementById('stopTitleLabel').textContent = isSection ? '大標名稱 *' : '景點 / 活動名稱 *';
-      document.getElementById('stopTitle').placeholder = isSection
-        ? '例如：🌵 約書亞樹國家公園'
-        : '例如：Hidden Valley 隱秘谷步道';
+      document.getElementById('stopTitle').placeholder = isSection ? '例如：🌵 約書亞樹國家公園' : '貼上連結後自動帶入，可修改';
     }
+
+    function syncAuthorToggle(picking) {
+      const author = document.getElementById('stopAuthor').value;
+      document.getElementById('stopAuthorGroup').classList.toggle('picking', picking || !author);
+      const toggle = document.getElementById('stopAuthorToggle');
+      toggle.textContent = author ? `署名：${author} ▾` : '';
+      toggle.hidden = !author;
+      toggle.setAttribute('aria-expanded', String(picking || !author));
+    }
+    document.getElementById('stopAuthorToggle').addEventListener('click', () =>
+      syncAuthorToggle(!document.getElementById('stopAuthorGroup').classList.contains('picking')));
+    document.querySelector('#stopAuthorGroup .author-pill-group').addEventListener('click', e => {
+      if (e.target.closest('.author-pill')) setTimeout(() => syncAuthorToggle(false), 0);
+    });
+    document.getElementById('stopMoreToggle').addEventListener('click', () => {
+      stopMoreOpen = !stopMoreOpen;
+      syncStopModalFields();
+    });
+    document.getElementById('stopCharge').addEventListener('change', e => {
+      setActiveStopType(e.target.checked ? 'charge' : stopBaseType);
+    });
+
+    // 貼上地圖連結後自動帶入名稱
+    function placeNameFromUrl(url) {
+      try {
+        const place = url.match(/\/place\/([^\/@?]+)/);
+        if (place) return decodeURIComponent(place[1].replace(/\+/g, ' '));
+        const q = new URL(url).searchParams.get('q') || '';
+        return /^-?\d+\.\d+,/.test(q) ? '' : q;
+      } catch { return ''; }
+    }
+
+    let nameTimer;
+    document.getElementById('stopMapUrl').addEventListener('input', e => {
+      clearTimeout(nameTimer);
+      const input = e.target;
+      const raw = input.value.trim();
+      const title = document.getElementById('stopTitle');
+      nameTimer = setTimeout(async () => {
+        if (!raw || (title.value && title.value !== autoTitle)) return;
+        let url = shortCache[raw] || raw;
+        if (SHORT_LINK.test(url)) {
+          title.placeholder = '查詢名稱中…';
+          try {
+            const data = await (await fetch(`${RESOLVER_URL}?url=${encodeURIComponent(raw)}`)).json();
+            if (data.url && !SHORT_LINK.test(data.url)) {
+              url = shortCache[raw] = data.url;
+              try { localStorage.setItem(SHORT_CACHE_KEY, JSON.stringify(shortCache)); } catch {}
+            }
+          } catch {}
+        }
+        // 查詢期間換了連結或已手動輸入名稱，就不覆蓋
+        if (input.value.trim() !== raw || (title.value && title.value !== autoTitle)) return;
+        const name = placeNameFromUrl(url);
+        title.value = autoTitle = name;
+        title.placeholder = name ? '' : '查不到名稱，請手動輸入';
+      }, 400);
+    });
 
     window.openStopModal = function(dayIdx, stopIdx = null, insertAt = null, defaultType = 'afternoon') {
       const isEditing = stopIdx !== null;
@@ -2796,7 +2874,14 @@
       document.getElementById('stopIdx').value = isEditing ? String(stopIdx) : '';
       document.getElementById('stopInsertAt').value = insertAt === null ? '' : String(insertAt);
 
-      setActiveStopType(activeType);
+      const isNewStop = !isEditing && !isSection;
+      stopBaseType = isNewStop || activeType === 'charge' ? 'spot' : activeType;
+      setActiveStopType(isNewStop && activeType !== 'charge' ? 'spot' : activeType);
+      document.getElementById('stopCharge').checked = activeType === 'charge';
+      stopMoreOpen = Boolean(data.time || data.note);
+      autoTitle = '';
+      clearTimeout(nameTimer);
+      document.getElementById('stopSubmitBtn').textContent = isEditing || isSection ? '儲存' : '加入行程';
       document.getElementById('stopTime').value = data.time || '';
       document.getElementById('stopTitle').value = data.title || '';
       document.getElementById('stopNote').value = data.note || '';
@@ -2805,8 +2890,9 @@
       try { lastAuthor = localStorage.getItem('sw_trip_last_author') || ''; } catch {}
       setAuthorValue('stopAuthor', data.author || lastAuthor);
       syncStopModalFields();
+      syncAuthorToggle(false);
       stopModal.classList.add('open');
-      setTimeout(() => document.getElementById('stopTitle').focus(), 50);
+      setTimeout(() => document.getElementById(isNewStop ? 'stopMapUrl' : 'stopTitle').focus(), 50);
     };
 
     window.moveStop = function(dayIdx, stopIdx, delta) {
@@ -3168,6 +3254,13 @@
       // 點導覽列時自動展開
       document.querySelector(`.nav-link[href="#${section.id}"]`).addEventListener('click', () => setOpen(true));
     });
+
+    // 離線支援
+    window.addEventListener('online', () => renderItinerary());
+    window.addEventListener('offline', () => renderItinerary());
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('離線功能啟用失敗', err));
+    }
 
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = ['overview', 'stay', 'itinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
