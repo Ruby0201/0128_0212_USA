@@ -500,10 +500,10 @@
       background: var(--bg-white);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -516,7 +516,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
 
     .acc-date-badge {
@@ -531,36 +531,21 @@
     }
 
     .acc-city {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 2px;
+      color: var(--terracotta);
     }
 
     .acc-name {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    /* 檢視模式：飯店名稱底下的色塊 */
-    body.view-mode .acc-name {
-      display: inline-block;
-      background: #F8EAE0;
-      border-left: 4px solid #C26D4A;
-      border-radius: 0 8px 8px 0;
-      padding: 6px 12px;
-      margin-top: 4px;
-      color: #4A2516;
-      font-weight: 800;
     }
 
     .acc-price {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-sub);
       background: var(--bg-sand);
-      border: 1px solid var(--border-color);
       padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
@@ -1154,7 +1139,7 @@
 
     /* 大標底下的細項縮排 */
     .slot-section ~ .slot-item {
-      margin-left: 16px;
+      margin-left: 36px;
     }
 
     /* 每組最後一個細項，時間軸線到此為止 */
@@ -1162,17 +1147,13 @@
       display: none;
     }
 
-    .slot-list:has(.slot-section) + .add-stop-row {
-      padding-left: 44px;
-    }
+    /* 大標外的景點：不縮排，時間軸線在前一組結束 */
+    .slot-section ~ .slot-item.outside { margin-left: 0; }
+    .slot-item:not(.outside):has(+ .slot-item.outside)::before { display: none; }
 
     @media (min-width: 768px) {
       .slot-section ~ .slot-item {
-        margin-left: 28px;
-      }
-
-      .slot-list:has(.slot-section) + .add-stop-row {
-        padding-left: 56px;
+        margin-left: 56px;
       }
     }
 
@@ -1746,9 +1727,9 @@
 
     </section>
 
-    <!-- 住宿區塊 (預設展開方便直接預覽飯店名稱色塊樣式) -->
-    <section id="stay" class="collapsible">
-      <div class="section-header" role="button" tabindex="0" aria-expanded="true">
+    <!-- 住宿區塊 -->
+    <section id="stay" class="collapsible collapsed">
+      <div class="section-header" role="button" tabindex="0" aria-expanded="false">
         <div class="section-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
         </div>
@@ -1769,8 +1750,8 @@
       </div>
     </section>
 
-    <!-- 住宿區塊 -->
-    <section id="stay" class="collapsible collapsed">
+    <!-- 3. 每日行程卡片區塊 -->
+    <section id="itinerary" class="collapsible collapsed">
       <div class="section-header" role="button" tabindex="0" aria-expanded="false">
         <div class="section-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -2616,7 +2597,7 @@
       e.preventDefault();
       const author = document.getElementById('candAuthor').value.trim();
       if (!author) {
-        showToast('請選擇署名（景成／盈如／佳錡／中亮／AI）');
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
         return;
       }
       const accIdx = Number(document.getElementById('candAccIdx').value);
@@ -2638,7 +2619,7 @@
       e.preventDefault();
       const author = document.getElementById('accAuthor').value.trim();
       if (!author) {
-        showToast('請選擇署名（景成／盈如／佳錡／中亮／AI）');
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
         return;
       }
       const idxRaw = document.getElementById('accId').value;
@@ -2724,7 +2705,7 @@
                   if (stop.type === 'section') {
                     // 判斷此大標區塊的結尾索引，讓 ↓ 按鈕在已是最後一個區塊時正確禁用
                     let sectionEndIdx = stopIdx + 1;
-                    while (sectionEndIdx < stops.length && stops[sectionEndIdx].type !== 'section') {
+                    while (sectionEndIdx < stops.length && stops[sectionEndIdx].type !== 'section' && !stops[sectionEndIdx].outside) {
                       sectionEndIdx++;
                     }
                     const isFirstBlock = stopIdx === 0;
@@ -2748,7 +2729,7 @@
                   const navUrl = getSingleStopMapUrl(stop);
                   const isCharge = stop.type === 'charge';
                   return `
-                    <div class="slot-item">
+                    <div class="slot-item${stop.outside ? ' outside' : ''}">
                       <div class="slot-dot ${escapeHtml(stop.type || 'afternoon')}"></div>
                       <div class="slot-card ${isCharge ? 'charge-card' : ''}">
                         <div class="slot-top">
@@ -2942,37 +2923,30 @@
       const item = stops[stopIdx];
 
       if (item.type === 'section') {
-        // 找出這個大標連同底下所有細項的範圍 [stopIdx, groupEnd)
-        let groupEnd = stopIdx + 1;
-        while (groupEnd < stops.length && stops[groupEnd].type !== 'section') {
-          groupEnd++;
-        }
-
-        if (delta < 0) {
-          // 整組上移：移到前一個大標區塊（或前一個單獨項目）的上方
-          if (stopIdx === 0) return;
-          let targetStart = stopIdx - 1;
-          while (targetStart > 0 && stops[targetStart].type !== 'section') {
-            targetStart--;
-          }
-          const group = stops.splice(stopIdx, groupEnd - stopIdx);
-          stops.splice(targetStart, 0, ...group);
-        } else {
-          // 整組下移：移到下一個大標區塊的下方
-          if (groupEnd >= stops.length) return;
-          let nextGroupEnd = groupEnd + 1;
-          while (nextGroupEnd < stops.length && stops[nextGroupEnd].type !== 'section') {
-            nextGroupEnd++;
-          }
-          const group = stops.splice(stopIdx, groupEnd - stopIdx);
-          const insertAt = nextGroupEnd - group.length;
-          stops.splice(insertAt, 0, ...group);
-        }
+        const blocks = [];
+        stops.forEach(stop => {
+          const last = blocks[blocks.length - 1];
+          if (stop.type !== 'section' && !stop.outside && last && last[0].type === 'section') last.push(stop);
+          else blocks.push([stop]);
+        });
+        const at = blocks.findIndex(block => block[0] === item);
+        const to = at + delta;
+        if (to < 0 || to >= blocks.length) return;
+        [blocks[at], blocks[to]] = [blocks[to], blocks[at]];
+        itineraryData[dayIdx].stops = blocks.flat();
       } else {
         // 一般細項字卡：單筆上下移動
         const targetIdx = stopIdx + delta;
         if (targetIdx < 0 || targetIdx >= stops.length) return;
-        [stops[stopIdx], stops[targetIdx]] = [stops[targetIdx], stops[stopIdx]];
+        const other = stops[targetIdx];
+        [stops[stopIdx], stops[targetIdx]] = [other, item];
+        // 依移動後的位置判斷是否在大標裡
+        const prev = stops[targetIdx - 1];
+        const next = stops[targetIdx + 1];
+        if (other.type === 'section') delete item.outside;
+        else if (next && next.type !== 'section' && !next.outside) delete item.outside;
+        else if (prev && prev.type === 'section') delete item.outside;
+        else if (prev && prev.outside) item.outside = true;
       }
 
       persistItinerary();
@@ -2981,7 +2955,11 @@
     };
 
     window.deleteStop = function(dayIdx, stopIdx) {
-      itineraryData[dayIdx].stops.splice(stopIdx, 1);
+      const stops = itineraryData[dayIdx].stops;
+      const [removed] = stops.splice(stopIdx, 1);
+      if (removed.type === 'section' && stops[stopIdx - 1]?.outside) {
+        for (let i = stopIdx; i < stops.length && stops[i].type !== 'section' && !stops[i].outside; i++) stops[i].outside = true;
+      }
       persistItinerary();
       renderItinerary();
       showToast(window.cloudSync?.enabled ? '已刪除景點並同步至雲端' : '已刪除景點');
@@ -2995,7 +2973,7 @@
       e.preventDefault();
       const author = document.getElementById('stopAuthor').value.trim();
       if (!author) {
-        showToast('請選擇署名（景成／盈如／佳錡／中亮／AI）');
+        showToast('請選擇署名（景成／盈如／佳錡／中亮）');
         return;
       }
       try { localStorage.setItem('sw_trip_last_author', author); } catch {}
@@ -3014,6 +2992,11 @@
             author
           };
       justAdded = stopIdxRaw === '' ? entry : null;
+      if (type !== 'section' && (stopIdxRaw === ''
+          ? insertAtRaw === '' && itineraryData[dayIdx].stops.some(x => x.type === 'section')
+          : itineraryData[dayIdx].stops[Number(stopIdxRaw)].outside)) {
+        entry.outside = true;
+      }
       if (stopIdxRaw === '') {
         if (insertAtRaw !== '') {
           itineraryData[dayIdx].stops.splice(Number(insertAtRaw), 0, entry);
@@ -3094,6 +3077,9 @@
     };
 
     // =========================================
+    // 導覽列 Active 狀態偵測
+    // =========================================
+    // =========================================
     // 時間軸圓圈：一般模式看景點，編輯模式新增景點
     // =========================================
     // 順序同時間軸；每組第一筆是「新增景點」要加入的大標，[天數, 大標關鍵字]
@@ -3116,7 +3102,7 @@
       const start = stops.findIndex(s => s.type === 'section' && s.title.includes(keyword));
       if (start < 0) return { dayIdx, found: false };
       let end = start + 1;
-      while (end < stops.length && stops[end].type !== 'section') end++;
+      while (end < stops.length && stops[end].type !== 'section' && !stops[end].outside) end++;
       return { dayIdx, found: true, day, title: stops[start].title, end, items: stops.slice(start + 1, end) };
     }
 
@@ -3271,6 +3257,7 @@
       const result = [];
       let skipping = false;
       day.stops.forEach(stop => {
+        if (stop.outside) skipping = false;
         if (stop.type === 'section') {
           skipping = groups.has(stop);
           result.push(stop, ...(groups.get(stop) || []));
