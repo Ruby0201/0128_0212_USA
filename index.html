@@ -1209,6 +1209,11 @@
     /* 剛加入的景點：排序時暫時紅底（拖拉中也維持） */
     .sort-row.added-stop, .sort-row.added-stop.dragging { background: #fde2e2; border-radius: 8px; }
 
+    /* 每日行程拖拉排序 */
+    .drag-handle { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; padding: 4px 10px 4px 2px; font-size: 1.05rem; color: var(--text-muted); }
+    body.view-mode .drag-handle { display: none; }
+    .slot-item.dragging .slot-card { background: var(--forest-light); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
       display: flex;
@@ -1630,7 +1635,7 @@
       </a>
       <a href="#itinerary" class="nav-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>每日詳情</span>
+        <span>每日行程</span>
       </a>
       <a href="#tips" class="nav-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
@@ -1763,7 +1768,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         </div>
         <div>
-          <h2 class="section-title">每日行程詳情</h2>
+          <h2 class="section-title">每日行程</h2>
           <p class="section-subtitle">每個景點可獨立編輯、貼上 Google Maps 連結與上下排序，並自動串聯整天路線</p>
         </div>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -2737,7 +2742,7 @@
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </div>
             <div class="day-body">
-              <div class="slot-list">
+              <div class="slot-list" data-day-idx="${dayIdx}">
                 ${stops.map((stop, stopIdx) => {
                   if (stop.type === 'section') {
                     // 判斷此大標區塊的結尾索引，讓 ↓ 按鈕在已是最後一個區塊時正確禁用
@@ -2748,7 +2753,7 @@
                     const isFirstBlock = stopIdx === 0;
                     const isLastBlock = sectionEndIdx >= stops.length;
                     return `
-                      <div class="slot-section">
+                      <div class="slot-section" data-idx="${stopIdx}">
                         <div class="slot-section-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                           <span>${escapeHtml(stop.title)}</span>
                           ${renderAuthorBadge(stop.author)}
@@ -2766,19 +2771,18 @@
                   const navUrl = getSingleStopMapUrl(stop);
                   const isCharge = stop.type === 'charge';
                   return `
-                    <div class="slot-item${stop.outside ? ' outside' : ''}">
+                    <div class="slot-item${stop.outside ? ' outside' : ''}" data-idx="${stopIdx}">
                       <div class="slot-dot ${escapeHtml(stop.type || 'afternoon')}"></div>
                       <div class="slot-card ${isCharge ? 'charge-card' : ''}">
                         <div class="slot-top">
                           <div class="slot-title-wrap">
+                            <span class="drag-handle edit-only" role="button" aria-label="拖拉排序">☰</span>
                             <span class="slot-time-badge ${escapeHtml(stop.type || 'afternoon')}">${escapeHtml(getTypeBadgeText(stop))}</span>
                             ${renderAuthorBadge(stop.author)}
                             <div class="slot-title">${escapeHtml(stop.title)}</div>
                             ${navUrl ? `<a href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="slot-nav-icon" title="開啟 Google Maps 導航">📍 導航</a>` : ''}
                           </div>
                           <div class="card-corner-actions edit-only">
-                            <button type="button" class="icon-action-btn" title="上移" onclick="moveStop(${dayIdx}, ${stopIdx}, -1)" ${stopIdx === 0 ? 'disabled' : ''}>↑</button>
-                            <button type="button" class="icon-action-btn" title="下移" onclick="moveStop(${dayIdx}, ${stopIdx}, 1)" ${stopIdx === stops.length - 1 ? 'disabled' : ''}>↓</button>
                             <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
                             <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteStop(${dayIdx}, ${stopIdx})">🗑️</button>
                           </div>
@@ -3029,6 +3033,10 @@
             author
           };
       justAdded = stopIdxRaw === '' ? entry : null;
+      if (stopIdxRaw === '' && type !== 'section') {
+        const dayNumber = itineraryData[dayIdx].day;
+        setTimeout(() => autoPlace(entry, dayNumber, insertAtRaw === '' ? 'day' : 'section'), 0);
+      }
       if (type !== 'section' && (stopIdxRaw === ''
           ? insertAtRaw === '' && itineraryData[dayIdx].stops.some(x => x.type === 'section')
           : itineraryData[dayIdx].stops[Number(stopIdxRaw)].outside)) {
@@ -3390,6 +3398,210 @@
     window.addEventListener('offline', () => renderItinerary());
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(err => console.warn('離線功能啟用失敗', err));
+    }
+
+    // 每日行程拖拉排序：上下換順序，在大標交界左右拖決定在大標內或外
+    document.getElementById('itineraryContainer').addEventListener('pointerdown', e => {
+      const handle = e.target.closest('.drag-handle');
+      if (!handle || e.button > 0 || document.body.classList.contains('view-mode')) return;
+      e.preventDefault();
+      const item = handle.closest('.slot-item');
+      const list = item.parentElement;
+      const day = itineraryData[Number(list.dataset.dayIdx)];
+      const original = [...day.stops];
+      let x = e.clientX, y = e.clientY;
+      item.classList.add('dragging');
+
+      const place = () => {
+        const others = [...list.children].filter(el => el !== item);
+        const next = others.find(el => {
+          const r = el.getBoundingClientRect();
+          return y < r.top + r.height / 2;
+        }) || null;
+        if (item.nextElementSibling !== next) list.insertBefore(item, next);
+        const prev = item.previousElementSibling;
+        const after = item.nextElementSibling;
+        const hasSection = others.slice(0, others.indexOf(prev) + 1).some(el => el.classList.contains('slot-section'));
+        let outside = item.classList.contains('outside');
+        if (!hasSection) outside = false;
+        else if (after?.classList.contains('slot-item') && !after.classList.contains('outside')) outside = false;
+        else if (prev.classList.contains('slot-section')) outside = x - e.clientX < -25;
+        else if (prev.classList.contains('outside')) outside = true;
+        else if (x - e.clientX < -25) outside = true;
+        else if (x - e.clientX > 25) outside = false;
+        item.classList.toggle('outside', outside);
+      };
+      const move = ev => {
+        if (ev.pointerId !== e.pointerId) return;
+        x = ev.clientX;
+        y = ev.clientY;
+        place();
+      };
+      const scroller = setInterval(() => {
+        const step = y < 90 ? -12 : y > window.innerHeight - 130 ? 12 : 0;
+        if (step) {
+          window.scrollBy({ top: step, behavior: 'instant' });
+          place();
+        }
+      }, 30);
+      const end = ev => {
+        if (ev.pointerId !== e.pointerId) return;
+        clearInterval(scroller);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        item.classList.remove('dragging');
+        // 拖拉途中資料被雲端更新時，放棄這次排序
+        const changed = !item.isConnected || day.stops.length !== original.length || day.stops.some((s, n) => s !== original[n]);
+        if (ev.type === 'pointercancel' || changed) {
+          renderItinerary();
+          return;
+        }
+        let outsideBlock = false;
+        const result = [...list.children].map(el => {
+          const stop = original[Number(el.dataset.idx)];
+          if (stop.type === 'section') {
+            outsideBlock = false;
+            return stop;
+          }
+          const hadFlag = Boolean(stop.outside);
+          outsideBlock = outsideBlock || el.classList.contains('outside');
+          if (outsideBlock) stop.outside = true;
+          else delete stop.outside;
+          if (hadFlag !== Boolean(stop.outside)) stop.changed = true;
+          return stop;
+        });
+        const dirty = result.some((stop, n) => stop !== original[n] || stop.changed);
+        result.forEach(stop => delete stop.changed);
+        if (dirty) {
+          day.stops = result;
+          persistItinerary();
+          showToast('已更新順序');
+        }
+        renderItinerary();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    });
+
+    // 新增景點後，自動插到直線距離多繞最少的位置（其他景點順序不動）
+    const GEO_CACHE_KEY = 'sw_trip_geo_v1';
+    let geoCache = {};
+    try { geoCache = JSON.parse(localStorage.getItem(GEO_CACHE_KEY)) || {}; } catch {}
+
+    async function askResolver(query) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        return await (await fetch(`${RESOLVER_URL}?${query}`, { signal: controller.signal })).json();
+      } catch {
+        return {};
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function getCoords(stop) {
+      const raw = (stop.mapUrl || '').trim();
+      let url = shortCache[raw] || raw;
+      if (SHORT_LINK.test(url)) {
+        const data = await askResolver(`url=${encodeURIComponent(raw)}`);
+        if (!data.url || SHORT_LINK.test(data.url)) return null;
+        url = shortCache[raw] = data.url;
+        try { localStorage.setItem(SHORT_CACHE_KEY, JSON.stringify(shortCache)); } catch {}
+      }
+      const found = [...url.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)].pop();
+      if (found) return [Number(found[1]), Number(found[2])];
+      const address = extractPlaceQuery({ ...stop, useName: false });
+      const pair = address.match(/^(-?\d+\.\d+),\s*(-?\d+\.\d+)$/);
+      if (pair) return [Number(pair[1]), Number(pair[2])];
+      if (!geoCache[address]) {
+        const data = await askResolver(`address=${encodeURIComponent(address)}`);
+        if (typeof data.lat !== 'number') return null;
+        geoCache[address] = [data.lat, data.lng];
+        try { localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(geoCache)); } catch {}
+      }
+      return geoCache[address];
+    }
+
+    function distanceKm(a, b) {
+      const rad = v => v * Math.PI / 180;
+      const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 +
+        Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    }
+
+    async function autoPlace(entry, dayNumber, mode) {
+      // 雲端同步可能換掉物件，所以用內容找回這筆
+      const same = x => x === entry || (x.title === entry.title && x.mapUrl === entry.mapUrl && x.author === entry.author);
+      const findDay = () => itineraryData.find(d => d.day === dayNumber);
+      showToast('計算位置中…');
+      const coords = new Map();
+      const key = x => `${x.title}|${x.mapUrl}`;
+      await Promise.all(findDay().stops.filter(x => x.type !== 'section').map(async x => coords.set(key(x), await getCoords(x))));
+
+      const day = findDay();
+      const from = day.stops.findLastIndex(same);
+      if (from < 0) return;
+      const item = day.stops[from];
+      const target = coords.get(key(item));
+      const rest = day.stops.filter((x, n) => n !== from);
+      const others = rest.filter(x => x.type !== 'section');
+      const known = others.filter(x => coords.get(key(x))).length;
+      if (!target || known < 2 || known * 2 < others.length) {
+        showToast(target ? '其他景點缺少座標，新景點排在最後' : '查不到座標，新景點排在最後');
+        return;
+      }
+
+      // 可插入的範圍：從大標新增就限該大標內
+      let first = rest.findIndex(x => x.type === 'section') + 1;
+      let last = rest.length;
+      if (mode === 'section') {
+        let header = from - 1;
+        while (header >= 0 && day.stops[header].type !== 'section') header--;
+        if (header >= 0) {
+          first = header + 1;
+          last = first;
+          while (last < rest.length && rest[last].type !== 'section' && !rest[last].outside) last++;
+        }
+      }
+      const near = list => {
+        const found = list.find(x => x.type !== 'section' && coords.get(key(x)));
+        return found && coords.get(key(found));
+      };
+      let best = last;
+      let bestCost = Infinity;
+      for (let p = first; p <= last; p++) {
+        const a = near(rest.slice(0, p).reverse());
+        const b = near(rest.slice(p));
+        if (!a) continue; // 不排到當天起點之前
+        const cost = distanceKm(a, target) + (b ? distanceKm(target, b) - distanceKm(a, b) : 0);
+        if (cost <= bestCost) {
+          best = p;
+          bestCost = cost;
+        }
+      }
+
+      if (mode === 'day') {
+        const prev = rest[best - 1];
+        const next = rest[best];
+        const member = next && next.type !== 'section' && !next.outside;
+        if (member || prev?.type === 'section') delete item.outside;
+        else if (rest.some(x => x.type === 'section')) item.outside = true;
+      }
+      rest.splice(best, 0, item);
+      day.stops = rest;
+      if (justAdded) justAdded = item;
+      persistItinerary();
+      renderItinerary();
+      if (overviewStep !== null && stopModal.classList.contains('open')) {
+        renderSortList(overviewStep);
+        const [d, keyword] = ROUTE_SECTIONS[overviewStep][0];
+        const section = findSection(d, keyword);
+        if (section && section.found) document.getElementById('stopInsertAt').value = String(section.end);
+      }
+      showToast('已排到最順的位置');
     }
 
     const navLinks = document.querySelectorAll('.nav-link');
