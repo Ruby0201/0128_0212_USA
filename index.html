@@ -2166,7 +2166,15 @@
     function extractPlaceQuery(stop) {
       const raw = (stop.mapUrl || '').trim();
       const url = shortCache[raw] || raw;
-      // 優先用地點的精確座標（!3d緯度!4d經度）
+      // 連結裡有地點名稱就用名稱（Google Maps 會顯示店名）
+      const named = url.match(/\/place\/([^\/@?]+)/);
+      if (named) {
+        try {
+          const name = decodeURIComponent(named[1].replace(/\+/g, ' ')).trim();
+          if (name && !/[°]|^-?\d+\.\d+,/.test(name)) return name;
+        } catch {}
+      }
+      // 沒有名稱才用精確座標（!3d緯度!4d經度）
       const pin = [...url.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)].pop();
       if (pin) return `${pin[1]},${pin[2]}`;
       if (url) {
