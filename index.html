@@ -2145,7 +2145,8 @@
 
     function resolveShortLinks() {
       if (!navigator.onLine) return;
-      itineraryData.flatMap(d => d.stops || []).forEach(async stop => {
+      const stays = accommodations.map(a => ({ title: a.name, mapUrl: a.url }));
+      [...itineraryData.flatMap(d => d.stops || []), ...stays].forEach(async stop => {
         const url = (stop.mapUrl || '').trim();
         if (!SHORT_LINK.test(url) || shortCache[url] || shortTried.has(url)) return;
         shortTried.add(url);
@@ -2184,9 +2185,25 @@
       return (stop.title || '').trim();
     }
     // 自動串聯整天所有景點成 Google Maps 路線 URL（自動排除區域大標）
+    // 當天住宿只有在連結是 Google Maps 時才加進路線
+    const GOOGLE_MAP_LINK = /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps)/i;
+    function getRouteStops(dayItem) {
+      const list = (dayItem.stops || []).filter(s => s.type !== 'section');
+      const acc = accommodations.find(a => new RegExp(`day ${dayItem.day}(?!\\d)`, 'i').test(a.date || ''));
+      const url = (acc?.url || '').trim();
+      if (!acc || !GOOGLE_MAP_LINK.test(url)) return list;
+      const stay = { title: acc.name, mapUrl: url };
+      const last = list[list.length - 1];
+      if (last) {
+        const norm = text => (text || '').toLowerCase().replace(/[\s,+.]+/g, '');
+        const name = norm(acc.name);
+        if ((name && norm(last.title).includes(name)) || norm(extractPlaceQuery(last)) === norm(extractPlaceQuery(stay))) return list;
+      }
+      return [...list, stay];
+    }
+
     function buildDayMapUrl(dayItem) {
-      const stops = (dayItem.stops || [])
-        .filter(s => s.type !== 'section')
+      const stops = getRouteStops(dayItem)
         .map(extractPlaceQuery)
         .filter(Boolean);
       if (stops.length === 0) return 'https://www.google.com/maps';
@@ -2415,6 +2432,7 @@
       accommodations = remoteItems;
       localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accommodations));
       renderAccommodations();
+      renderItinerary();
     };
 
     window.getCurrentItinerary = () => itineraryData;
@@ -2425,6 +2443,7 @@
     };
 
     function persistAccommodations() {
+      setTimeout(renderItinerary, 0);
       localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accommodations));
       if (window.cloudSync && window.cloudSync.enabled) {
         window.cloudSync.saveAccommodations(accommodations)
@@ -2688,7 +2707,7 @@
       container.innerHTML = itineraryData.map((item, dayIdx) => {
         const isOpen = openDays.has(item.day);
         const stops = item.stops || [];
-        const routeStopCount = stops.filter(s => s.type !== 'section').length;
+        const routeStopCount = getRouteStops(item).length;
         const dayMapUrl = buildDayMapUrl(item);
         const stayInfo = getStayForDay(item);
 
