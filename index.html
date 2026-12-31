@@ -3492,7 +3492,7 @@
 
     async function askResolver(query) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
+      const timer = setTimeout(() => controller.abort(), 20000);
       try {
         return await (await fetch(`${RESOLVER_URL}?${query}`, { signal: controller.signal })).json();
       } catch {
@@ -3541,7 +3541,17 @@
       const key = x => `${x.title}|${x.mapUrl}`;
       await Promise.all(findDay().stops.filter(x => x.type !== 'section').map(async x => coords.set(key(x), await getCoords(x))));
 
+      // 沒查到的再一個一個重查一次
+      for (const x of findDay().stops.filter(x => x.type !== 'section')) {
+        if (!coords.get(key(x))) coords.set(key(x), await getCoords(x));
+      }
+
       const day = findDay();
+      const origin = day.stops.find(x => x.type !== 'section' && !same(x));
+      if (origin && !coords.get(key(origin))) {
+        showToast(`查不到起點「${origin.title}」的座標，新景點沒有重新排序`);
+        return;
+      }
       const from = day.stops.findLastIndex(same);
       if (from < 0) return;
       const item = day.stops[from];
@@ -3601,7 +3611,8 @@
         const section = findSection(d, keyword);
         if (section && section.found) document.getElementById('stopInsertAt').value = String(section.end);
       }
-      showToast('已排到最順的位置');
+      const missing = day.stops.filter(x => x.type !== 'section' && !coords.get(key(x))).map(x => x.title);
+      showToast(missing.length ? `已排序，但「${missing.join('、')}」查不到座標` : '已排到最順的位置');
     }
 
     const navLinks = document.querySelectorAll('.nav-link');
