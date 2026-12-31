@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1/31-2/7美西自駕遊</title>
+  <title>美國夢</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
@@ -214,7 +214,8 @@
       color: rgba(255, 255, 255, 0.82);
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px clamp(2px, calc(5vw - 14px), 12px);
+      white-space: nowrap;
       border-radius: 10px;
       text-decoration: none !important;
       transition: all 0.2s ease;
@@ -1218,10 +1219,6 @@
     .slot-item .slot-card { transition: background-color 1s, border-color 1s; }
     .slot-item.fresh .slot-card { background: #fde2e2; border-color: #e58a8a; }
 
-    /* 大標備註 */
-    .slot-section { flex-wrap: wrap; }
-    .section-note { flex-basis: 100%; width: 100%; font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 4px; }
-
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
       display: flex;
@@ -1643,15 +1640,11 @@
       </a>
       <a href="#itinerary" class="nav-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>每日行程</span>
+        <span>美西行程</span>
       </a>
-      <a href="#tips" class="nav-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-        <span>自駕須知</span>
-      </a>
-      <a href="#checklist" class="nav-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-        <span>行前清單</span>
+      <a href="#extraItinerary" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"></rect><path d="M9 7V4h6v3M9 11v5M15 11v5"></path></svg>
+        <span>前後行程</span>
       </a>
     </div>
   </nav>
@@ -1660,7 +1653,7 @@
   <header class="hero">
     <div class="hero-content">
       <div class="hero-badge">🏜️ 冬季限定自駕攻略・離線可用</div>
-      <h1>1/31-2/7美西自駕遊</h1>
+      <h1>美國夢</h1>
       <p class="hero-subtitle">洛杉磯進出・冬季國家公園深度漫遊</p>
     </div>
   </header>
@@ -1690,7 +1683,7 @@
             <div class="route-step">
               <div class="route-dot"></div>
               <div class="route-name">LA 洛杉磯</div>
-              <div class="route-day">1/31 出發</div>
+              <div class="route-day">1/31（日）出發</div>
             </div>
             <div class="route-arrow">➔</div>
             <div class="route-step park">
@@ -1738,7 +1731,7 @@
             <div class="route-step">
               <div class="route-dot"></div>
               <div class="route-name">LA 洛杉磯</div>
-              <div class="route-day">2/7 返程</div>
+              <div class="route-day">2/7（日）返程</div>
             </div>
           </div>
         </div>
@@ -1776,7 +1769,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         </div>
         <div>
-          <h2 class="section-title">每日行程</h2>
+          <h2 class="section-title">美西行程</h2>
           <p class="section-subtitle">每個景點可獨立編輯、貼上 Google Maps 連結與上下排序，並自動串聯整天路線</p>
         </div>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1791,6 +1784,30 @@
       </div>
 
       <div id="itineraryContainer"></div>
+    </section>
+
+    <!-- 出發前與返程後的行程 -->
+    <section id="extraItinerary" class="collapsible collapsed">
+      <div class="section-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"></rect><path d="M9 7V4h6v3M9 11v5M15 11v5"></path></svg>
+        </div>
+        <div>
+          <h2 class="section-title">前後行程</h2>
+          <p class="section-subtitle">出發前 1/28（四）–1/30（六）、返程後 2/8（一）–2/10（三）</p>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+
+      <div class="day-pills-wrap">
+        <div class="day-pills" id="extraDayPills"></div>
+        <div class="accordion-controls">
+          <button class="btn btn-outline btn-sm" id="extraExpandAllBtn">展開全部</button>
+          <button class="btn btn-outline btn-sm" id="extraCollapseAllBtn">收合全部</button>
+        </div>
+      </div>
+
+      <div id="extraItineraryContainer"></div>
     </section>
 
     <!-- 4. 冬季自駕與實用資訊區塊 -->
@@ -1886,7 +1903,7 @@
         </div>
       </div>
       <div class="footer-note">
-        1/31-2/7美西自駕遊 ｜ 祝您旅途平安、滿載銀河與紅岩回憶！
+        美國夢 ｜ 祝您旅途平安、滿載銀河與紅岩回憶！
       </div>
     </div>
   </footer>
@@ -2435,7 +2452,14 @@
           { type: 'charge', time: '出沙漠第一站補電', title: 'Barstow Tesla Supercharger', note: '目標充至 85%（1503 E Main St，120 支超充大站）。抵達 Baker 或 Barstow 時電量約剩 35%～45%，休息吃午餐補電後即可輕鬆開回洛杉磯。', mapUrl: 'https://maps.google.com/?q=1503+E+Main+St,+Barstow,+CA' },
           { type: 'evening', time: '15:00', title: 'Los Angeles 還車 / 返程', note: '順利抵達洛杉磯，視電量於還車點附近超充站補電後還車或前往機場搭機。', mapUrl: 'https://maps.google.com/?q=Los+Angeles,+CA' }
         ]
-      }
+      },
+      // 出發前與返程後（day 9 起顯示在「前後行程」區塊）
+      { day: 9, date: '1/28 (四)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] },
+      { day: 10, date: '1/29 (五)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] },
+      { day: 11, date: '1/30 (六)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] },
+      { day: 12, date: '2/8 (一)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] },
+      { day: 13, date: '2/9 (二)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] },
+      { day: 14, date: '2/10 (三)', drive: '', title: '待規劃', stay: '尚未設定', stops: [] }
     ];
 
     const CHECKLIST_DATA = [
@@ -2480,7 +2504,59 @@
     }
 
     let accommodations = loadJson(ACC_STORAGE_KEY, DEFAULT_ACCOMMODATIONS);
-    let itineraryData = loadJson(ITIN_STORAGE_KEY, DEFAULT_ITINERARY);
+    const FIRST_EXTRA_DAY = 9;
+    const isExtraDay = d => d.day >= FIRST_EXTRA_DAY;
+    const shortDate = d => d.date.split(' ')[0];
+    // 所有日期統一顯示成「1/28（四）」（行程年份 2027）
+    const withWeekday = text => String(text || '').replace(
+      /(\d{1,2})\/(\d{1,2})(?:\s*[(（][日一二三四五六][)）])?/g,
+      (_, m, d) => `${m}/${d}（${'日一二三四五六'[new Date(2027, m - 1, d).getDay()]}）`
+    );
+    const dayLabel = d => isExtraDay(d) ? withWeekday(shortDate(d)) : `Day ${d.day}`;
+    const HOME_URL = 'https://maps.google.com/?q=281+N+Madison+Ave,+Pasadena,+CA+91101';
+    const LAX_URL = 'https://maps.google.com/?q=Los+Angeles+International+Airport';
+    const stopOf = (type, time, title, note, mapUrl, extra = {}) => ({ type, time, title, note, mapUrl, ...extra });
+    const homeStart = () => stopOf('morning', '出發', '中慶哥家', '281 N Madison Ave, Pasadena, CA 91101', HOME_URL);
+    // anchor: 'end' 固定當最後一站，新增的景點會插在它前面
+    const homeEnd = (time = '回家') => stopOf('evening', time, '中慶哥家', '281 N Madison Ave, Pasadena, CA 91101', HOME_URL, { anchor: 'end', outside: true });
+
+    function seedExtraDay(day) {
+      if (day.seeded) return day;
+      const own = day.stops || [];
+      let first = [homeStart()];
+      let last = [homeEnd()];
+      if (day.day === 9) {
+        first = [stopOf('evening', '19:05 抵達', '洛杉磯機場 LAX 抵達、租車', '入境後取車，再開往中慶哥家。', LAX_URL)];
+        last = [homeEnd('預計 22:00 後抵達')];
+      }
+      if (day.day === 14) {
+        last = [
+          stopOf('evening', '建議 19:00', '還車（LAX）', '依租車公司的還車地點調整。', LAX_URL),
+          stopOf('evening', '22:50 起飛', 'LAX 班機返程', '國際線建議起飛前 3 小時到航廈。', LAX_URL, { anchor: 'end', outside: true })
+        ];
+      }
+      const titles = { 9: '抵達洛杉磯', 14: '返程' };
+      return {
+        ...day,
+        seeded: true,
+        title: day.title === '待規劃' ? titles[day.day] || day.title : day.title,
+        stay: day.stay === '尚未設定' ? (day.day === 14 ? '搭機返程' : '中慶哥家') : day.stay,
+        stops: [...first, ...own, ...last]
+      };
+    }
+
+    // 本機或雲端的舊資料缺少前後行程時補上，已有的景點保留
+    function beforeEnd(stops, at = stops.length) {
+      const end = stops.findIndex(s => s.anchor === 'end');
+      return end < 0 ? at : Math.min(at, end);
+    }
+
+    function withExtraDays(list) {
+      const have = new Set(list.map(d => d.day));
+      const missing = DEFAULT_ITINERARY.filter(d => isExtraDay(d) && !have.has(d.day));
+      return [...list, ...structuredClone(missing)].map(d => isExtraDay(d) ? seedExtraDay(d) : d);
+    }
+    let itineraryData = withExtraDays(loadJson(ITIN_STORAGE_KEY, DEFAULT_ITINERARY));
     let checklistState = loadJson(CHK_STATE_KEY, {});
     let openDays = new Set([1]);
     let expandedCandAccs = new Set();
@@ -2496,7 +2572,7 @@
 
     window.getCurrentItinerary = () => itineraryData;
     window.applyRemoteItinerary = (remoteItems) => {
-      itineraryData = remoteItems;
+      itineraryData = withExtraDays(remoteItems);
       localStorage.setItem(ITIN_STORAGE_KEY, JSON.stringify(itineraryData));
       renderItinerary();
     };
@@ -2542,7 +2618,7 @@
           <div class="acc-header">
             <div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                <span class="acc-date-badge" style="margin-bottom:0;">${escapeHtml(acc.date)}</span>
+                <span class="acc-date-badge" style="margin-bottom:0;">${escapeHtml(withWeekday(acc.date))}</span>
                 ${renderAuthorBadge(acc.author)}
               </div>
               <div class="acc-city">${escapeHtml(acc.city)}</div>
@@ -2733,9 +2809,10 @@
     // 每日行程卡片 (獨立景點可編輯 + 單點導航 + 自動串聯路線)
     // =========================================
     function getStayForDay(dayItem) {
-      const matched = accommodations.find(a =>
-        (a.date || '').toLowerCase().includes(`day ${dayItem.day}`)
-      );
+      const pattern = isExtraDay(dayItem)
+        ? new RegExp(`(^|[^\\d/])${shortDate(dayItem)}(?!\\d)`)
+        : new RegExp(`day ${dayItem.day}(?!\\d)`, 'i');
+      const matched = accommodations.find(a => pattern.test(a.date || ''));
       if (matched) {
         const text = matched.price ? `${matched.name}（${matched.price}）` : matched.name;
         return { text, url: (matched.url || '').trim() };
@@ -2755,15 +2832,23 @@
     }
 
     function renderItinerary() {
-      const pillsEl = document.getElementById('dayPills');
-      const container = document.getElementById('itineraryContainer');
+      renderDayGroup('dayPills', 'itineraryContainer', d => !isExtraDay(d));
+      renderDayGroup('extraDayPills', 'extraItineraryContainer', isExtraDay);
+      resolveShortLinks();
+      decorateFresh();
+    }
+
+    function renderDayGroup(pillsId, containerId, inGroup) {
+      const pillsEl = document.getElementById(pillsId);
+      const container = document.getElementById(containerId);
       if (!pillsEl || !container) return;
 
-      pillsEl.innerHTML = itineraryData.map(item => `
-        <button type="button" class="day-pill ${openDays.has(item.day) ? 'active' : ''}" data-day="${item.day}" onclick="jumpToDay(${item.day})">Day ${item.day}</button>
+      pillsEl.innerHTML = itineraryData.filter(inGroup).map(item => `
+        <button type="button" class="day-pill ${openDays.has(item.day) ? 'active' : ''}" data-day="${item.day}" onclick="jumpToDay(${item.day})">${escapeHtml(dayLabel(item))}</button>
       `).join('');
 
       container.innerHTML = itineraryData.map((item, dayIdx) => {
+        if (!inGroup(item)) return '';
         const isOpen = openDays.has(item.day);
         const stops = item.stops || [];
         const routeStopCount = getRouteStops(item).length;
@@ -2775,9 +2860,9 @@
             <div class="day-header" role="button" tabindex="0" aria-expanded="${isOpen}" onclick="toggleDay(${item.day})">
               <div class="day-header-left">
                 <div class="day-meta">
-                  <span class="day-badge">Day ${item.day}・${escapeHtml(item.date)}</span>
-                  <span class="day-drive">🚗 ${escapeHtml(item.drive)}</span>
-                  <span class="day-drive">・${routeStopCount} 個站點</span>
+                  <span class="day-badge">${isExtraDay(item) ? '' : `Day ${item.day}・`}${escapeHtml(withWeekday(item.date))}</span>
+                  ${item.drive ? `<span class="day-drive">🚗 ${escapeHtml(item.drive)}</span>` : ''}
+                  <span class="day-drive">${item.drive ? '・' : ''}${routeStopCount} 個站點</span>
                 </div>
                 <div class="day-title">${escapeHtml(item.title)}</div>
               </div>
@@ -2807,7 +2892,6 @@
                           <button type="button" class="icon-action-btn" title="編輯" onclick="openStopModal(${dayIdx}, ${stopIdx})">✏️</button>
                           <button type="button" class="icon-action-btn delete" title="刪除" onclick="deleteStop(${dayIdx}, ${stopIdx})">🗑️</button>
                         </div>
-                        ${stop.note ? `<div class="section-note">${escapeHtml(stop.note)}</div>` : ''}
                       </div>
                     `;
                   }
@@ -2844,17 +2928,15 @@
 
               <div class="day-footer">
                 <div class="stay-tag">🏨 住宿：${stayInfo.url ? `<a href="${escapeHtml(stayInfo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stayInfo.text)} 🔗</a>` : escapeHtml(stayInfo.text)}</div>
-                <a href="${escapeHtml(dayMapUrl)}" target="_blank" rel="noopener noreferrer" class="map-btn">
+                ${isExtraDay(item) && new Set(getRouteStops(item).map(extractPlaceQuery)).size < 2 ? '' : `<a href="${escapeHtml(dayMapUrl)}" target="_blank" rel="noopener noreferrer" class="map-btn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   開啟整天 Google Maps 路線 (${routeStopCount} 站)
-                </a>
+                </a>`}
               </div>
             </div>
           </article>
         `;
       }).join('');
-      resolveShortLinks();
-      decorateFresh();
     }
 
     const stopModal = document.getElementById('stopModal');
@@ -2888,7 +2970,7 @@
       show('stopTypeChecks', !isSection);
       show('stopMoreToggle', !isSection);
       show('stopTimeGroup', !isSection && stopMoreOpen);
-      show('stopNoteGroup', isSection || stopMoreOpen);
+      show('stopNoteGroup', !isSection && stopMoreOpen);
       document.getElementById('stopMoreToggle').setAttribute('aria-expanded', String(stopMoreOpen));
       document.getElementById('stopMoreToggle').textContent = stopMoreOpen ? '時間、備註 ▴' : '時間、備註 ▾';
       document.getElementById('stopMapUrl').required = !isSection;
@@ -2972,10 +3054,10 @@
       const isSection = activeType === 'section';
 
       document.getElementById('stopModalTitle').textContent = isEditing
-        ? (isSection ? '編輯區域大標' : `編輯 Day ${itineraryData[dayIdx].day} 景點`)
+        ? (isSection ? '編輯區域大標' : `編輯 ${dayLabel(itineraryData[dayIdx])} 景點`)
         : (isSection
-            ? `新增 Day ${itineraryData[dayIdx].day} 區域大標`
-            : (insertAt !== null ? '新增景點至此大標底下' : `新增 Day ${itineraryData[dayIdx].day} 景點`));
+            ? `新增 ${dayLabel(itineraryData[dayIdx])} 區域大標`
+            : (insertAt !== null ? '新增景點至此大標底下' : `新增 ${dayLabel(itineraryData[dayIdx])} 景點`));
 
       document.getElementById('stopDayIdx').value = String(dayIdx);
       document.getElementById('stopIdx').value = isEditing ? String(stopIdx) : '';
@@ -3067,7 +3149,7 @@
       const insertAtRaw = document.getElementById('stopInsertAt').value;
       const type = stopTypeInput.value;
       const entry = type === 'section'
-        ? { type: 'section', title: document.getElementById('stopTitle').value.trim(), note: document.getElementById('stopNote').value.trim(), author }
+        ? { type: 'section', title: document.getElementById('stopTitle').value.trim(), author }
         : {
             type,
             time: document.getElementById('stopTime').value.trim(),
@@ -3093,11 +3175,13 @@
       }
       if (stopIdxRaw === '') {
         if (insertAtRaw !== '') {
-          itineraryData[dayIdx].stops.splice(Number(insertAtRaw), 0, entry);
+          itineraryData[dayIdx].stops.splice(beforeEnd(itineraryData[dayIdx].stops, Number(insertAtRaw)), 0, entry);
         } else {
-          itineraryData[dayIdx].stops.push(entry);
+          itineraryData[dayIdx].stops.splice(beforeEnd(itineraryData[dayIdx].stops), 0, entry);
         }
       } else {
+        const { anchor } = itineraryData[dayIdx].stops[Number(stopIdxRaw)];
+        if (anchor) entry.anchor = anchor;
         itineraryData[dayIdx].stops[Number(stopIdxRaw)] = entry;
       }
       persistItinerary();
@@ -3122,13 +3206,14 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    document.getElementById('expandAllBtn')?.addEventListener('click', () => {
-      itineraryData.forEach(item => openDays.add(item.day));
-      renderItinerary();
-    });
-    document.getElementById('collapseAllBtn')?.addEventListener('click', () => {
-      openDays.clear();
-      renderItinerary();
+    [['', d => !isExtraDay(d)], ['extra', isExtraDay]].forEach(([prefix, inGroup]) => {
+      const id = name => prefix ? prefix + name[0].toUpperCase() + name.slice(1) : name;
+      const setAll = open => {
+        itineraryData.filter(inGroup).forEach(d => open ? openDays.add(d.day) : openDays.delete(d.day));
+        renderItinerary();
+      };
+      document.getElementById(id('expandAllBtn'))?.addEventListener('click', () => setAll(true));
+      document.getElementById(id('collapseAllBtn'))?.addEventListener('click', () => setAll(false));
     });
 
     // =========================================
@@ -3439,7 +3524,7 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
       });
       // 點導覽列時自動展開
-      document.querySelector(`.nav-link[href="#${section.id}"]`).addEventListener('click', () => setOpen(true));
+      document.querySelector(`.nav-link[href="#${section.id}"]`)?.addEventListener('click', () => setOpen(true));
     });
 
     // 離線支援
@@ -3450,7 +3535,7 @@
     }
 
     // 每日行程拖拉排序：上下換順序，在大標交界左右拖決定在大標內或外
-    document.getElementById('itineraryContainer').addEventListener('pointerdown', e => {
+    ['itineraryContainer', 'extraItineraryContainer'].forEach(id => document.getElementById(id).addEventListener('pointerdown', e => {
       const handle = e.target.closest('.drag-handle');
       if (!handle || e.button > 0 || document.body.classList.contains('view-mode')) return;
       e.preventDefault();
@@ -3532,7 +3617,7 @@
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', end);
       window.addEventListener('pointercancel', end);
-    });
+    }));
 
     // 新增景點後，自動插到直線距離多繞最少的位置（其他景點順序不動）
     const GEO_CACHE_KEY = 'sw_trip_geo_v1';
@@ -3625,6 +3710,8 @@
           while (last < rest.length && rest[last].type !== 'section' && !rest[last].outside) last++;
         }
       }
+      last = beforeEnd(rest, last);
+      first = Math.min(first, last);
       const near = list => {
         const found = list.find(x => x.type !== 'section' && coords.get(key(x)));
         return found && coords.get(key(found));
@@ -3665,7 +3752,7 @@
     }
 
     const navLinks = document.querySelectorAll('.nav-link');
-    const sections = ['overview', 'stay', 'itinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
+    const sections = ['overview', 'stay', 'itinerary', 'extraItinerary', 'tips', 'checklist'].map(id => document.getElementById(id));
 
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + 140;
