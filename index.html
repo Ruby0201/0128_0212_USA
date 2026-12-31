@@ -3532,6 +3532,19 @@
       return 12742 * Math.asin(Math.sqrt(h));
     }
 
+    // 【暫時】排序明細，查完原因後移除
+    function showPlaceReport(lines) {
+      const box = document.createElement('div');
+      box.className = 'modal-overlay open';
+      box.style.zIndex = '9999';
+      box.innerHTML = '<div class="modal"><h3>排序明細（暫時）</h3><pre style="white-space:pre-wrap;word-break:break-word;font-size:0.75rem;line-height:1.5;user-select:text;"></pre><div class="modal-actions"><button type="button" class="btn btn-outline">複製</button><button type="button" class="btn btn-forest">關閉</button></div></div>';
+      box.querySelector('pre').textContent = lines.join('\n');
+      const [copy, close] = box.querySelectorAll('button');
+      copy.addEventListener('click', () => navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('已複製')));
+      close.addEventListener('click', () => box.remove());
+      document.body.appendChild(box);
+    }
+
     async function autoPlace(entry, dayNumber, mode) {
       // 雲端同步可能換掉物件，所以用內容找回這筆
       const same = x => x === entry || (x.title === entry.title && x.mapUrl === entry.mapUrl && x.author === entry.author);
@@ -3547,9 +3560,17 @@
       }
 
       const day = findDay();
+      const report = [`Day ${dayNumber}｜新增：${entry.title}｜範圍：${mode === 'day' ? '整天' : '大標內'}`, '', '■ 各站座標'];
+      day.stops.filter(x => x.type !== 'section').forEach((x, n) => {
+        const c = coords.get(key(x));
+        report.push(`${n + 1}. ${x.title}${same(x) ? '（新）' : ''}`,
+          `   查詢：${extractPlaceQuery({ ...x, useName: false })}`,
+          `   座標：${c ? c.map(v => v.toFixed(4)).join(', ') : '查不到'}`);
+      });
       const origin = day.stops.find(x => x.type !== 'section' && !same(x));
       if (origin && !coords.get(key(origin))) {
         showToast(`查不到起點「${origin.title}」的座標，新景點沒有重新排序`);
+        showPlaceReport([...report, '', '結果：起點查不到座標，沒有排序']);
         return;
       }
       const from = day.stops.findLastIndex(same);
@@ -3561,6 +3582,7 @@
       const known = others.filter(x => coords.get(key(x))).length;
       if (!target || known < 2 || known * 2 < others.length) {
         showToast(target ? '其他景點缺少座標，新景點排在最後' : '查不到座標，新景點排在最後');
+        showPlaceReport([...report, '', '結果：缺少座標，新景點排在最後']);
         return;
       }
 
@@ -3582,11 +3604,14 @@
       };
       let best = last;
       let bestCost = Infinity;
+      report.push('', '■ 各位置多繞的直線公里數');
+      const nameAt = list => list.find(x => x.type !== 'section' && coords.get(key(x)))?.title;
       for (let p = first; p <= last; p++) {
         const a = near(rest.slice(0, p).reverse());
         const b = near(rest.slice(p));
         if (!a) continue; // 不排到當天起點之前
         const cost = distanceKm(a, target) + (b ? distanceKm(target, b) - distanceKm(a, b) : 0);
+        report.push(`${nameAt(rest.slice(0, p).reverse())} → ★ → ${b ? nameAt(rest.slice(p)) : '（最後）'}：${cost.toFixed(1)}`);
         if (cost <= bestCost) {
           best = p;
           bestCost = cost;
@@ -3600,6 +3625,7 @@
         if (member || prev?.type === 'section') delete item.outside;
         else if (rest.some(x => x.type === 'section')) item.outside = true;
       }
+      report.push('', `結果：排在「${nameAt(rest.slice(0, best).reverse()) || '開頭'}」後面`);
       rest.splice(best, 0, item);
       day.stops = rest;
       if (justAdded) justAdded = item;
@@ -3613,6 +3639,7 @@
       }
       const missing = day.stops.filter(x => x.type !== 'section' && !coords.get(key(x))).map(x => x.title);
       showToast(missing.length ? `已排序，但「${missing.join('、')}」查不到座標` : '已排到最順的位置');
+      showPlaceReport(report);
     }
 
     const navLinks = document.querySelectorAll('.nav-link');
