@@ -1214,6 +1214,10 @@
     body.view-mode .drag-handle { display: none; }
     .slot-item.dragging .slot-card { background: var(--forest-light); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
 
+    /* 剛加入的景點 */
+    .slot-item .slot-card { transition: background-color 1s, border-color 1s; }
+    .slot-item.fresh .slot-card { background: #fde2e2; border-color: #e58a8a; }
+
     /* 類型選擇膠囊按鈕列 */
     .type-pill-group {
       display: flex;
@@ -2146,6 +2150,40 @@
     const SHORT_LINK = /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//;
     const shortTried = new Set();
     let shortCache = {};
+
+    // 每日行程剛加入的景點：暫時紅底，排序完成後 20 秒淡掉（只在這台裝置的畫面）
+    let fresh = null;
+    let freshTimer;
+    const freshKey = x => `${x.title}|${x.mapUrl}|${x.author}`;
+    function decorateFresh() {
+      if (!fresh) return;
+      const dayIdx = itineraryData.findIndex(d => d.day === fresh.day);
+      const list = document.querySelector(`.slot-list[data-day-idx="${dayIdx}"]`);
+      if (!list) return;
+      const index = itineraryData[dayIdx].stops.findLastIndex(x => freshKey(x) === fresh.key);
+      const item = list.querySelector(`.slot-item[data-idx="${index}"]`);
+      if (!item) return;
+      item.classList.add('fresh');
+    }
+    function markFresh(entry, day) {
+      clearTimeout(freshTimer);
+      fresh = { day, key: freshKey(entry) };
+      renderItinerary();
+    }
+    function startFreshCountdown() {
+      document.querySelector('.slot-item.fresh')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const expire = () => {
+        // 拖拉中先保留
+        if (document.querySelector('.slot-item.dragging')) {
+          freshTimer = setTimeout(expire, 500);
+          return;
+        }
+        fresh = null;
+        document.querySelectorAll('.slot-item.fresh').forEach(el => el.classList.remove('fresh'));
+      };
+      clearTimeout(freshTimer);
+      freshTimer = setTimeout(expire, 20000);
+    }
     try { shortCache = JSON.parse(localStorage.getItem(SHORT_CACHE_KEY)) || {}; } catch {}
 
     function resolveShortLinks() {
@@ -2811,6 +2849,7 @@
         `;
       }).join('');
       resolveShortLinks();
+      decorateFresh();
     }
 
     const stopModal = document.getElementById('stopModal');
@@ -3032,10 +3071,15 @@
             mapUrl: document.getElementById('stopMapUrl').value.trim(),
             author
           };
-      justAdded = stopIdxRaw === '' ? entry : null;
+      justAdded = stopIdxRaw === '' && overviewStep !== null ? entry : null;
       if (stopIdxRaw === '' && type !== 'section') {
         const dayNumber = itineraryData[dayIdx].day;
-        setTimeout(() => autoPlace(entry, dayNumber, insertAtRaw === '' ? 'day' : 'section'), 0);
+        const fromItinerary = overviewStep === null;
+        setTimeout(async () => {
+          if (fromItinerary) markFresh(entry, dayNumber);
+          await autoPlace(entry, dayNumber, insertAtRaw === '' ? 'day' : 'section');
+          if (fromItinerary) startFreshCountdown();
+        }, 0);
       }
       if (type !== 'section' && (stopIdxRaw === ''
           ? insertAtRaw === '' && itineraryData[dayIdx].stops.some(x => x.type === 'section')
